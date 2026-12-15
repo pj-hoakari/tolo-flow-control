@@ -61,6 +61,11 @@ NO_REVERSIBLE = (
     "グラフ作成とイベント中の操作に向きを切り替える手段がない）"
 )
 
+CONVERT_ONLY_DANGER = (
+    "未カバー。一方通行化（CONVERT_ONEWAY）は危険フラグでの発火のときだけ採用され、"
+    "停滞と急増による発火では採用されない。製品は危険フラグを送らない"
+)
+
 BEHAVIOR_ELSEWHERE: dict[str, str] = {
     "T8": "単体テスト tests/detection/test_danger_flag_down.py",
     "T9": "単体テスト tests/detection/test_scheduled.py",
@@ -75,10 +80,7 @@ BEHAVIOR_ELSEWHERE: dict[str, str] = {
 }
 
 BEHAVIOR_GAPS: dict[str, str] = {
-    "R2": (
-        "未カバー。製品の入力で出せるのは発火したルートの一方通行化（CONVERT_ONEWAY）だが、"
-        "それを出すシナリオがない"
-    ),
+    "R2": CONVERT_ONLY_DANGER,
     "P6": "未カバー。提案どうしの矛盾を調べるシナリオと指標がない",
 }
 
@@ -190,7 +192,7 @@ OUTPUT_ELSEWHERE: dict[tuple[str, str], str] = {
     ("solver", "FEASIBLE"): f"{NO_STRICT}。単体テスト tests/optimization/test_optimize.py",
     ("direction_change", "RELEASE_ONEWAY"): NO_REVERSIBLE,
     ("solver", "TIMEOUT"): "単体テスト tests/optimization/test_optimize.py",
-    ("direction_change", "CONVERT_ONEWAY"): "未カバー。シナリオにも単体テストにもない",
+    ("direction_change", "CONVERT_ONEWAY"): CONVERT_ONLY_DANGER,
     ("direction_change", "FLIP_ONEWAY"): (
         "対象外。製品の入力では一方通行のルートは逆向きを禁じ（ONEWAY_A_TO_B_PRIOR）、"
         "両通行のルートは今も両通行なので、反転する対象がない"
