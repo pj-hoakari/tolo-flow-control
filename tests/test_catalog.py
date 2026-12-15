@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 import pytest
@@ -71,3 +72,9 @@ def test_catalog_document_is_up_to_date() -> None:
     path = Path(catalog.__file__).with_name("scenario_catalog.md")
     text = path.read_text(encoding="utf-8")
     assert catalog.replace_generated(text, catalog.render(ROWS)) == text
+
+
+def test_recorded_timeline_meets_its_criteria() -> None:
+    path = Path(__file__).parents[1] / "experiments/scenario_results/timeline/summary.json"
+    summary = json.loads(path.read_text(encoding="utf-8"))["scenarios"]
+    assert set(catalog.timeline_failures(summary)) == set(catalog.TIMELINE_KNOWN_FAILURES)

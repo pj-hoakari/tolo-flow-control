@@ -15,6 +15,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from dataclasses import replace
 from datetime import datetime
 from pathlib import Path
@@ -233,6 +234,14 @@ def cmd_graph(args: argparse.Namespace) -> int:
 
 
 def cmd_catalog(args: argparse.Namespace) -> int:
+    if args.timeline:
+        summary = json.loads(Path(args.timeline).read_text(encoding="utf-8"))["scenarios"]
+        unexpected = 0
+        for (criterion, name), value in catalog.timeline_failures(summary).items():
+            known = (criterion, name) in catalog.TIMELINE_KNOWN_FAILURES
+            unexpected += not known
+            print(f"{criterion} {name}: {value}{' (known)' if known else ''}")
+        return 1 if unexpected else 0
     path = Path(__file__).with_name("scenario_catalog.md")
     text = path.read_text(encoding="utf-8")
     rows = catalog.all_rows({name: scenarios.get_scenario(name) for name in catalog.ENTRIES})
@@ -308,6 +317,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_catalog = sub.add_parser("catalog", help="シナリオのカタログの生成部分を書き直す")
     p_catalog.add_argument("--check", action="store_true", help="書き直さず、差分があれば 1 を返す")
+    p_catalog.add_argument(
+        "--timeline",
+        metavar="SUMMARY_JSON",
+        help="timeline run-all の summary.json を合否の基準 C1〜C4 で検査し、既知でない違反があれば 1 を返す",
+    )
     p_catalog.set_defaults(func=cmd_catalog)
 
     timeline_cli.register(sub)

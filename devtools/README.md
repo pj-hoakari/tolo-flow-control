@@ -88,6 +88,7 @@ uv run python -m devtools fuzz --count 50 --seed 1 --out ./_devout
 ```sh
 uv run python -m devtools catalog          # scenario_catalog.md の生成部分を書き直す
 uv run python -m devtools catalog --check  # 差分があれば終了コード 1
+uv run python -m devtools catalog --timeline experiments/scenario_results/timeline/summary.json  # timeline の結果を合否の基準で検査し、既知でない違反があれば終了コード 1
 ```
 
 ### `graph` — グラフを構築・描画／保存
