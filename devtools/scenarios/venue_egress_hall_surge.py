@@ -11,26 +11,27 @@ from ..scenario_base import (
     make_scenario,
 )
 from ._registry import register
-from ._strict import strict_configs
 
 
-@register("reversible-corridor-release-strict")
+@register("venue-egress-hall-surge")
 def build() -> Scenario:
-    built = graph_builder.flex_corridor()
-    hot = frozenset({EdgeID("e_service")})
+    built = graph_builder.venue()
+    hot = frozenset({EdgeID("e_hallA_j2")})
     obs, hist = build_consistent_observations_and_history(
         built.graph,
-        (ODSpec(NodeID("hall"), NodeID("lobby"), 25.0, surge=True),),
+        (
+            ODSpec(NodeID("hallA"), NodeID("out"), 30.0, surge=True),
+            ODSpec(NodeID("hallB"), NodeID("out"), 8.0),
+        ),
         stagnation_edges=hot,
-        eta=0.02,
+        eta=0.03,
     )
     return make_scenario(
-        "reversible-corridor-release-strict",
-        "退場が細い常設退出路 e_service に集中して発火し、厳密モードで入場向きの可変通路 e_flex の"
-        "一方通行の解除を提案する",
+        "venue-egress-hall-surge",
+        "退場のピークで hallA から出口へ向かう流れが e_hallA_j2 に集中して発火し、"
+        "j1 側へ回る e_j1_hallA と e_j1_j2 に流れを配分する",
         built,
         obs,
         hist,
         previous_state=established_watch_state(hot),
-        configs=strict_configs(),
     )

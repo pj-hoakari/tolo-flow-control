@@ -23,7 +23,7 @@ uv run python -m devtools catalog --timeline _devout/history/after/summary.json
 ```
 
 単発シナリオの `compare` は、結果の項目（判定、ソルバー、τ*、throughput、OD、フォールバック）に差があると `CHANGED` を表示し、終了コード 1 を返す。
-記録のあとに足したシナリオは記録に含まれないので、`compare` は比べない。
+記録のあとに足したシナリオと外したシナリオは、`compare` は比べない。
 `catalog --timeline` は記録にないシナリオを `not in summary` と表示し、基準にはかけない。
 `catalog --timeline` は timeline の結果を `devtools/scenario_catalog.md` の合否の基準 C1〜C4 で検査し、既知でない違反があると終了コード 1 を返す。
 所要時間（ミリ秒）は壁時計の値で、実行した計算機と、同時に動いていた処理に左右される。
