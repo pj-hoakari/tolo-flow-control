@@ -57,7 +57,7 @@ BEHAVIOR_ELSEWHERE: dict[str, str] = {
     "T8": "単体テスト tests/detection/test_danger_flag_down.py",
     "T9": "単体テスト tests/detection/test_scheduled.py",
     "T10": "単体テスト tests/detection/test_cooldown.py",
-    "R7": "単体テスト tests/optimization/test_optimize.py。シナリオはすべて軽量分解で解く",
+    "R7": "単体テスト tests/optimization/test_optimize.py",
     "R8": "単体テスト tests/service/test_handler.py",
     "R9": "単体テスト tests/service/test_handler.py",
     "R10": "単体テスト tests/detection/test_retrigger.py",
@@ -67,7 +67,6 @@ BEHAVIOR_ELSEWHERE: dict[str, str] = {
 }
 
 BEHAVIOR_GAPS: dict[str, str] = {
-    "R2": "未カバー。方向の変更を出すシナリオがない。可変通路の 2 シナリオは既知の未達",
     "P6": "未カバー。提案どうしの矛盾を調べるシナリオと指標がない",
 }
 
@@ -149,14 +148,6 @@ COVERED_ELSEWHERE: dict[tuple[str, str], str] = {
 }
 
 UNCOVERED: dict[tuple[str, str], str] = {
-    ("scale", "M"): "未カバー。ノード 8〜14 の会場がない",
-    ("situation", "mode_switch"): (
-        "未カバー。可変通路の 2 シナリオは発火せず、方向の変更も出ない（既知の未達）"
-    ),
-    ("situation", "egress_peak"): (
-        "未カバー。退場のシナリオは stadium-egress-concourse だけで、既知の未達"
-    ),
-    ("structure", "reversible"): "未カバー。可変通路の 2 シナリオは既知の未達",
     ("observation", "unobserved_node"): (
         "未カバー。人数を測らないホールを含むシナリオ（expo-multi-hall-surge、"
         "expo-oneway-unobserved）はあるが、そのホールにかかわる結果を基準にしていない"
@@ -181,16 +172,8 @@ OUTPUTS: dict[str, tuple[str, tuple[str, ...]]] = {
 }
 
 OUTPUT_ELSEWHERE: dict[tuple[str, str], str] = {
-    (
-        "solver",
-        "OPTIMAL",
-    ): "単体テスト tests/optimization/test_optimize.py。シナリオは厳密モードを通らない",
-    (
-        "solver",
-        "FEASIBLE",
-    ): "単体テスト tests/optimization/test_optimize.py。シナリオは厳密モードを通らない",
+    ("solver", "FEASIBLE"): "単体テスト tests/optimization/test_optimize.py",
     ("solver", "TIMEOUT"): "単体テスト tests/optimization/test_optimize.py",
-    ("direction_change", "RELEASE_ONEWAY"): "未カバー。シナリオにも単体テストにもない",
     ("direction_change", "CONVERT_ONEWAY"): "未カバー。シナリオにも単体テストにもない",
     ("direction_change", "FLIP_ONEWAY"): (
         "未カバー。単体テストは tests/rpc/test_codec.py の変換だけ"
@@ -541,6 +524,40 @@ ENTRIES: dict[str, Entry] = {
         ("reversible",),
         _e(verdict="TRIGGERED", direction_change={"RELEASE_ONEWAY"}),
         known_gap="発火しない（NO_TRIGGER）。--force で下流を動かしても方向属性は KEEP のまま",
+    ),
+    "reversible-corridor-release-strict": Entry(
+        "R2",
+        "細い常設退出路が混んだとき、厳密モードで入場向きの可変通路を双方向に戻す（RELEASE_ONEWAY）",
+        "mode_switch",
+        ("reversible",),
+        _e(
+            verdict="TRIGGERED",
+            triggered={"e_service"},
+            solver="OPTIMAL",
+            prefers=(("e_flex", "e_service"),),
+            direction_change={"RELEASE_ONEWAY"},
+        ),
+        note="軽量分解（既定）では方向の変更の候補が発火したルートに限られ、e_flex は候補にならない",
+    ),
+    "stadium-egress-stair-strict": Entry(
+        "R7",
+        "退場のピークで、厳密モードが最適解を出し、入場向きのまま残った可変コンコースを双方向に戻す",
+        "egress_peak",
+        ("reversible", "multi_gate", "branch"),
+        _e(
+            verdict="TRIGGERED",
+            triggered={"e_egress_stair"},
+            solver="OPTIMAL",
+            prefers=(("e_concourse", "e_egress_stair"),),
+            direction_change={"RELEASE_ONEWAY"},
+        ),
+    ),
+    "grid-gate-entry-surge": Entry(
+        "R1",
+        "四隅に入退出点を持つ中規模の会場で、入口の先のルートが混むと並行するルートへ流れを移す",
+        "entry_peak",
+        ("multi_gate", "parallel"),
+        _e(verdict="TRIGGERED", triggered={"e0"}, mode="OPEN", prefers=(("e1", "e0"),)),
     ),
     "stadium-egress-concourse": Entry(
         "R2",
