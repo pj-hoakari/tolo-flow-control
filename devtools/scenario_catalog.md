@@ -44,7 +44,9 @@ timeline は実行に時間がかかるので、テストでは回さない。
 新しく実行した結果は `uv run python -m devtools catalog --timeline <summary.json>` で同じ基準にかけられる。
 基準にしたのは、合意した性質のうち値で判定できるものだけである。
 需要推定の揺れ（P3）、短い履歴での劣化（P4）、検出の遅れ、多様性による再発火の間隔には基準がなく、指標の表を変更の前後で比べて判断している。
-この文書では timeline を単発シナリオと分けて数える。
+基準は記録した結果にかけるので、`src/` を変えても結果を取り直すまで検査の結果は変わらない。
+「目的ごとのシナリオ」では、基準のかかる timeline シナリオとそうでないもの（計測のみ）を分けて書く。
+網羅の表では、timeline は水準ごとの基準を持たないので「計測のみ」として数える。
 各 timeline シナリオの内容は `devtools/timeline/README.md` のカタログにある。
 
 ## 網羅の軸：現実の状況
@@ -65,7 +67,7 @@ timeline は実行に時間がかかるので、テストでは回さない。
 - 観測点の配置は合否の基準に出てくるルートとポイント（起点、重要度を比べるルート、制限の対象など）の観測だけから決める。会場のどこかに観測点のないルートがあるだけでは数えない。
 - 既知の未達のシナリオは数えない。
 
-検査する単発シナリオがない水準には、理由（timeline だけで確かめている、別のテストで確かめている、対象外、未カバー）を書く。
+検査する単発シナリオがない水準には、理由（timeline で計測だけしている、別のテストで確かめている、対象外、未カバー）を書く。
 理由のない空欄は `tests/test_catalog.py` が失敗にする。
 
 この表に空欄がないことは「現実のあらゆる状況を確かめた」ことを意味しない。
@@ -223,7 +225,7 @@ R2: 方向属性の変更（一方通行の解除、反転、設定）を提案�
 | シナリオ | 確かめること | 合否の基準 | 備考 |
 | --- | --- | --- | --- |
 | `reversible-corridor-flip` | 退場の需要が増えたとき、入場向きの可変通路を双方向に戻す（RELEASE_ONEWAY） | 判定 TRIGGERED、方向の変更 RELEASE_ONEWAY | 既知の未達: 発火しない（NO_TRIGGER）。--force で下流を動かしても方向属性は KEEP のまま |
-| `reversible-corridor-release-strict` | 細い常設退出路が混んだとき、厳密モードで入場向きの可変通路を双方向に戻す（RELEASE_ONEWAY） | 判定 TRIGGERED、起点に e_service、ソルバーの状態 OPTIMAL、重要度 e_flex > e_service、方向の変更 RELEASE_ONEWAY | 軽量分解（既定）では方向の変更の候補が発火したルートに限られ、e_flex は候補にならない |
+| `reversible-corridor-release-strict` | 細い常設退出路が混んだとき、厳密モードで入場向きの可変通路を双方向に戻す（RELEASE_ONEWAY） | 判定 TRIGGERED、起点に e_service、ソルバーの状態 OPTIMAL、重要度 e_flex > e_service、方向の変更 RELEASE_ONEWAY | 厳密モードで解く。既定の軽量分解では方向の変更の候補が発火したルートに限られ、可変通路は候補にならない（数理 v0 §11.2.3） |
 | `stadium-egress-concourse` | 退場のピークで、入場向きのまま残った可変コンコースを双方向に戻す | 判定 TRIGGERED、方向の変更 RELEASE_ONEWAY | 既知の未達: 発火しない（NO_TRIGGER）。--force で下流を動かしても方向属性は KEEP のまま |
 
 R3: 入退出点で入退場の停止と再開を提案する（§6.2.3）
@@ -256,7 +258,7 @@ R7: 厳密モード（MILP）で解く（§5.2.1）
 
 | シナリオ | 確かめること | 合否の基準 | 備考 |
 | --- | --- | --- | --- |
-| `stadium-egress-stair-strict` | 退場のピークで、厳密モードが最適解を出し、入場向きのまま残った可変コンコースを双方向に戻す | 判定 TRIGGERED、起点に e_egress_stair、ソルバーの状態 OPTIMAL、重要度 e_concourse > e_egress_stair、方向の変更 RELEASE_ONEWAY |  |
+| `stadium-egress-stair-strict` | 退場のピークで、厳密モードが最適解を出し、入場向きのまま残った可変コンコースを双方向に戻す | 判定 TRIGGERED、起点に e_egress_stair、ソルバーの状態 OPTIMAL、重要度 e_concourse > e_egress_stair、方向の変更 RELEASE_ONEWAY | 厳密モードで解く。既定の軽量分解では方向の変更の候補が発火したルートに限られ、可変通路は候補にならない（数理 v0 §11.2.3） |
 
 単体テスト tests/optimization/test_optimize.py
 
@@ -289,19 +291,23 @@ X1: tolo-observation が組み立てる形のリクエストで、期待どお�
 
 P1: 端末の台数や送信のタイミングが違っても、発火の時刻の並びが同じになる
 
-timeline（24 件）: `venue-persist-k4-per-report`、`venue-persist-k4-aligned-per-report`、`venue-persist-k4-fixed30`、`venue-persist-k1-per-report-clean`、`venue-persist-k4-per-report-clean`、`venue-persist-k4-aligned-per-report-clean`、`venue-persist-k1-fixed30-clean`、`venue-persist-k4-fixed30-clean`、`venue-growth-k1-per-report`、`venue-growth-k4-per-report`、`venue-growth-k4-aligned-per-report`、`venue-growth-k4-fixed30`、`venue-growth-k4-fixed15`、`venue-growth-with-diversity-k1-per-report`、`venue-growth-with-diversity-k4-per-report`、`venue-growth-with-diversity-k4-fixed30`、`venue-growth-diversity1-k1-per-report`、`venue-growth-diversity1-k4-per-report`、`venue-standing-j1j2-steady-low-p10-k4`、`venue-standing-j1j2-steady-low-p10-k4-aligned`、`venue-persist-plateau-k4`、`venue-persist-plateau-k4-aligned`、`school-relay-k1-per-report`、`school-relay-k4-per-report`
+timeline（合否の基準で検査、3 件）: `venue-persist-k4-per-report-clean`、`venue-persist-k4-aligned-per-report-clean`、`venue-persist-k4-fixed30-clean`
+
+timeline（計測のみ、21 件）: `venue-persist-k4-per-report`、`venue-persist-k4-aligned-per-report`、`venue-persist-k4-fixed30`、`venue-persist-k1-per-report-clean`、`venue-persist-k1-fixed30-clean`、`venue-growth-k1-per-report`、`venue-growth-k4-per-report`、`venue-growth-k4-aligned-per-report`、`venue-growth-k4-fixed30`、`venue-growth-k4-fixed15`、`venue-growth-with-diversity-k1-per-report`、`venue-growth-with-diversity-k4-per-report`、`venue-growth-with-diversity-k4-fixed30`、`venue-growth-diversity1-k1-per-report`、`venue-growth-diversity1-k4-per-report`、`venue-standing-j1j2-steady-low-p10-k4`、`venue-standing-j1j2-steady-low-p10-k4-aligned`、`venue-persist-plateau-k4`、`venue-persist-plateau-k4-aligned`、`school-relay-k1-per-report`、`school-relay-k4-per-report`
 
 P2: 平常時は提案を出さず、条件が続いてもクールタイムを破らない
 
-timeline（27 件）: `venue-steady-noise`、`venue-persist-k1-per-report`、`venue-persist-k1-fixed30`、`venue-persist-plateau`、`venue-mild-k1-per-report`、`venue-mild-k4-per-report`、`venue-mild-k4-aligned-per-report`、`venue-mild-k4-fixed30`、`venue-mild-k4-fixed15`、`venue-growth-with-diversity-k1-per-report`、`venue-growth-with-diversity-k4-per-report`、`venue-growth-with-diversity-k4-fixed30`、`venue-growth-diversity1-k1-per-report`、`venue-growth-diversity1-k4-per-report`、`venue-standing-steady-flow`、`venue-steady-low-p10`、`venue-standing-steady-low-p10`、`venue-standing-j1j2-steady-low-p10`、`venue-standing-j1j2-steady-low-p10-k4`、`venue-standing-j1j2-steady-low-p10-k4-aligned`、`venue-steady-cold`、`venue-steady-dip`、`venue-steady-bursts`、`venue-steady-bursts-hist15`、`school-steady-noise`、`school-relay-k1-per-report`、`school-relay-k4-per-report`
+timeline（合否の基準で検査、17 件）: `venue-steady-noise`、`venue-mild-k1-per-report`、`venue-mild-k4-per-report`、`venue-mild-k4-aligned-per-report`、`venue-mild-k4-fixed30`、`venue-mild-k4-fixed15`、`venue-standing-steady-flow`、`venue-steady-low-p10`、`venue-standing-steady-low-p10`、`venue-standing-j1j2-steady-low-p10`、`venue-standing-j1j2-steady-low-p10-k4`、`venue-standing-j1j2-steady-low-p10-k4-aligned`、`venue-steady-cold`、`venue-steady-dip`、`venue-steady-bursts`、`venue-steady-bursts-hist15`、`school-steady-noise`
+
+timeline（計測のみ、10 件）: `venue-persist-k1-per-report`、`venue-persist-k1-fixed30`、`venue-persist-plateau`、`venue-growth-with-diversity-k1-per-report`、`venue-growth-with-diversity-k4-per-report`、`venue-growth-with-diversity-k4-fixed30`、`venue-growth-diversity1-k1-per-report`、`venue-growth-diversity1-k4-per-report`、`school-relay-k1-per-report`、`school-relay-k4-per-report`
 
 P3: 観測の揺れを、需要推定と提案が広げない
 
-timeline（7 件）: `venue-steady-noise`、`venue-steady-dwell`、`school-steady-noise`、`venue-fill-drain`、`ring-transfer`、`venue-fill-drain-clean`、`ring-transfer-clean`
+timeline（計測のみ、7 件）: `venue-steady-noise`、`venue-steady-dwell`、`school-steady-noise`、`venue-fill-drain`、`ring-transfer`、`venue-fill-drain-clean`、`ring-transfer-clean`
 
 P4: 履歴が短くても動き、劣る点を観測要素ごとに明示する
 
-timeline（7 件）: `venue-surge-ramp4-hist15`、`venue-surge-ramp4-hist0`、`venue-persist-plateau-hist15`、`venue-persist-plateau-hist0`、`venue-persist-plateau-cold5`、`venue-steady-cold`、`venue-steady-bursts-hist15`
+timeline（計測のみ、7 件）: `venue-surge-ramp4-hist15`、`venue-surge-ramp4-hist0`、`venue-persist-plateau-hist15`、`venue-persist-plateau-hist0`、`venue-persist-plateau-cold5`、`venue-steady-cold`、`venue-steady-bursts-hist15`
 
 P5: すべての判定で、出した理由と出さなかった理由を読める
 
@@ -317,11 +323,11 @@ P7: 調整パラメータを増やさない
 
 latency: 変化が始まってから最初の提案までの遅れ
 
-timeline（4 件）: `venue-surge-ramp4`、`venue-surge-step3`、`venue-surge-ramp2-standing`、`venue-surge-slow45-standing`
+timeline（計測のみ、4 件）: `venue-surge-ramp4`、`venue-surge-step3`、`venue-surge-ramp2-standing`、`venue-surge-slow45-standing`
 
 refire: 続けて起きる発火の間隔
 
-timeline（14 件）: `venue-worsen-k1-per-report`、`venue-worsen-k4-per-report`、`venue-worsen-k4-aligned-per-report`、`venue-worsen-k4-fixed30`、`venue-worsen-k4-fixed15`、`venue-worsen-with-diversity-k1-per-report`、`venue-worsen-with-diversity-k4-per-report`、`venue-worsen-with-diversity-k4-fixed30`、`venue-spread-diversity1-k1-per-report`、`venue-spread-diversity1-k4-per-report`、`school-spread-k1-per-report`、`school-spread-k4-per-report`、`school-simultaneous-spread-k1-per-report`、`school-simultaneous-spread-k4-per-report`
+timeline（計測のみ、14 件）: `venue-worsen-k1-per-report`、`venue-worsen-k4-per-report`、`venue-worsen-k4-aligned-per-report`、`venue-worsen-k4-fixed30`、`venue-worsen-k4-fixed15`、`venue-worsen-with-diversity-k1-per-report`、`venue-worsen-with-diversity-k4-per-report`、`venue-worsen-with-diversity-k4-fixed30`、`venue-spread-diversity1-k1-per-report`、`venue-spread-diversity1-k4-per-report`、`school-spread-k1-per-report`、`school-spread-k4-per-report`、`school-simultaneous-spread-k1-per-report`、`school-simultaneous-spread-k4-per-report`
 
 ### timeline の合否の基準
 
@@ -363,7 +369,7 @@ timeline（14 件）: `venue-worsen-k1-per-report`、`venue-worsen-k4-per-report
 
 #### 状況
 
-| 水準 | 合否の基準で検査する単発シナリオ | timeline | 単発シナリオのない理由 |
+| 水準 | 合否の基準で検査する単発シナリオ | timeline（計測のみ） | 単発シナリオのない理由 |
 | --- | --- | --- | --- |
 | 平常 | `normal-no-trigger`、`cooldown-skip` | 13 |  |
 | 入場の集中 | `single-route-surge`、`surge-fourfold-ramp-at-threshold-5`、`surge-fourfold-ramp-at-threshold-10`、`cooldown-queued`、`open-mode`、`expo-oneway-unobserved`、`festival-gate-split`、`grid-gate-entry-surge`、`stress-design-limit`、`observation-as-sent`、`observation-with-history` |  |  |
@@ -379,7 +385,7 @@ timeline（14 件）: `venue-worsen-k1-per-report`、`venue-worsen-k4-per-report
 
 #### 規模
 
-| 水準 | 合否の基準で検査する単発シナリオ | timeline | 単発シナリオのない理由 |
+| 水準 | 合否の基準で検査する単発シナリオ | timeline（計測のみ） | 単発シナリオのない理由 |
 | --- | --- | --- | --- |
 | 小（ノード 7 以下） | `single-route-surge`、`multi-route-surge`、`surge-fourfold-ramp-at-threshold-5`、`puncture-scalar-corridor`、`danger-flag-edge`、`danger-flag-node`、`expo-danger-hall`、`queue-burst-fire`、`open-mode`、`closed-mode`、`expo-single-hall-surge`、`expo-multi-hall-surge`、`expo-oneway-unobserved`、`station-transfer-peak`、`crossing-detour`、`crossing-oneway`、`expo-approach-capacity`、`station-platform-closure`、`festival-gate-split`、`reversible-corridor-release-strict`、`stadium-egress-stair-strict`、`expo-gate-overcrowded`、`expo-incident-resume`、`restriction-undrainable`、`museum-special-exhibit-limit`、`infeasible-fallback`、`observation-with-history` | 63 |  |
 | 中（ノード 8〜14） | `grid-gate-entry-surge` |  |  |
@@ -388,7 +394,7 @@ timeline（14 件）: `venue-worsen-k1-per-report`、`venue-worsen-k4-per-report
 
 #### 会場の構造
 
-| 水準 | 合否の基準で検査する単発シナリオ | timeline | 単発シナリオのない理由 |
+| 水準 | 合否の基準で検査する単発シナリオ | timeline（計測のみ） | 単発シナリオのない理由 |
 | --- | --- | --- | --- |
 | 一本道 | `open-mode`、`infeasible-fallback` |  |  |
 | 分岐 | `single-route-surge`、`multi-route-surge`、`surge-fourfold-ramp-at-threshold-5`、`puncture-scalar-corridor`、`danger-flag-edge`、`danger-flag-node`、`expo-danger-hall`、`queue-burst-fire`、`expo-single-hall-surge`、`expo-multi-hall-surge`、`expo-oneway-unobserved`、`expo-approach-capacity`、`festival-gate-split`、`stadium-egress-stair-strict`、`expo-gate-overcrowded`、`expo-incident-resume`、`restriction-undrainable`、`museum-special-exhibit-limit`、`observation-with-history` | 61 |  |
@@ -403,30 +409,30 @@ timeline（14 件）: `venue-worsen-k1-per-report`、`venue-worsen-k4-per-report
 
 #### 観測点の配置
 
-| 水準 | 合否の基準で検査する単発シナリオ | timeline | 単発シナリオのない理由 |
+| 水準 | 合否の基準で検査する単発シナリオ | timeline（計測のみ） | 単発シナリオのない理由 |
 | --- | --- | --- | --- |
 | 方向別の流量を測るルート | `single-route-surge`、`multi-route-surge`、`surge-fourfold-ramp-at-threshold-5`、`danger-flag-edge`、`open-mode`、`closed-mode`、`expo-single-hall-surge`、`expo-multi-hall-surge`、`expo-oneway-unobserved`、`station-transfer-peak`、`crossing-detour`、`crossing-oneway`、`expo-approach-capacity`、`station-platform-closure`、`festival-gate-split`、`school-north-stair-peak`、`school-south-stair-peak`、`school-north-stair-maintenance`、`reversible-corridor-release-strict`、`stadium-egress-stair-strict`、`grid-gate-entry-surge`、`restriction-undrainable`、`museum-special-exhibit-limit`、`observation-with-history` | 70 |  |
 | 方向を測らないルート（SCALAR） | `puncture-scalar-corridor` |  |  |
 | 停滞だけを測り、ライン通過を測らないルート | `high-stagnation` |  |  |
 | 観測点のないルート | `expo-single-hall-surge`、`station-transfer-peak`、`expo-approach-capacity` |  |  |
 | 人数を測らない滞在ポイント |  |  | 未カバー。人数を測らないホールを含むシナリオ（expo-multi-hall-surge、expo-oneway-unobserved）はあるが、そのホールにかかわる結果を基準にしていない |
-| 複数の端末が報告する |  | 31 | 単発シナリオはなく、timeline だけで確かめている |
-| 端末の送信のタイミングがずれる |  | 24 | 単発シナリオはなく、timeline だけで確かめている |
-| 履歴が 4 時間に満たない |  | 7 | 単発シナリオはなく、timeline だけで確かめている |
+| 複数の端末が報告する |  | 31 | timeline で計測だけしている（水準ごとの合否の基準はない） |
+| 端末の送信のタイミングがずれる |  | 24 | timeline で計測だけしている（水準ごとの合否の基準はない） |
+| 履歴が 4 時間に満たない |  | 7 | timeline で計測だけしている（水準ごとの合否の基準はない） |
 | 観測点ごとのゲインが分からない |  |  | 単体テスト tests/detection と hoakari-root proofs/flow_control の G、experiments/degraded_operation |
 
 #### 時間の変化
 
-| 水準 | 合否の基準で検査する単発シナリオ | timeline | 単発シナリオのない理由 |
+| 水準 | 合否の基準で検査する単発シナリオ | timeline（計測のみ） | 単発シナリオのない理由 |
 | --- | --- | --- | --- |
 | 1 サイクル（単発） | `single-route-surge`、`multi-route-surge`、`normal-no-trigger`、`high-stagnation`、`surge-fourfold-ramp-at-threshold-5`、`surge-fourfold-ramp-at-threshold-10`、`puncture-scalar-corridor`、`danger-flag-edge`、`danger-flag-node`、`expo-danger-hall`、`cooldown-skip`、`cooldown-queued`、`queue-burst-fire`、`warmup-skip`、`open-mode`、`closed-mode`、`expo-single-hall-surge`、`expo-multi-hall-surge`、`expo-oneway-unobserved`、`station-transfer-peak`、`crossing-detour`、`crossing-oneway`、`expo-approach-capacity`、`station-platform-closure`、`festival-gate-split`、`school-north-stair-peak`、`school-south-stair-peak`、`school-north-stair-maintenance`、`reversible-corridor-release-strict`、`stadium-egress-stair-strict`、`grid-gate-entry-surge`、`expo-gate-overcrowded`、`expo-incident-resume`、`restriction-undrainable`、`museum-special-exhibit-limit`、`infeasible-fallback`、`stress-design-limit`、`observation-as-sent`、`observation-with-history` |  |  |
-| 段差 |  | 1 | 単発シナリオはなく、timeline だけで確かめている |
-| 一定の速さで増える |  | 24 | 単発シナリオはなく、timeline だけで確かめている |
-| ゆっくり増える（45 分で 4 倍） |  | 1 | 単発シナリオはなく、timeline だけで確かめている |
-| 増減を繰り返す |  | 10 | 単発シナリオはなく、timeline だけで確かめている |
-| 割合で増え続ける |  | 17 | 単発シナリオはなく、timeline だけで確かめている |
-| 一時的に減る |  | 1 | 単発シナリオはなく、timeline だけで確かめている |
-| 短い山が周期的に来る |  | 2 | 単発シナリオはなく、timeline だけで確かめている |
-| 滞在ポイントにたまって、はける |  | 6 | 単発シナリオはなく、timeline だけで確かめている |
+| 段差 |  | 1 | timeline で計測だけしている（水準ごとの合否の基準はない） |
+| 一定の速さで増える |  | 24 | timeline で計測だけしている（水準ごとの合否の基準はない） |
+| ゆっくり増える（45 分で 4 倍） |  | 1 | timeline で計測だけしている（水準ごとの合否の基準はない） |
+| 増減を繰り返す |  | 10 | timeline で計測だけしている（水準ごとの合否の基準はない） |
+| 割合で増え続ける |  | 17 | timeline で計測だけしている（水準ごとの合否の基準はない） |
+| 一時的に減る |  | 1 | timeline で計測だけしている（水準ごとの合否の基準はない） |
+| 短い山が周期的に来る |  | 2 | timeline で計測だけしている（水準ごとの合否の基準はない） |
+| 滞在ポイントにたまって、はける |  | 6 | timeline で計測だけしている（水準ごとの合否の基準はない） |
 
 <!-- generated by `python -m devtools catalog`: end -->

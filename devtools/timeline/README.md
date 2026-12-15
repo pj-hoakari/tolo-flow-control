@@ -103,6 +103,9 @@ explained は次のとおり判定する。
 - ただし、キューが空のままの SKIPPED_COOLDOWN は、抑えたトリガーがないので SKIPPED_NO_TRIGGER と同じく常に満たす。
 - エラー: 満たさない。
 
+指標のうち invariance mismatches、false fires、refire、explained には合否の基準（C1〜C4）がある。
+基準の内容と既知の違反は `devtools/scenario_catalog.md` の「timeline の合否の基準」にあり、`uv run python -m devtools catalog --timeline <summary.json>` で結果を検査できる。
+
 ## カタログ
 
 | シナリオ | 確かめる性質 | 内容 |

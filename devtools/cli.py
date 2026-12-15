@@ -25,6 +25,7 @@ from . import compare as compare_mod
 from .pipeline import run_pipeline
 from .scenario_base import Scenario
 from .timeline import cli as timeline_cli
+from .timeline.catalog import SCENARIOS as TIMELINE_SCENARIOS
 
 _DEFAULT_OUT = "_devout"
 
@@ -236,6 +237,8 @@ def cmd_graph(args: argparse.Namespace) -> int:
 def cmd_catalog(args: argparse.Namespace) -> int:
     if args.timeline:
         summary = json.loads(Path(args.timeline).read_text(encoding="utf-8"))["scenarios"]
+        for name in sorted(set(TIMELINE_SCENARIOS) - set(summary)):
+            print(f"not in summary: {name}")
         unexpected = 0
         for (criterion, name), value in catalog.timeline_failures(summary).items():
             known = (criterion, name) in catalog.TIMELINE_KNOWN_FAILURES

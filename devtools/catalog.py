@@ -183,7 +183,7 @@ OUTPUT_ELSEWHERE: dict[tuple[str, str], str] = {
     ("restriction", "RESUME"): "単体テスト tests/optimization/test_restriction.py",
 }
 
-TIMELINE_ONLY = "単発シナリオはなく、timeline だけで確かめている"
+TIMELINE_ONLY = "timeline で計測だけしている（水準ごとの合否の基準はない）"
 
 COOLDOWN_MIN = ResolvedConfig().cooldown_duration_min
 
@@ -290,6 +290,10 @@ SCHOOL_NOTE = (
     "school の容量のヒントはエレベーターが 36、階段が 22"
 )
 
+STRICT_NOTE = (
+    "厳密モードで解く。既定の軽量分解では方向の変更の候補が発火したルートに限られ、"
+    "可変通路は候補にならない（数理 v0 §11.2.3）"
+)
 ENTRIES: dict[str, Entry] = {
     "single-route-surge": Entry(
         "T1",
@@ -537,7 +541,7 @@ ENTRIES: dict[str, Entry] = {
             prefers=(("e_flex", "e_service"),),
             direction_change={"RELEASE_ONEWAY"},
         ),
-        note="軽量分解（既定）では方向の変更の候補が発火したルートに限られ、e_flex は候補にならない",
+        note=STRICT_NOTE,
     ),
     "stadium-egress-stair-strict": Entry(
         "R7",
@@ -551,6 +555,7 @@ ENTRIES: dict[str, Entry] = {
             prefers=(("e_concourse", "e_egress_stair"),),
             direction_change={"RELEASE_ONEWAY"},
         ),
+        note=STRICT_NOTE,
     ),
     "grid-gate-entry-surge": Entry(
         "R1",
@@ -913,9 +918,18 @@ def timeline_applies(criterion: str, scenario: TimelineScenario) -> bool:
     return True
 
 
+def timeline_judged(behavior: str, scenario: TimelineScenario) -> bool:
+    return any(
+        prop == behavior and timeline_applies(criterion, scenario)
+        for criterion, (prop, _text) in TIMELINE_CRITERIA.items()
+    )
+
+
 def timeline_failures(summary: dict[str, Any]) -> dict[tuple[str, str], Any]:
     out: dict[tuple[str, str], Any] = {}
     for name, scenario in TIMELINE_SCENARIOS.items():
+        if name not in summary:
+            continue
         m = summary[name]
         observed = {
             "C1": m["invariance_mismatches"],
@@ -961,8 +975,12 @@ def render(rows: list[Row]) -> str:
                 out.append(f"| `{r.name}` | {r.purpose} | {'、'.join(r.checks)} | {remark} |")
             out.append("")
         names = [r.name for r in timeline if behavior in r.behaviors]
-        if names:
-            out += [f"timeline（{len(names)} 件）: {_names(names)}", ""]
+        judged = [n for n in names if timeline_judged(behavior, TIMELINE_SCENARIOS[n])]
+        measured = [n for n in names if n not in judged]
+        if judged:
+            out += [f"timeline（合否の基準で検査、{len(judged)} 件）: {_names(judged)}", ""]
+        if measured:
+            out += [f"timeline（計測のみ、{len(measured)} 件）: {_names(measured)}", ""]
         reason = BEHAVIOR_GAPS.get(behavior) or BEHAVIOR_ELSEWHERE.get(behavior)
         if reason:
             out += [f"{'シナリオなし。' if not mine and not names else ''}{reason}", ""]
@@ -1000,7 +1018,7 @@ def render(rows: list[Row]) -> str:
         out += [
             f"#### {label}",
             "",
-            "| 水準 | 合否の基準で検査する単発シナリオ | timeline | 単発シナリオのない理由 |",
+            "| 水準 | 合否の基準で検査する単発シナリオ | timeline（計測のみ） | 単発シナリオのない理由 |",
             "| --- | --- | --- | --- |",
         ]
         for level, text in levels.items():
