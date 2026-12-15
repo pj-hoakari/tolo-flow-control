@@ -84,6 +84,12 @@ uv run python -m devtools fuzz --count 50 --seed 1 --out ./_devout
 件数・内訳・各ケースの結果は違反有無に関わらず `_devout/fuzz/summary.json` に常時出力。
 `--graph <preset|file>` で対象グラフを固定（既定は毎回ランダムなプリセット）。
 
+### `catalog` — シナリオのカタログを書き直す
+```sh
+uv run python -m devtools catalog          # scenario_catalog.md の生成部分を書き直す
+uv run python -m devtools catalog --check  # 差分があれば終了コード 1
+```
+
 ### `graph` — グラフを構築・描画／保存
 ```sh
 uv run python -m devtools graph venue --out ./_devout --save ./_devout/venue.yaml
@@ -113,46 +119,9 @@ uv run python -m devtools graph ./_devout/venue.yaml --out ./_devout   # 読み�
     `design-limit`（上限規模 20 ノード/100 エッジの密グラフ）
   - ファジングのランダムローテーションは汎用位相のみ（expo とシナリオ固有位相は除外。
     `fuzz --graph <preset>` の明示指定は可）
-- シナリオ（各シナリオの想定ケースと**期待する誘導提案**の一覧は
-  `docs/devtools_scenario_catalog.md` を参照。緊急時・法的対処はスコープ外で、
-  通常運営時の誘導のみを扱う）:
-  - **A. 機能・モジュール検証**
-    - Detection 判定・配分の基本: `single-route-surge`（組合せ発火ベースライン）/
-      `multi-route-surge` / `high-stagnation`（lineless で急増が判定不能）/ `normal-no-trigger` /
-      `danger-flag-edge` / `danger-flag-node`
-    - 急増しきい値: `surge-fourfold-ramp-at-threshold-5`（15 分で 4 倍に伸びる流量で**発火**）/
-      `surge-fourfold-ramp-at-threshold-10`（同じ流量で**発火しない**）
-    - Forecasting モード: `open-mode` / `closed-mode`
-    - 状態遷移: `cooldown-skip`（**SKIPPED_COOLDOWN**）/ `cooldown-queued`（**QUEUED**）/
-      `queue-burst-fire`（多様性超過の**統合発火**）/ `warmup-skip`（**SKIPPED_WARMUP**）
-    - パンク: `puncture-scalar-corridor`（流量が自己 P90 超・滞在の伸び→**パンクトリガー**。
-      スカラー区間が OD 推定の盲点であることも同時に示す）
-    - 迂回・方向提案: `crossing-detour`（**並行バイパス 2 本へ迂回**）/
-      `crossing-oneway`（**direction_proposal が有向/双方向を提示**）/
-      `reversible-corridor-flip`（退場需要増で入場向き可変通路を**双方向へ解除 RELEASE_ONEWAY**）
-    - 特殊経路・機能2・性能: `infeasible-fallback`（Phase1 INFEASIBLE→フォールバック）/
-      `restriction-undrainable`（**機能2 の通行制限提案** LIMIT。
-      `restriction_proposal_enabled` と `tau_danger_threshold` を設定して有効化）/
-      `stress-design-limit`（上限規模 20 ノード/100 エッジの性能計測）
-  - **B. 現実的・複雑ケース**
-    - expo（一方通行＋観測のないルート/ポイントを含む大規模会場）:
-      `expo-single-hall-surge` / `expo-multi-hall-surge` / `expo-oneway-unobserved` /
-      `expo-danger-hall` /
-      `expo-approach-capacity`（直行制限→**一方通行ループへ迂回**）/
-      `expo-gate-overcrowded`（入口過密→**gate で入場停止**: boundary_control）/
-      `expo-incident-resume`（過密解消後の**再開提案 RESUME**）
-    - その他: `festival-gate-split`（入場急増を**二系統へ分散**）/
-      `station-platform-closure`（階段低容量化→**代替階段へ誘導**）/
-      `station-transfer-peak`（乗換ピーク→**センサ未設置の地下通路へ迂回**）/
-      `school-north-stair-peak` / `school-south-stair-peak`
-      （1〜5階と1階入口から6階目的地へ集まるピークで、混雑した片側階段を分散）/
-      `school-north-stair-maintenance`（各階から6階へ集まる時間帯の北階段保守による容量低下を迂回）/
-      `stadium-egress-concourse`（退場ピークで可変コンコースを**双方向へ解除**）/
-      `museum-special-exhibit-limit`（特別展待ち列→**上流へ整理入場の LIMIT**）
-  - **C. 外部サービスのリクエスト再現**
-    - tolo-observation: `observation-as-sent`（今送っている形。**NO_TRIGGER**）/
-      `observation-with-history`（停滞量と履歴を足した形。**OPTIMIZED**）。
-      提案が出る条件と Observation 側で埋める値は `devtools/observation_shaped_request.md` を参照
+- シナリオ: 各シナリオが確かめる挙動、合否の基準、網羅する状況・規模・構造・観測点の配置は
+  [`scenario_catalog.md`](scenario_catalog.md) にまとめている。
+  Observation の形のリクエストで提案が出る条件と、Observation 側で埋める値は `devtools/observation_shaped_request.md` を参照
 
 > `expo-*` はホール 4 つ・一方通行ループ・センサ無し区間を含む現実的ケース。
 > STRICT で基準系を回す場合に備え MILP 時間上限を 8 秒に短縮している。
@@ -165,6 +134,7 @@ uv run python -m devtools graph ./_devout/venue.yaml --out ./_devout   # 読み�
 | `graph_builder.py` | グラフ構築（ビルダー API・プリセット・YAML/JSON 入出力・レイアウト） |
 | `scenario_base.py` | シナリオ共通基盤（`Scenario`・設定・観測/履歴生成・`make_scenario` 等） |
 | `scenarios/` | **1 ファイル 1 シナリオ**の定義群＋レジストリ（自動探索） |
+| `catalog.py` | 各シナリオの目的・網羅の軸・合否の基準と、`scenario_catalog.md` の生成部分の描画 |
 | `pipeline.py` | 直列オーケストレーションハーネス（mode 判定・二相コミット） |
 | `visualize.py` | matplotlib による各モジュール結果の PNG 描画 |
 | `serialize.py` | ドメイン/結果 → JSON 変換 |
@@ -216,6 +186,9 @@ def build() -> Scenario:
         previous_state=established_watch_state(hot),
     )
 ```
+
+追加したシナリオは `catalog.py` の `ENTRIES` にも、目的・状況・構造・合否の基準を足し、
+`catalog` コマンドでカタログを書き直す（`tests/test_catalog.py` が登録漏れと基準の不一致を検出する）。
 
 メトリクス発火させるシナリオは上記のように**組合せ条件**を満たす必要がある（危険フラグ
 イベント経由なら不要）。発火しないことが意図のシナリオは `expect_trigger=False` を渡す。

@@ -19,8 +19,8 @@ from dataclasses import replace
 from datetime import datetime
 from pathlib import Path
 
+from . import catalog, fuzzer, graph_builder, report, scenarios, visualize
 from . import compare as compare_mod
-from . import fuzzer, graph_builder, report, scenarios, visualize
 from .pipeline import run_pipeline
 from .scenario_base import Scenario
 from .timeline import cli as timeline_cli
@@ -232,6 +232,18 @@ def cmd_graph(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_catalog(args: argparse.Namespace) -> int:
+    path = Path(__file__).with_name("scenario_catalog.md")
+    text = path.read_text(encoding="utf-8")
+    rows = catalog.all_rows({name: scenarios.get_scenario(name) for name in catalog.ENTRIES})
+    updated = catalog.replace_generated(text, catalog.render(rows))
+    if args.check:
+        return 0 if updated == text else 1
+    path.write_text(updated, encoding="utf-8")
+    print(f"wrote {path}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m devtools",
@@ -293,6 +305,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_graph.add_argument("--out", default=_DEFAULT_OUT, help="PNG 出力ディレクトリ")
     p_graph.add_argument("--save", default=None, help="グラフ spec の保存先（.yaml/.json）")
     p_graph.set_defaults(func=cmd_graph)
+
+    p_catalog = sub.add_parser("catalog", help="シナリオのカタログの生成部分を書き直す")
+    p_catalog.add_argument("--check", action="store_true", help="書き直さず、差分があれば 1 を返す")
+    p_catalog.set_defaults(func=cmd_catalog)
 
     timeline_cli.register(sub)
 
