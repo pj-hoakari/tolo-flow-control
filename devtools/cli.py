@@ -15,15 +15,17 @@
 from __future__ import annotations
 
 import argparse
+import json
 from dataclasses import replace
 from datetime import datetime
 from pathlib import Path
 
+from . import catalog, fuzzer, graph_builder, report, scenarios, visualize
 from . import compare as compare_mod
-from . import fuzzer, graph_builder, report, scenarios, visualize
 from .pipeline import run_pipeline
 from .scenario_base import Scenario
 from .timeline import cli as timeline_cli
+from .timeline.catalog import SCENARIOS as TIMELINE_SCENARIOS
 
 _DEFAULT_OUT = "_devout"
 
@@ -232,6 +234,28 @@ def cmd_graph(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_catalog(args: argparse.Namespace) -> int:
+    if args.timeline:
+        summary = json.loads(Path(args.timeline).read_text(encoding="utf-8"))["scenarios"]
+        for name in sorted(set(TIMELINE_SCENARIOS) - set(summary)):
+            print(f"not in summary: {name}")
+        unexpected = 0
+        for (criterion, name), value in catalog.timeline_failures(summary).items():
+            known = (criterion, name) in catalog.TIMELINE_KNOWN_FAILURES
+            unexpected += not known
+            print(f"{criterion} {name}: {value}{' (known)' if known else ''}")
+        return 1 if unexpected else 0
+    path = Path(__file__).with_name("scenario_catalog.md")
+    text = path.read_text(encoding="utf-8")
+    rows = catalog.all_rows({name: scenarios.get_scenario(name) for name in catalog.ENTRIES})
+    updated = catalog.replace_generated(text, catalog.render(rows))
+    if args.check:
+        return 0 if updated == text else 1
+    path.write_text(updated, encoding="utf-8")
+    print(f"wrote {path}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m devtools",
@@ -293,6 +317,15 @@ def build_parser() -> argparse.ArgumentParser:
     p_graph.add_argument("--out", default=_DEFAULT_OUT, help="PNG 出力ディレクトリ")
     p_graph.add_argument("--save", default=None, help="グラフ spec の保存先（.yaml/.json）")
     p_graph.set_defaults(func=cmd_graph)
+
+    p_catalog = sub.add_parser("catalog", help="シナリオのカタログの生成部分を書き直す")
+    p_catalog.add_argument("--check", action="store_true", help="書き直さず、差分があれば 1 を返す")
+    p_catalog.add_argument(
+        "--timeline",
+        metavar="SUMMARY_JSON",
+        help="timeline run-all の summary.json を合否の基準 C1〜C4 で検査し、既知でない違反があれば 1 を返す",
+    )
+    p_catalog.set_defaults(func=cmd_catalog)
 
     timeline_cli.register(sub)
 

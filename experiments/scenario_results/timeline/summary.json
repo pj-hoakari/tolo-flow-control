@@ -1,0 +1,6162 @@
+{
+ "label": "develop-65bfe74",
+ "created_at": "2026-12-15T23:46:56+09:00",
+ "wall_s": 1576.5968602499925,
+ "workers": 10,
+ "scenarios": {
+  "venue-steady-noise": {
+   "falsifies": "P2 P3",
+   "runs": 5,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "cycles_per_min": 2.0083333333333333,
+   "fires_per_run": 0.0,
+   "fire_times": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": null,
+   "delay_p10_min": null,
+   "delay_p90_min": null,
+   "misses": null,
+   "masked_by_cooldown": 0,
+   "refire_min_min": null,
+   "refire_median_min": null,
+   "proposals_per_hour": 0.0,
+   "route_importance_l1": null,
+   "route_importance_l1_n": 0,
+   "demand_cv_ratio": 1.0795359795655446,
+   "demand_cv_ratio_n": 5,
+   "probe_demand_total_mean": 23.722025576832827,
+   "probe_flow_total_mean": 91.16514522821576,
+   "explained_share": 1.0,
+   "verdicts": {
+    "SKIPPED_NO_TRIGGER": 1205
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 29.163936500204727,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "venue-steady-dwell": {
+   "falsifies": "P3",
+   "runs": 5,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "cycles_per_min": 2.0083333333333333,
+   "fires_per_run": 0.0,
+   "fire_times": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": null,
+   "delay_p10_min": null,
+   "delay_p90_min": null,
+   "misses": null,
+   "masked_by_cooldown": 0,
+   "refire_min_min": null,
+   "refire_median_min": null,
+   "proposals_per_hour": 0.0,
+   "route_importance_l1": null,
+   "route_importance_l1_n": 0,
+   "demand_cv_ratio": 1.141359893328615,
+   "demand_cv_ratio_n": 5,
+   "probe_demand_total_mean": 29.64624729465653,
+   "probe_flow_total_mean": 115.20497925311204,
+   "explained_share": 1.0,
+   "verdicts": {
+    "SKIPPED_NO_TRIGGER": 1205
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 28.749507292173803,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "venue-surge-ramp4": {
+   "falsifies": "latency",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 2.011111111111111,
+   "fires_per_run": 1.0,
+   "fire_times": [
+    [
+     44.5
+    ],
+    [
+     46.0
+    ],
+    [
+     41.5
+    ],
+    [
+     44.5
+    ],
+    [
+     47.0
+    ],
+    [
+     44.0
+    ],
+    [
+     43.0
+    ],
+    [
+     44.5
+    ],
+    [
+     41.5
+    ],
+    [
+     43.0
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 14.25,
+   "delay_p10_min": 11.5,
+   "delay_p90_min": 16.0,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": null,
+   "refire_median_min": null,
+   "proposals_per_hour": 0.6666666666666666,
+   "route_importance_l1": null,
+   "route_importance_l1_n": 0,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 10,
+    "QUEUED": 12,
+    "SKIPPED_COOLDOWN": 909,
+    "SKIPPED_NO_TRIGGER": 879
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 48.184938666876405,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "venue-surge-step3": {
+   "falsifies": "latency",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 2.011111111111111,
+   "fires_per_run": 0.5,
+   "fire_times": [
+    [],
+    [
+     35.5
+    ],
+    [
+     36.0
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+     39.0
+    ],
+    [
+     36.0
+    ],
+    [
+     36.5
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 6.0,
+   "delay_p10_min": 5.5,
+   "delay_p90_min": 6.5,
+   "misses": 5,
+   "masked_by_cooldown": 0,
+   "refire_min_min": null,
+   "refire_median_min": null,
+   "proposals_per_hour": 0.3333333333333333,
+   "route_importance_l1": null,
+   "route_importance_l1_n": 0,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 5,
+    "QUEUED": 2,
+    "SKIPPED_COOLDOWN": 532,
+    "SKIPPED_NO_TRIGGER": 1271
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 49.41202374803834,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "venue-surge-ramp4-hist15": {
+   "falsifies": "P4",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 2.011111111111111,
+   "fires_per_run": 0.4,
+   "fire_times": [
+    [],
+    [
+     47.5
+    ],
+    [],
+    [],
+    [
+     46.0
+    ],
+    [],
+    [
+     46.5
+    ],
+    [],
+    [
+     44.0
+    ],
+    []
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 16.25,
+   "delay_p10_min": 14.0,
+   "delay_p90_min": 16.5,
+   "misses": 6,
+   "masked_by_cooldown": 0,
+   "refire_min_min": null,
+   "refire_median_min": null,
+   "proposals_per_hour": 0.26666666666666666,
+   "route_importance_l1": null,
+   "route_importance_l1_n": 0,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 4,
+    "QUEUED": 1,
+    "SKIPPED_COOLDOWN": 351,
+    "SKIPPED_NO_TRIGGER": 1454
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wall_s": 14.363698249915615,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "venue-surge-ramp4-hist0": {
+   "falsifies": "P4",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 2.0,
+   "fires_per_run": 0.2,
+   "fire_times": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+     43.0
+    ],
+    [],
+    [
+     46.5
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 14.75,
+   "delay_p10_min": 13.0,
+   "delay_p90_min": 13.0,
+   "misses": 8,
+   "masked_by_cooldown": 0,
+   "refire_min_min": null,
+   "refire_median_min": null,
+   "proposals_per_hour": 0.13333333333333333,
+   "route_importance_l1": null,
+   "route_importance_l1_n": 0,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 2,
+    "QUEUED": 1,
+    "SKIPPED_COOLDOWN": 180,
+    "SKIPPED_NO_TRIGGER": 1617
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wall_s": 11.059282041853294,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "venue-persist-k1-per-report": {
+   "falsifies": "P2",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 2.007142857142857,
+   "fires_per_run": 1.5,
+   "fire_times": [
+    [
+     34.0
+    ],
+    [
+     31.5
+    ],
+    [
+     31.5
+    ],
+    [
+     34.0,
+     94.0
+    ],
+    [
+     35.0,
+     95.0
+    ],
+    [
+     32.0
+    ],
+    [
+     32.5,
+     92.5
+    ],
+    [
+     31.0,
+     91.0
+    ],
+    [
+     30.5
+    ],
+    [
+     33.0,
+     93.0
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 12.25,
+   "delay_p10_min": 10.5,
+   "delay_p90_min": 14.0,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 60.0,
+   "refire_median_min": 60.0,
+   "proposals_per_hour": 0.6428571428571428,
+   "route_importance_l1": 1.2385722340027587,
+   "route_importance_l1_n": 5,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 15,
+    "QUEUED": 26,
+    "SKIPPED_COOLDOWN": 1633,
+    "SKIPPED_NO_TRIGGER": 1136
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 58.170460626715794,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "venue-persist-k4-per-report": {
+   "falsifies": "P1",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 8.007142857142858,
+   "fires_per_run": 1.6,
+   "fire_times": [
+    [
+     34.125
+    ],
+    [
+     31.625
+    ],
+    [
+     31.875
+    ],
+    [
+     33.5,
+     93.5
+    ],
+    [
+     33.625,
+     93.625
+    ],
+    [
+     33.0,
+     93.0
+    ],
+    [
+     31.375
+    ],
+    [
+     30.375,
+     90.375
+    ],
+    [
+     31.5,
+     91.5
+    ],
+    [
+     33.375,
+     93.375
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 12.4375,
+   "delay_p10_min": 10.375,
+   "delay_p90_min": 13.625,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 60.0,
+   "refire_median_min": 60.0,
+   "proposals_per_hour": 0.6857142857142857,
+   "route_importance_l1": 1.3353957397181395,
+   "route_importance_l1_n": 6,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 16,
+    "QUEUED": 29,
+    "SKIPPED_COOLDOWN": 7038,
+    "SKIPPED_NO_TRIGGER": 4127
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 404.35167699842714,
+   "invariance_mismatches": 9,
+   "invariance": {
+    "venue-persist-k1-per-report": [
+     0,
+     0,
+     0,
+     0,
+     4,
+     1,
+     3,
+     0,
+     1,
+     0
+    ],
+    "venue-persist-k4-fixed30": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "venue-persist-k4-aligned-per-report": {
+   "falsifies": "P1",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 8.028571428571428,
+   "fires_per_run": 1.5,
+   "fire_times": [
+    [
+     34.0
+    ],
+    [
+     32.0
+    ],
+    [
+     32.0
+    ],
+    [
+     34.0,
+     94.0
+    ],
+    [
+     35.0,
+     95.0
+    ],
+    [
+     32.5,
+     92.5
+    ],
+    [
+     33.0
+    ],
+    [
+     31.5,
+     91.5
+    ],
+    [
+     31.0
+    ],
+    [
+     33.5,
+     93.5
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 12.75,
+   "delay_p10_min": 11.0,
+   "delay_p90_min": 14.0,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 60.0,
+   "refire_median_min": 60.0,
+   "proposals_per_hour": 0.6428571428571428,
+   "route_importance_l1": 1.3813150868643016,
+   "route_importance_l1_n": 5,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 15,
+    "QUEUED": 26,
+    "SKIPPED_COOLDOWN": 6640,
+    "SKIPPED_NO_TRIGGER": 4559
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 464.8731243771035,
+   "invariance_mismatches": 2,
+   "invariance": {
+    "venue-persist-k1-per-report": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "venue-persist-k1-fixed30": {
+   "falsifies": "P2",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 2.007142857142857,
+   "fires_per_run": 1.5,
+   "fire_times": [
+    [
+     34.0
+    ],
+    [
+     31.5
+    ],
+    [
+     31.5
+    ],
+    [
+     34.0,
+     94.0
+    ],
+    [
+     35.0,
+     95.0
+    ],
+    [
+     32.0
+    ],
+    [
+     32.5,
+     92.5
+    ],
+    [
+     31.0,
+     91.0
+    ],
+    [
+     30.5
+    ],
+    [
+     33.0,
+     93.0
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 12.25,
+   "delay_p10_min": 10.5,
+   "delay_p90_min": 14.0,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 60.0,
+   "refire_median_min": 60.0,
+   "proposals_per_hour": 0.6428571428571428,
+   "route_importance_l1": 1.2385722340027587,
+   "route_importance_l1_n": 5,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 15,
+    "QUEUED": 26,
+    "SKIPPED_COOLDOWN": 1633,
+    "SKIPPED_NO_TRIGGER": 1136
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 60.37212170800194,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "venue-persist-k4-fixed30": {
+   "falsifies": "P1",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 2.007142857142857,
+   "fires_per_run": 1.7,
+   "fire_times": [
+    [
+     34.0
+    ],
+    [
+     31.5
+    ],
+    [
+     32.0
+    ],
+    [
+     33.5,
+     93.5
+    ],
+    [
+     33.5,
+     93.5
+    ],
+    [
+     33.0,
+     93.0
+    ],
+    [
+     31.5,
+     91.5
+    ],
+    [
+     30.5,
+     90.5
+    ],
+    [
+     31.5,
+     91.5
+    ],
+    [
+     33.5,
+     93.5
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 12.5,
+   "delay_p10_min": 10.5,
+   "delay_p90_min": 13.5,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 60.0,
+   "refire_median_min": 60.0,
+   "proposals_per_hour": 0.7285714285714285,
+   "route_importance_l1": 1.3673249234550549,
+   "route_importance_l1_n": 7,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 17,
+    "QUEUED": 27,
+    "SKIPPED_COOLDOWN": 1829,
+    "SKIPPED_NO_TRIGGER": 937
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 45.33047862583771,
+   "invariance_mismatches": 6,
+   "invariance": {
+    "venue-persist-k1-fixed30": [
+     0,
+     0,
+     0,
+     0,
+     4,
+     1,
+     0,
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  "venue-persist-k1-per-report-clean": {
+   "falsifies": "P1",
+   "runs": 1,
+   "seeds": [
+    0
+   ],
+   "cycles_per_min": 2.007142857142857,
+   "fires_per_run": 1.0,
+   "fire_times": [
+    [
+     33.0
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 13.0,
+   "delay_p10_min": 13.0,
+   "delay_p90_min": 13.0,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": null,
+   "refire_median_min": null,
+   "proposals_per_hour": 0.42857142857142855,
+   "route_importance_l1": null,
+   "route_importance_l1_n": 0,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 1,
+    "QUEUED": 2,
+    "SKIPPED_COOLDOWN": 117,
+    "SKIPPED_NO_TRIGGER": 161
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7
+   ],
+   "wall_s": 5.144737166119739,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "venue-persist-k4-per-report-clean": {
+   "falsifies": "P1",
+   "runs": 1,
+   "seeds": [
+    0
+   ],
+   "cycles_per_min": 8.007142857142858,
+   "fires_per_run": 1.0,
+   "fire_times": [
+    [
+     33.125
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 13.125,
+   "delay_p10_min": 13.125,
+   "delay_p90_min": 13.125,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": null,
+   "refire_median_min": null,
+   "proposals_per_hour": 0.42857142857142855,
+   "route_importance_l1": null,
+   "route_importance_l1_n": 0,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 1,
+    "QUEUED": 2,
+    "SKIPPED_COOLDOWN": 477,
+    "SKIPPED_NO_TRIGGER": 641
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7
+   ],
+   "wall_s": 56.06181020895019,
+   "invariance_mismatches": 0,
+   "invariance": {
+    "venue-persist-k1-per-report-clean": [
+     0
+    ],
+    "venue-persist-k4-fixed30-clean": [
+     0
+    ]
+   }
+  },
+  "venue-persist-k4-aligned-per-report-clean": {
+   "falsifies": "P1",
+   "runs": 1,
+   "seeds": [
+    0
+   ],
+   "cycles_per_min": 8.028571428571428,
+   "fires_per_run": 1.0,
+   "fire_times": [
+    [
+     33.0
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 13.0,
+   "delay_p10_min": 13.0,
+   "delay_p90_min": 13.0,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": null,
+   "refire_median_min": null,
+   "proposals_per_hour": 0.42857142857142855,
+   "route_importance_l1": null,
+   "route_importance_l1_n": 0,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 1,
+    "QUEUED": 5,
+    "SKIPPED_COOLDOWN": 474,
+    "SKIPPED_NO_TRIGGER": 644
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7
+   ],
+   "wall_s": 53.46372862509452,
+   "invariance_mismatches": 0,
+   "invariance": {
+    "venue-persist-k1-per-report-clean": [
+     0
+    ]
+   }
+  },
+  "venue-persist-k1-fixed30-clean": {
+   "falsifies": "P1",
+   "runs": 1,
+   "seeds": [
+    0
+   ],
+   "cycles_per_min": 2.007142857142857,
+   "fires_per_run": 1.0,
+   "fire_times": [
+    [
+     33.0
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 13.0,
+   "delay_p10_min": 13.0,
+   "delay_p90_min": 13.0,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": null,
+   "refire_median_min": null,
+   "proposals_per_hour": 0.42857142857142855,
+   "route_importance_l1": null,
+   "route_importance_l1_n": 0,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 1,
+    "QUEUED": 2,
+    "SKIPPED_COOLDOWN": 117,
+    "SKIPPED_NO_TRIGGER": 161
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7
+   ],
+   "wall_s": 5.135691958013922,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "venue-persist-k4-fixed30-clean": {
+   "falsifies": "P1",
+   "runs": 1,
+   "seeds": [
+    0
+   ],
+   "cycles_per_min": 2.007142857142857,
+   "fires_per_run": 1.0,
+   "fire_times": [
+    [
+     33.0
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 13.0,
+   "delay_p10_min": 13.0,
+   "delay_p90_min": 13.0,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": null,
+   "refire_median_min": null,
+   "proposals_per_hour": 0.42857142857142855,
+   "route_importance_l1": null,
+   "route_importance_l1_n": 0,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 1,
+    "QUEUED": 2,
+    "SKIPPED_COOLDOWN": 117,
+    "SKIPPED_NO_TRIGGER": 161
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7
+   ],
+   "wall_s": 4.200684749986976,
+   "invariance_mismatches": 0,
+   "invariance": {
+    "venue-persist-k1-fixed30-clean": [
+     0
+    ]
+   }
+  },
+  "venue-persist-plateau": {
+   "falsifies": "P2",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 2.007142857142857,
+   "fires_per_run": 1.7,
+   "fire_times": [
+    [
+     34.0
+    ],
+    [
+     31.5,
+     91.5
+    ],
+    [
+     31.5,
+     91.5
+    ],
+    [
+     34.0,
+     94.0
+    ],
+    [
+     35.0
+    ],
+    [
+     32.0,
+     92.0
+    ],
+    [
+     32.5,
+     92.5
+    ],
+    [
+     31.0
+    ],
+    [
+     30.5,
+     90.5
+    ],
+    [
+     33.0,
+     93.0
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 12.25,
+   "delay_p10_min": 10.5,
+   "delay_p90_min": 14.0,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 60.0,
+   "refire_median_min": 60.0,
+   "proposals_per_hour": 0.7285714285714285,
+   "route_importance_l1": 1.263984482758992,
+   "route_importance_l1_n": 7,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 17,
+    "QUEUED": 26,
+    "SKIPPED_COOLDOWN": 1834,
+    "SKIPPED_NO_TRIGGER": 933
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 59.95207425043918,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "venue-growth-k1-per-report": {
+   "falsifies": "P1",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 2.00625,
+   "fires_per_run": 2.4,
+   "fire_times": [
+    [
+     42.5,
+     102.5
+    ],
+    [
+     40.0,
+     100.0,
+     160.0
+    ],
+    [
+     36.0,
+     96.0,
+     156.0
+    ],
+    [
+     40.5,
+     100.5
+    ],
+    [
+     41.0,
+     101.0
+    ],
+    [
+     40.5,
+     100.5
+    ],
+    [
+     45.0,
+     105.0
+    ],
+    [
+     43.5,
+     103.5
+    ],
+    [
+     38.0,
+     98.0,
+     158.0
+    ],
+    [
+     39.0,
+     99.0,
+     159.0
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 20.5,
+   "delay_p10_min": 16.0,
+   "delay_p90_min": 23.5,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 60.0,
+   "refire_median_min": 60.0,
+   "proposals_per_hour": 0.9,
+   "route_importance_l1": 2.102314749697563,
+   "route_importance_l1_n": 14,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 24,
+    "QUEUED": 607,
+    "SKIPPED_COOLDOWN": 1767,
+    "SKIPPED_NO_TRIGGER": 812
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 84.34373183525167,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "venue-growth-k4-per-report": {
+   "falsifies": "P1",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 8.00625,
+   "fires_per_run": 2.4,
+   "fire_times": [
+    [
+     41.5,
+     101.5
+    ],
+    [
+     39.375,
+     99.375,
+     159.375
+    ],
+    [
+     39.0,
+     99.0,
+     159.0
+    ],
+    [
+     39.5,
+     99.5,
+     159.5
+    ],
+    [
+     40.25,
+     100.25
+    ],
+    [
+     41.25,
+     101.25
+    ],
+    [
+     48.5,
+     108.5
+    ],
+    [
+     43.0,
+     103.0
+    ],
+    [
+     38.125,
+     98.125,
+     158.125
+    ],
+    [
+     40.875,
+     100.875
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 20.5625,
+   "delay_p10_min": 18.125,
+   "delay_p90_min": 23.0,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 60.0,
+   "refire_median_min": 60.0,
+   "proposals_per_hour": 0.9,
+   "route_importance_l1": 2.1240596847499438,
+   "route_importance_l1_n": 14,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 24,
+    "QUEUED": 683,
+    "SKIPPED_COOLDOWN": 8812,
+    "SKIPPED_NO_TRIGGER": 3291
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 672.0065237486269,
+   "invariance_mismatches": 16,
+   "invariance": {
+    "venue-growth-k1-per-report": [
+     0,
+     0,
+     6,
+     1,
+     0,
+     0,
+     4,
+     0,
+     0,
+     5
+    ]
+   }
+  },
+  "venue-growth-k4-aligned-per-report": {
+   "falsifies": "P1",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 8.025,
+   "fires_per_run": 2.4,
+   "fire_times": [
+    [
+     42.5,
+     102.5
+    ],
+    [
+     36.5,
+     96.5,
+     156.5
+    ],
+    [
+     36.5,
+     96.5,
+     156.5
+    ],
+    [
+     41.0,
+     101.0
+    ],
+    [
+     41.5,
+     101.5
+    ],
+    [
+     40.5,
+     100.5
+    ],
+    [
+     45.0,
+     105.0
+    ],
+    [
+     44.0,
+     104.0
+    ],
+    [
+     38.5,
+     98.5,
+     158.5
+    ],
+    [
+     39.0,
+     99.0,
+     159.0
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 20.75,
+   "delay_p10_min": 16.5,
+   "delay_p90_min": 24.0,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 60.0,
+   "refire_median_min": 60.0,
+   "proposals_per_hour": 0.9,
+   "route_importance_l1": 1.9441261040464652,
+   "route_importance_l1_n": 14,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 24,
+    "QUEUED": 631,
+    "SKIPPED_COOLDOWN": 8938,
+    "SKIPPED_NO_TRIGGER": 3247
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 692.0383045410272,
+   "invariance_mismatches": 6,
+   "invariance": {
+    "venue-growth-k1-per-report": [
+     0,
+     6,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "venue-growth-k4-fixed30": {
+   "falsifies": "P1",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 2.00625,
+   "fires_per_run": 2.5,
+   "fire_times": [
+    [
+     41.5,
+     101.5
+    ],
+    [
+     39.5,
+     99.5,
+     159.5
+    ],
+    [
+     39.0,
+     99.0,
+     159.0
+    ],
+    [
+     39.5,
+     99.5,
+     159.5
+    ],
+    [
+     40.0,
+     100.0,
+     160.0
+    ],
+    [
+     41.0,
+     101.0
+    ],
+    [
+     48.5,
+     108.5
+    ],
+    [
+     43.0,
+     103.0
+    ],
+    [
+     38.0,
+     98.0,
+     158.0
+    ],
+    [
+     41.0,
+     101.0
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 20.5,
+   "delay_p10_min": 18.0,
+   "delay_p90_min": 23.0,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 60.0,
+   "refire_median_min": 60.0,
+   "proposals_per_hour": 0.9375,
+   "route_importance_l1": 1.872353031972907,
+   "route_importance_l1_n": 15,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 25,
+    "QUEUED": 622,
+    "SKIPPED_COOLDOWN": 1741,
+    "SKIPPED_NO_TRIGGER": 822
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 82.32897308305837,
+   "invariance_mismatches": 17,
+   "invariance": {
+    "venue-growth-k1-per-report": [
+     0,
+     0,
+     6,
+     1,
+     1,
+     0,
+     4,
+     0,
+     0,
+     5
+    ]
+   }
+  },
+  "venue-growth-k4-fixed15": {
+   "falsifies": "P1",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 4.00625,
+   "fires_per_run": 2.4,
+   "fire_times": [
+    [
+     41.5,
+     101.5
+    ],
+    [
+     39.5,
+     99.5,
+     159.5
+    ],
+    [
+     39.0,
+     99.0,
+     159.0
+    ],
+    [
+     39.5,
+     99.5,
+     159.5
+    ],
+    [
+     40.25,
+     100.25
+    ],
+    [
+     41.25,
+     101.25
+    ],
+    [
+     48.5,
+     108.5
+    ],
+    [
+     43.0,
+     103.0
+    ],
+    [
+     38.25,
+     98.25,
+     158.25
+    ],
+    [
+     41.0,
+     101.0
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 20.625,
+   "delay_p10_min": 18.25,
+   "delay_p90_min": 23.0,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 60.0,
+   "refire_median_min": 60.0,
+   "proposals_per_hour": 0.9,
+   "route_importance_l1": 2.1240950322044503,
+   "route_importance_l1_n": 14,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 24,
+    "QUEUED": 639,
+    "SKIPPED_COOLDOWN": 4100,
+    "SKIPPED_NO_TRIGGER": 1647
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 201.28308566496707,
+   "invariance_mismatches": 16,
+   "invariance": {
+    "venue-growth-k1-per-report": [
+     0,
+     0,
+     6,
+     1,
+     0,
+     0,
+     4,
+     0,
+     0,
+     5
+    ]
+   }
+  },
+  "venue-worsen-k1-per-report": {
+   "falsifies": "refire",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 2.007142857142857,
+   "fires_per_run": 2.0,
+   "fire_times": [
+    [
+     34.0,
+     94.0
+    ],
+    [
+     31.5,
+     91.5
+    ],
+    [
+     31.5,
+     91.5
+    ],
+    [
+     34.0,
+     94.0
+    ],
+    [
+     35.0,
+     95.0
+    ],
+    [
+     32.0,
+     92.0
+    ],
+    [
+     32.5,
+     92.5
+    ],
+    [
+     31.0,
+     91.0
+    ],
+    [
+     30.5,
+     90.5
+    ],
+    [
+     33.0,
+     93.0
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 12.25,
+   "delay_p10_min": 10.5,
+   "delay_p90_min": 14.0,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 60.0,
+   "refire_median_min": 60.0,
+   "proposals_per_hour": 0.8571428571428571,
+   "route_importance_l1": 2.5211972455846383,
+   "route_importance_l1_n": 10,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 20,
+    "QUEUED": 62,
+    "SKIPPED_COOLDOWN": 2078,
+    "SKIPPED_NO_TRIGGER": 650
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 66.81511212605983,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "venue-worsen-k4-per-report": {
+   "falsifies": "refire",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 8.007142857142858,
+   "fires_per_run": 2.0,
+   "fire_times": [
+    [
+     34.125,
+     94.125
+    ],
+    [
+     31.625,
+     91.625
+    ],
+    [
+     31.875,
+     91.875
+    ],
+    [
+     33.5,
+     93.5
+    ],
+    [
+     33.625,
+     93.625
+    ],
+    [
+     33.0,
+     93.0
+    ],
+    [
+     31.375,
+     91.375
+    ],
+    [
+     30.375,
+     90.375
+    ],
+    [
+     31.5,
+     91.5
+    ],
+    [
+     33.375,
+     93.375
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 12.4375,
+   "delay_p10_min": 10.375,
+   "delay_p90_min": 13.625,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 60.0,
+   "refire_median_min": 60.0,
+   "proposals_per_hour": 0.8571428571428571,
+   "route_importance_l1": 2.8317895759812006,
+   "route_importance_l1_n": 10,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 20,
+    "QUEUED": 74,
+    "SKIPPED_COOLDOWN": 8521,
+    "SKIPPED_NO_TRIGGER": 2595
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 606.028477791464,
+   "invariance_mismatches": 8,
+   "invariance": {
+    "venue-worsen-k1-per-report": [
+     0,
+     0,
+     0,
+     0,
+     4,
+     0,
+     4,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "venue-worsen-k4-aligned-per-report": {
+   "falsifies": "refire",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 8.028571428571428,
+   "fires_per_run": 2.0,
+   "fire_times": [
+    [
+     34.0,
+     94.0
+    ],
+    [
+     32.0,
+     92.0
+    ],
+    [
+     32.0,
+     92.0
+    ],
+    [
+     34.0,
+     94.0
+    ],
+    [
+     35.0,
+     95.0
+    ],
+    [
+     32.5,
+     92.5
+    ],
+    [
+     33.0,
+     93.0
+    ],
+    [
+     31.5,
+     91.5
+    ],
+    [
+     31.0,
+     91.0
+    ],
+    [
+     33.5,
+     93.5
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 12.75,
+   "delay_p10_min": 11.0,
+   "delay_p90_min": 14.0,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 60.0,
+   "refire_median_min": 60.0,
+   "proposals_per_hour": 0.8571428571428571,
+   "route_importance_l1": 2.730168282980121,
+   "route_importance_l1_n": 10,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 20,
+    "QUEUED": 72,
+    "SKIPPED_COOLDOWN": 8513,
+    "SKIPPED_NO_TRIGGER": 2635
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 609.848194792401,
+   "invariance_mismatches": 0,
+   "invariance": {
+    "venue-worsen-k1-per-report": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "venue-worsen-k4-fixed30": {
+   "falsifies": "refire",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 2.007142857142857,
+   "fires_per_run": 2.0,
+   "fire_times": [
+    [
+     34.0,
+     94.0
+    ],
+    [
+     31.5,
+     91.5
+    ],
+    [
+     32.0,
+     92.0
+    ],
+    [
+     33.5,
+     93.5
+    ],
+    [
+     33.5,
+     93.5
+    ],
+    [
+     33.0,
+     93.0
+    ],
+    [
+     31.5,
+     91.5
+    ],
+    [
+     30.5,
+     90.5
+    ],
+    [
+     31.5,
+     91.5
+    ],
+    [
+     33.5,
+     93.5
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 12.5,
+   "delay_p10_min": 10.5,
+   "delay_p90_min": 13.5,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 60.0,
+   "refire_median_min": 60.0,
+   "proposals_per_hour": 0.8571428571428571,
+   "route_importance_l1": 2.837665807689798,
+   "route_importance_l1_n": 10,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 20,
+    "QUEUED": 62,
+    "SKIPPED_COOLDOWN": 2079,
+    "SKIPPED_NO_TRIGGER": 649
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 62.5863670820836,
+   "invariance_mismatches": 4,
+   "invariance": {
+    "venue-worsen-k1-per-report": [
+     0,
+     0,
+     0,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "venue-worsen-k4-fixed15": {
+   "falsifies": "refire",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 4.007142857142857,
+   "fires_per_run": 2.0,
+   "fire_times": [
+    [
+     34.25,
+     94.25
+    ],
+    [
+     31.75,
+     91.75
+    ],
+    [
+     32.0,
+     92.0
+    ],
+    [
+     33.5,
+     93.5
+    ],
+    [
+     33.75,
+     93.75
+    ],
+    [
+     33.0,
+     93.0
+    ],
+    [
+     31.5,
+     91.5
+    ],
+    [
+     30.5,
+     90.5
+    ],
+    [
+     31.5,
+     91.5
+    ],
+    [
+     33.5,
+     93.5
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 12.5,
+   "delay_p10_min": 10.5,
+   "delay_p90_min": 13.75,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 60.0,
+   "refire_median_min": 60.0,
+   "proposals_per_hour": 0.8571428571428571,
+   "route_importance_l1": 2.809072743092497,
+   "route_importance_l1_n": 10,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 20,
+    "QUEUED": 74,
+    "SKIPPED_COOLDOWN": 4215,
+    "SKIPPED_NO_TRIGGER": 1301
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 175.85720787593164,
+   "invariance_mismatches": 4,
+   "invariance": {
+    "venue-worsen-k1-per-report": [
+     0,
+     0,
+     0,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "venue-mild-k1-per-report": {
+   "falsifies": "P2",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 2.007142857142857,
+   "fires_per_run": 1.6,
+   "fire_times": [
+    [
+     42.5,
+     102.5
+    ],
+    [
+     40.0,
+     100.0
+    ],
+    [
+     36.0
+    ],
+    [
+     40.5
+    ],
+    [
+     41.0
+    ],
+    [
+     40.5,
+     100.5
+    ],
+    [
+     45.0,
+     105.0
+    ],
+    [
+     43.5,
+     103.5
+    ],
+    [
+     38.0
+    ],
+    [
+     39.0,
+     99.0
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 20.5,
+   "delay_p10_min": 16.0,
+   "delay_p90_min": 23.5,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 60.0,
+   "refire_median_min": 60.0,
+   "proposals_per_hour": 0.6857142857142857,
+   "route_importance_l1": 2.024683898113487,
+   "route_importance_l1_n": 6,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 16,
+    "QUEUED": 43,
+    "SKIPPED_COOLDOWN": 1606,
+    "SKIPPED_NO_TRIGGER": 1145
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 69.46820921031758,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "venue-mild-k4-per-report": {
+   "falsifies": "P2",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 8.007142857142858,
+   "fires_per_run": 1.5,
+   "fire_times": [
+    [
+     41.5
+    ],
+    [
+     39.375,
+     99.375
+    ],
+    [
+     39.0
+    ],
+    [
+     39.5,
+     99.5
+    ],
+    [
+     40.25
+    ],
+    [
+     41.25,
+     101.25
+    ],
+    [
+     48.5
+    ],
+    [
+     43.0,
+     103.0
+    ],
+    [
+     38.125
+    ],
+    [
+     40.875,
+     100.875
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 20.5625,
+   "delay_p10_min": 18.125,
+   "delay_p90_min": 23.0,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 60.0,
+   "refire_median_min": 60.0,
+   "proposals_per_hour": 0.6428571428571428,
+   "route_importance_l1": 1.5410359008541268,
+   "route_importance_l1_n": 5,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 15,
+    "QUEUED": 47,
+    "SKIPPED_COOLDOWN": 6311,
+    "SKIPPED_NO_TRIGGER": 4837
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 605.636525163427,
+   "invariance_mismatches": 11,
+   "invariance": {
+    "venue-mild-k1-per-report": [
+     1,
+     0,
+     2,
+     1,
+     0,
+     0,
+     3,
+     0,
+     0,
+     4
+    ]
+   }
+  },
+  "venue-mild-k4-aligned-per-report": {
+   "falsifies": "P2",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 8.028571428571428,
+   "fires_per_run": 1.8,
+   "fire_times": [
+    [
+     42.5,
+     102.5
+    ],
+    [
+     36.5,
+     96.5
+    ],
+    [
+     36.5
+    ],
+    [
+     41.0
+    ],
+    [
+     41.5,
+     101.5
+    ],
+    [
+     40.5,
+     100.5
+    ],
+    [
+     45.0,
+     105.0
+    ],
+    [
+     44.0,
+     104.0
+    ],
+    [
+     38.5,
+     98.5
+    ],
+    [
+     39.0,
+     99.0
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 20.75,
+   "delay_p10_min": 16.5,
+   "delay_p90_min": 24.0,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 60.0,
+   "refire_median_min": 60.0,
+   "proposals_per_hour": 0.7714285714285714,
+   "route_importance_l1": 1.8783247576778606,
+   "route_importance_l1_n": 8,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 18,
+    "QUEUED": 48,
+    "SKIPPED_COOLDOWN": 7259,
+    "SKIPPED_NO_TRIGGER": 3915
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 609.6500532913487,
+   "invariance_mismatches": 6,
+   "invariance": {
+    "venue-mild-k1-per-report": [
+     0,
+     4,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  "venue-mild-k4-fixed30": {
+   "falsifies": "P2",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 2.007142857142857,
+   "fires_per_run": 1.5,
+   "fire_times": [
+    [
+     41.5
+    ],
+    [
+     39.5,
+     99.5
+    ],
+    [
+     39.0
+    ],
+    [
+     39.5,
+     99.5
+    ],
+    [
+     40.0
+    ],
+    [
+     41.0,
+     101.0
+    ],
+    [
+     48.5
+    ],
+    [
+     43.0,
+     103.0
+    ],
+    [
+     38.0
+    ],
+    [
+     41.0,
+     101.0
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 20.5,
+   "delay_p10_min": 18.0,
+   "delay_p90_min": 23.0,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 60.0,
+   "refire_median_min": 60.0,
+   "proposals_per_hour": 0.6428571428571428,
+   "route_importance_l1": 1.3662908342249858,
+   "route_importance_l1_n": 5,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 15,
+    "QUEUED": 42,
+    "SKIPPED_COOLDOWN": 1540,
+    "SKIPPED_NO_TRIGGER": 1213
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 61.77533425018191,
+   "invariance_mismatches": 11,
+   "invariance": {
+    "venue-mild-k1-per-report": [
+     1,
+     0,
+     2,
+     1,
+     0,
+     0,
+     3,
+     0,
+     0,
+     4
+    ]
+   }
+  },
+  "venue-mild-k4-fixed15": {
+   "falsifies": "P2",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 4.007142857142857,
+   "fires_per_run": 1.5,
+   "fire_times": [
+    [
+     41.5
+    ],
+    [
+     39.5,
+     99.5
+    ],
+    [
+     39.0
+    ],
+    [
+     39.5,
+     99.5
+    ],
+    [
+     40.25
+    ],
+    [
+     41.25,
+     101.25
+    ],
+    [
+     48.5
+    ],
+    [
+     43.0,
+     103.0
+    ],
+    [
+     38.25
+    ],
+    [
+     41.0,
+     101.0
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 20.625,
+   "delay_p10_min": 18.25,
+   "delay_p90_min": 23.0,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 60.0,
+   "refire_median_min": 60.0,
+   "proposals_per_hour": 0.6428571428571428,
+   "route_importance_l1": 1.5419100279477944,
+   "route_importance_l1_n": 5,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 15,
+    "QUEUED": 46,
+    "SKIPPED_COOLDOWN": 3127,
+    "SKIPPED_NO_TRIGGER": 2422
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 177.82682729139924,
+   "invariance_mismatches": 11,
+   "invariance": {
+    "venue-mild-k1-per-report": [
+     1,
+     0,
+     2,
+     1,
+     0,
+     0,
+     3,
+     0,
+     0,
+     4
+    ]
+   }
+  },
+  "venue-growth-with-diversity-k1-per-report": {
+   "falsifies": "P1 P2",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 2.00625,
+   "fires_per_run": 2.4,
+   "fire_times": [
+    [
+     42.5,
+     102.5
+    ],
+    [
+     40.0,
+     100.0,
+     160.0
+    ],
+    [
+     36.0,
+     96.0,
+     156.0
+    ],
+    [
+     40.5,
+     100.5
+    ],
+    [
+     41.0,
+     101.0
+    ],
+    [
+     40.5,
+     100.5
+    ],
+    [
+     45.0,
+     105.0
+    ],
+    [
+     43.5,
+     103.5
+    ],
+    [
+     38.0,
+     98.0,
+     158.0
+    ],
+    [
+     39.0,
+     99.0,
+     159.0
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 20.5,
+   "delay_p10_min": 16.0,
+   "delay_p90_min": 23.5,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 60.0,
+   "refire_median_min": 60.0,
+   "proposals_per_hour": 0.9,
+   "route_importance_l1": 2.102314749697563,
+   "route_importance_l1_n": 14,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 24,
+    "QUEUED": 607,
+    "SKIPPED_COOLDOWN": 1767,
+    "SKIPPED_NO_TRIGGER": 812
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 89.26686433074065,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "venue-growth-with-diversity-k4-per-report": {
+   "falsifies": "P1 P2",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 8.00625,
+   "fires_per_run": 2.4,
+   "fire_times": [
+    [
+     41.5,
+     101.5
+    ],
+    [
+     39.375,
+     99.375,
+     159.375
+    ],
+    [
+     39.0,
+     99.0,
+     159.0
+    ],
+    [
+     39.5,
+     99.5,
+     159.5
+    ],
+    [
+     40.25,
+     100.25
+    ],
+    [
+     41.25,
+     101.25
+    ],
+    [
+     48.5,
+     108.5
+    ],
+    [
+     43.0,
+     103.0
+    ],
+    [
+     38.125,
+     98.125,
+     158.125
+    ],
+    [
+     40.875,
+     100.875
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 20.5625,
+   "delay_p10_min": 18.125,
+   "delay_p90_min": 23.0,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 60.0,
+   "refire_median_min": 60.0,
+   "proposals_per_hour": 0.9,
+   "route_importance_l1": 2.1240596847499438,
+   "route_importance_l1_n": 14,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 24,
+    "QUEUED": 683,
+    "SKIPPED_COOLDOWN": 8812,
+    "SKIPPED_NO_TRIGGER": 3291
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 669.7146687915083,
+   "invariance_mismatches": 16,
+   "invariance": {
+    "venue-growth-with-diversity-k1-per-report": [
+     0,
+     0,
+     6,
+     1,
+     0,
+     0,
+     4,
+     0,
+     0,
+     5
+    ]
+   }
+  },
+  "venue-growth-with-diversity-k4-fixed30": {
+   "falsifies": "P1 P2",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 2.00625,
+   "fires_per_run": 2.5,
+   "fire_times": [
+    [
+     41.5,
+     101.5
+    ],
+    [
+     39.5,
+     99.5,
+     159.5
+    ],
+    [
+     39.0,
+     99.0,
+     159.0
+    ],
+    [
+     39.5,
+     99.5,
+     159.5
+    ],
+    [
+     40.0,
+     100.0,
+     160.0
+    ],
+    [
+     41.0,
+     101.0
+    ],
+    [
+     48.5,
+     108.5
+    ],
+    [
+     43.0,
+     103.0
+    ],
+    [
+     38.0,
+     98.0,
+     158.0
+    ],
+    [
+     41.0,
+     101.0
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 20.5,
+   "delay_p10_min": 18.0,
+   "delay_p90_min": 23.0,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 60.0,
+   "refire_median_min": 60.0,
+   "proposals_per_hour": 0.9375,
+   "route_importance_l1": 1.872353031972907,
+   "route_importance_l1_n": 15,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 25,
+    "QUEUED": 622,
+    "SKIPPED_COOLDOWN": 1741,
+    "SKIPPED_NO_TRIGGER": 822
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 84.31598374969326,
+   "invariance_mismatches": 17,
+   "invariance": {
+    "venue-growth-with-diversity-k1-per-report": [
+     0,
+     0,
+     6,
+     1,
+     1,
+     0,
+     4,
+     0,
+     0,
+     5
+    ]
+   }
+  },
+  "venue-worsen-with-diversity-k1-per-report": {
+   "falsifies": "refire",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 2.007142857142857,
+   "fires_per_run": 2.0,
+   "fire_times": [
+    [
+     34.0,
+     94.0
+    ],
+    [
+     31.5,
+     91.5
+    ],
+    [
+     31.5,
+     91.5
+    ],
+    [
+     34.0,
+     94.0
+    ],
+    [
+     35.0,
+     95.0
+    ],
+    [
+     32.0,
+     92.0
+    ],
+    [
+     32.5,
+     92.5
+    ],
+    [
+     31.0,
+     91.0
+    ],
+    [
+     30.5,
+     90.5
+    ],
+    [
+     33.0,
+     93.0
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 12.25,
+   "delay_p10_min": 10.5,
+   "delay_p90_min": 14.0,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 60.0,
+   "refire_median_min": 60.0,
+   "proposals_per_hour": 0.8571428571428571,
+   "route_importance_l1": 2.5211972455846383,
+   "route_importance_l1_n": 10,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 20,
+    "QUEUED": 62,
+    "SKIPPED_COOLDOWN": 2078,
+    "SKIPPED_NO_TRIGGER": 650
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 68.22954566613771,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "venue-worsen-with-diversity-k4-per-report": {
+   "falsifies": "refire",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 8.007142857142858,
+   "fires_per_run": 2.0,
+   "fire_times": [
+    [
+     34.125,
+     94.125
+    ],
+    [
+     31.625,
+     91.625
+    ],
+    [
+     31.875,
+     91.875
+    ],
+    [
+     33.5,
+     93.5
+    ],
+    [
+     33.625,
+     93.625
+    ],
+    [
+     33.0,
+     93.0
+    ],
+    [
+     31.375,
+     91.375
+    ],
+    [
+     30.375,
+     90.375
+    ],
+    [
+     31.5,
+     91.5
+    ],
+    [
+     33.375,
+     93.375
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 12.4375,
+   "delay_p10_min": 10.375,
+   "delay_p90_min": 13.625,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 60.0,
+   "refire_median_min": 60.0,
+   "proposals_per_hour": 0.8571428571428571,
+   "route_importance_l1": 2.8317895759812006,
+   "route_importance_l1_n": 10,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 20,
+    "QUEUED": 74,
+    "SKIPPED_COOLDOWN": 8521,
+    "SKIPPED_NO_TRIGGER": 2595
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 622.8817626240198,
+   "invariance_mismatches": 8,
+   "invariance": {
+    "venue-worsen-with-diversity-k1-per-report": [
+     0,
+     0,
+     0,
+     0,
+     4,
+     0,
+     4,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "venue-worsen-with-diversity-k4-fixed30": {
+   "falsifies": "refire",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 2.007142857142857,
+   "fires_per_run": 2.0,
+   "fire_times": [
+    [
+     34.0,
+     94.0
+    ],
+    [
+     31.5,
+     91.5
+    ],
+    [
+     32.0,
+     92.0
+    ],
+    [
+     33.5,
+     93.5
+    ],
+    [
+     33.5,
+     93.5
+    ],
+    [
+     33.0,
+     93.0
+    ],
+    [
+     31.5,
+     91.5
+    ],
+    [
+     30.5,
+     90.5
+    ],
+    [
+     31.5,
+     91.5
+    ],
+    [
+     33.5,
+     93.5
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 12.5,
+   "delay_p10_min": 10.5,
+   "delay_p90_min": 13.5,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 60.0,
+   "refire_median_min": 60.0,
+   "proposals_per_hour": 0.8571428571428571,
+   "route_importance_l1": 2.837665807689798,
+   "route_importance_l1_n": 10,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 20,
+    "QUEUED": 62,
+    "SKIPPED_COOLDOWN": 2079,
+    "SKIPPED_NO_TRIGGER": 649
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 66.48799400124699,
+   "invariance_mismatches": 4,
+   "invariance": {
+    "venue-worsen-with-diversity-k1-per-report": [
+     0,
+     0,
+     0,
+     0,
+     4,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "venue-growth-diversity1-k1-per-report": {
+   "falsifies": "P1 P2",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 2.00625,
+   "fires_per_run": 3.0,
+   "fire_times": [
+    [
+     42.5,
+     59.5,
+     119.5
+    ],
+    [
+     40.0,
+     59.0,
+     119.0
+    ],
+    [
+     36.0,
+     60.0,
+     120.0
+    ],
+    [
+     40.5,
+     61.5,
+     121.5
+    ],
+    [
+     41.0,
+     55.0,
+     115.0
+    ],
+    [
+     40.5,
+     56.5,
+     116.5
+    ],
+    [
+     45.0,
+     53.0,
+     113.0
+    ],
+    [
+     43.5,
+     63.0,
+     123.0
+    ],
+    [
+     38.0,
+     64.0,
+     124.0
+    ],
+    [
+     39.0,
+     57.5,
+     117.5
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 20.5,
+   "delay_p10_min": 16.0,
+   "delay_p90_min": 23.5,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 8.0,
+   "refire_median_min": 43.0,
+   "proposals_per_hour": 1.125,
+   "route_importance_l1": 1.4315615983877943,
+   "route_importance_l1_n": 20,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 30,
+    "QUEUED": 595,
+    "SKIPPED_COOLDOWN": 1773,
+    "SKIPPED_NO_TRIGGER": 812
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 89.89793337532319,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "venue-growth-diversity1-k4-per-report": {
+   "falsifies": "P1 P2",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 8.00625,
+   "fires_per_run": 3.0,
+   "fire_times": [
+    [
+     41.5,
+     59.0,
+     119.0
+    ],
+    [
+     39.375,
+     59.625,
+     119.625
+    ],
+    [
+     39.0,
+     59.5,
+     119.5
+    ],
+    [
+     39.5,
+     58.5,
+     118.5
+    ],
+    [
+     40.25,
+     57.0,
+     117.0
+    ],
+    [
+     41.25,
+     59.625,
+     119.625
+    ],
+    [
+     48.5,
+     54.125,
+     114.125
+    ],
+    [
+     43.0,
+     61.0,
+     121.0
+    ],
+    [
+     38.125,
+     63.75,
+     123.75
+    ],
+    [
+     40.875,
+     58.75,
+     118.75
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 20.5625,
+   "delay_p10_min": 18.125,
+   "delay_p90_min": 23.0,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 5.625,
+   "refire_median_min": 42.8125,
+   "proposals_per_hour": 1.125,
+   "route_importance_l1": 1.6199933773791422,
+   "route_importance_l1_n": 20,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 30,
+    "QUEUED": 674,
+    "SKIPPED_COOLDOWN": 8815,
+    "SKIPPED_NO_TRIGGER": 3291
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 702.6974080414511,
+   "invariance_mismatches": 30,
+   "invariance": {
+    "venue-growth-diversity1-k1-per-report": [
+     0,
+     0,
+     2,
+     4,
+     4,
+     4,
+     6,
+     4,
+     0,
+     6
+    ]
+   }
+  },
+  "venue-spread-diversity1-k1-per-report": {
+   "falsifies": "refire",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 2.007142857142857,
+   "fires_per_run": 2.6,
+   "fire_times": [
+    [
+     33.5,
+     60.5
+    ],
+    [
+     34.0,
+     56.5,
+     116.5
+    ],
+    [
+     33.5,
+     56.5,
+     116.5
+    ],
+    [
+     34.0,
+     55.0,
+     115.0
+    ],
+    [
+     31.5,
+     59.0,
+     119.0
+    ],
+    [
+     29.0,
+     57.5
+    ],
+    [
+     37.0,
+     57.0
+    ],
+    [
+     39.5,
+     58.5,
+     118.5
+    ],
+    [
+     36.5,
+     60.0,
+     120.0
+    ],
+    [
+     31.5,
+     58.0
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 13.75,
+   "delay_p10_min": 9.0,
+   "delay_p90_min": 17.0,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 19.0,
+   "refire_median_min": 27.25,
+   "proposals_per_hour": 1.1142857142857143,
+   "route_importance_l1": 0.8808898199129178,
+   "route_importance_l1_n": 16,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 26,
+    "QUEUED": 52,
+    "SKIPPED_COOLDOWN": 1874,
+    "SKIPPED_NO_TRIGGER": 858
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 71.00863283313811,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "venue-spread-diversity1-k4-per-report": {
+   "falsifies": "refire",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 8.007142857142858,
+   "fires_per_run": 2.5,
+   "fire_times": [
+    [
+     33.875,
+     61.0
+    ],
+    [
+     32.625,
+     59.5,
+     119.5
+    ],
+    [
+     33.625,
+     55.625,
+     115.625
+    ],
+    [
+     34.375,
+     55.125,
+     115.125
+    ],
+    [
+     31.5,
+     59.25,
+     119.25
+    ],
+    [
+     29.125,
+     57.5
+    ],
+    [
+     37.25,
+     62.0
+    ],
+    [
+     39.625,
+     59.75,
+     119.75
+    ],
+    [
+     36.625,
+     61.0
+    ],
+    [
+     31.5,
+     57.25
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 13.75,
+   "delay_p10_min": 9.125,
+   "delay_p90_min": 17.25,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 20.125,
+   "refire_median_min": 27.125,
+   "proposals_per_hour": 1.0714285714285714,
+   "route_importance_l1": 1.0181957352588618,
+   "route_importance_l1_n": 15,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 25,
+    "QUEUED": 55,
+    "SKIPPED_COOLDOWN": 7594,
+    "SKIPPED_NO_TRIGGER": 3536
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 632.9960454993416,
+   "invariance_mismatches": 13,
+   "invariance": {
+    "venue-spread-diversity1-k1-per-report": [
+     0,
+     6,
+     0,
+     0,
+     0,
+     0,
+     2,
+     4,
+     1,
+     0
+    ]
+   }
+  },
+  "venue-persist-plateau-hist15": {
+   "falsifies": "P4",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 2.0125,
+   "fires_per_run": 1.0,
+   "fire_times": [
+    [
+     32.0
+    ],
+    [
+     35.5
+    ],
+    [
+     33.0
+    ],
+    [
+     32.0
+    ],
+    [
+     33.0
+    ],
+    [
+     32.0
+    ],
+    [
+     33.0
+    ],
+    [
+     33.5
+    ],
+    [
+     32.0
+    ],
+    [
+     33.0
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 13.0,
+   "delay_p10_min": 12.0,
+   "delay_p90_min": 13.5,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": null,
+   "refire_median_min": null,
+   "proposals_per_hour": 0.75,
+   "route_importance_l1": null,
+   "route_importance_l1_n": 0,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 10,
+    "QUEUED": 5,
+    "SKIPPED_COOLDOWN": 937,
+    "SKIPPED_NO_TRIGGER": 658
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wall_s": 16.407429041108117,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "venue-persist-plateau-hist0": {
+   "falsifies": "P4",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 2.0,
+   "fires_per_run": 1.0,
+   "fire_times": [
+    [
+     31.0
+    ],
+    [
+     35.5
+    ],
+    [
+     31.0
+    ],
+    [
+     32.5
+    ],
+    [
+     35.5
+    ],
+    [
+     31.0
+    ],
+    [
+     34.0
+    ],
+    [
+     34.5
+    ],
+    [
+     31.0
+    ],
+    [
+     29.5
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 11.75,
+   "delay_p10_min": 9.5,
+   "delay_p90_min": 15.5,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": null,
+   "refire_median_min": null,
+   "proposals_per_hour": 0.75,
+   "route_importance_l1": null,
+   "route_importance_l1_n": 0,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 10,
+    "QUEUED": 10,
+    "SKIPPED_COOLDOWN": 939,
+    "SKIPPED_NO_TRIGGER": 641
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wall_s": 13.131052082870156,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "venue-persist-plateau-cold5": {
+   "falsifies": "P4",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 2.0,
+   "fires_per_run": 1.0,
+   "fire_times": [
+    [
+     11.5
+    ],
+    [
+     12.0
+    ],
+    [
+     11.5
+    ],
+    [
+     11.5
+    ],
+    [
+     11.0
+    ],
+    [
+     12.0
+    ],
+    [
+     11.0
+    ],
+    [
+     11.0
+    ],
+    [
+     12.0
+    ],
+    [
+     12.0
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 6.5,
+   "delay_p10_min": 6.0,
+   "delay_p90_min": 7.0,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": null,
+   "refire_median_min": null,
+   "proposals_per_hour": 0.9230769230769231,
+   "route_importance_l1": null,
+   "route_importance_l1_n": 0,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 10,
+    "SKIPPED_COOLDOWN": 1069,
+    "SKIPPED_NO_TRIGGER": 221
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wall_s": 10.402604832546785,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "venue-surge-ramp2-standing": {
+   "falsifies": "latency",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 2.011111111111111,
+   "fires_per_run": 0.0,
+   "fire_times": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": null,
+   "delay_p10_min": null,
+   "delay_p90_min": null,
+   "misses": 10,
+   "masked_by_cooldown": 0,
+   "refire_min_min": null,
+   "refire_median_min": null,
+   "proposals_per_hour": 0.0,
+   "route_importance_l1": null,
+   "route_importance_l1_n": 0,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "SKIPPED_NO_TRIGGER": 1810
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 50.389663875103,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "venue-surge-slow45-standing": {
+   "falsifies": "latency",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 2.011111111111111,
+   "fires_per_run": 0.0,
+   "fire_times": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": null,
+   "delay_p10_min": null,
+   "delay_p90_min": null,
+   "misses": 10,
+   "masked_by_cooldown": 0,
+   "refire_min_min": null,
+   "refire_median_min": null,
+   "proposals_per_hour": 0.0,
+   "route_importance_l1": null,
+   "route_importance_l1_n": 0,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "SKIPPED_NO_TRIGGER": 1810
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 45.511859874473885,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "venue-standing-steady-flow": {
+   "falsifies": "P2",
+   "runs": 5,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "cycles_per_min": 2.0083333333333333,
+   "fires_per_run": 0.0,
+   "fire_times": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": null,
+   "delay_p10_min": null,
+   "delay_p90_min": null,
+   "misses": null,
+   "masked_by_cooldown": 0,
+   "refire_min_min": null,
+   "refire_median_min": null,
+   "proposals_per_hour": 0.0,
+   "route_importance_l1": null,
+   "route_importance_l1_n": 0,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "SKIPPED_NO_TRIGGER": 1205
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 24.462774334475398,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "venue-steady-low-p10": {
+   "falsifies": "P2",
+   "runs": 5,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "cycles_per_min": 2.0083333333333333,
+   "fires_per_run": 0.0,
+   "fire_times": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": null,
+   "delay_p10_min": null,
+   "delay_p90_min": null,
+   "misses": null,
+   "masked_by_cooldown": 0,
+   "refire_min_min": null,
+   "refire_median_min": null,
+   "proposals_per_hour": 0.0,
+   "route_importance_l1": null,
+   "route_importance_l1_n": 0,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "SKIPPED_NO_TRIGGER": 1205
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 24.92297774995677,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "venue-standing-steady-low-p10": {
+   "falsifies": "P2",
+   "runs": 5,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "cycles_per_min": 2.0083333333333333,
+   "fires_per_run": 0.0,
+   "fire_times": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": null,
+   "delay_p10_min": null,
+   "delay_p90_min": null,
+   "misses": null,
+   "masked_by_cooldown": 0,
+   "refire_min_min": null,
+   "refire_median_min": null,
+   "proposals_per_hour": 0.0,
+   "route_importance_l1": null,
+   "route_importance_l1_n": 0,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "SKIPPED_NO_TRIGGER": 1205
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 24.64967529173009,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "venue-standing-j1j2-steady-low-p10": {
+   "falsifies": "P2",
+   "runs": 5,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "cycles_per_min": 2.0083333333333333,
+   "fires_per_run": 0.2,
+   "fire_times": [
+    [],
+    [],
+    [
+     36.0
+    ],
+    [],
+    []
+   ],
+   "false_fires": 1,
+   "pre_start_fires": 0,
+   "delay_median_min": null,
+   "delay_p10_min": null,
+   "delay_p90_min": null,
+   "misses": null,
+   "masked_by_cooldown": 0,
+   "refire_min_min": null,
+   "refire_median_min": null,
+   "proposals_per_hour": 0.1,
+   "route_importance_l1": null,
+   "route_importance_l1_n": 0,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 1,
+    "SKIPPED_COOLDOWN": 119,
+    "SKIPPED_NO_TRIGGER": 1085
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 25.221576540730894,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "venue-standing-j1j2-steady-low-p10-k4": {
+   "falsifies": "P1 P2",
+   "runs": 5,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "cycles_per_min": 8.008333333333333,
+   "fires_per_run": 0.0,
+   "fire_times": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": null,
+   "delay_p10_min": null,
+   "delay_p90_min": null,
+   "misses": null,
+   "masked_by_cooldown": 0,
+   "refire_min_min": null,
+   "refire_median_min": null,
+   "proposals_per_hour": 0.0,
+   "route_importance_l1": null,
+   "route_importance_l1_n": 0,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "SKIPPED_NO_TRIGGER": 4805
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 297.12983533297665,
+   "invariance_mismatches": 1,
+   "invariance": {
+    "venue-standing-j1j2-steady-low-p10": [
+     0,
+     0,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "venue-standing-j1j2-steady-low-p10-k4-aligned": {
+   "falsifies": "P1 P2",
+   "runs": 5,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "cycles_per_min": 8.033333333333333,
+   "fires_per_run": 0.4,
+   "fire_times": [
+    [],
+    [],
+    [
+     36.0,
+     96.0
+    ],
+    [],
+    []
+   ],
+   "false_fires": 2,
+   "pre_start_fires": 0,
+   "delay_median_min": null,
+   "delay_p10_min": null,
+   "delay_p90_min": null,
+   "misses": null,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 60.0,
+   "refire_median_min": 60.0,
+   "proposals_per_hour": 0.2,
+   "route_importance_l1": 1.6797775181419352,
+   "route_importance_l1_n": 1,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 2,
+    "QUEUED": 1,
+    "SKIPPED_COOLDOWN": 673,
+    "SKIPPED_NO_TRIGGER": 4144
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 295.00082270707935,
+   "invariance_mismatches": 1,
+   "invariance": {
+    "venue-standing-j1j2-steady-low-p10": [
+     0,
+     0,
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "venue-persist-plateau-k4": {
+   "falsifies": "P1",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 8.007142857142858,
+   "fires_per_run": 1.6,
+   "fire_times": [
+    [
+     34.125,
+     94.125
+    ],
+    [
+     31.625,
+     91.625
+    ],
+    [
+     31.875,
+     91.875
+    ],
+    [
+     33.5,
+     93.5
+    ],
+    [
+     33.625,
+     93.625
+    ],
+    [
+     33.0,
+     93.0
+    ],
+    [
+     31.375
+    ],
+    [
+     30.375
+    ],
+    [
+     31.5
+    ],
+    [
+     33.375
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 12.4375,
+   "delay_p10_min": 10.375,
+   "delay_p90_min": 13.625,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 60.0,
+   "refire_median_min": 60.0,
+   "proposals_per_hour": 0.6857142857142857,
+   "route_importance_l1": 1.2980402331132275,
+   "route_importance_l1_n": 6,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 16,
+    "QUEUED": 29,
+    "SKIPPED_COOLDOWN": 7019,
+    "SKIPPED_NO_TRIGGER": 4146
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 633.9410679568537,
+   "invariance_mismatches": 9,
+   "invariance": {
+    "venue-persist-plateau": [
+     1,
+     0,
+     0,
+     0,
+     3,
+     0,
+     3,
+     0,
+     1,
+     1
+    ]
+   }
+  },
+  "venue-persist-plateau-k4-aligned": {
+   "falsifies": "P1",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 8.028571428571428,
+   "fires_per_run": 1.6,
+   "fire_times": [
+    [
+     34.0
+    ],
+    [
+     32.0
+    ],
+    [
+     32.0,
+     92.0
+    ],
+    [
+     34.0,
+     94.0
+    ],
+    [
+     35.0
+    ],
+    [
+     32.5,
+     92.5
+    ],
+    [
+     33.0,
+     93.0
+    ],
+    [
+     31.5
+    ],
+    [
+     31.0,
+     91.0
+    ],
+    [
+     33.5,
+     93.5
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 12.75,
+   "delay_p10_min": 11.0,
+   "delay_p90_min": 14.0,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 60.0,
+   "refire_median_min": 60.0,
+   "proposals_per_hour": 0.6857142857142857,
+   "route_importance_l1": 1.480615828003099,
+   "route_importance_l1_n": 6,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 16,
+    "QUEUED": 26,
+    "SKIPPED_COOLDOWN": 7047,
+    "SKIPPED_NO_TRIGGER": 4151
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 632.5532750419807,
+   "invariance_mismatches": 1,
+   "invariance": {
+    "venue-persist-plateau": [
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "venue-steady-cold": {
+   "falsifies": "P2 P4",
+   "runs": 5,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "cycles_per_min": 2.0,
+   "fires_per_run": 0.0,
+   "fire_times": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": null,
+   "delay_p10_min": null,
+   "delay_p90_min": null,
+   "misses": null,
+   "masked_by_cooldown": 0,
+   "refire_min_min": null,
+   "refire_median_min": null,
+   "proposals_per_hour": 0.0,
+   "route_importance_l1": null,
+   "route_importance_l1_n": 0,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "SKIPPED_NO_TRIGGER": 1200
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wall_s": 7.282355915987864,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "venue-steady-dip": {
+   "falsifies": "P2",
+   "runs": 5,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "cycles_per_min": 2.0083333333333333,
+   "fires_per_run": 0.0,
+   "fire_times": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": null,
+   "delay_p10_min": null,
+   "delay_p90_min": null,
+   "misses": null,
+   "masked_by_cooldown": 0,
+   "refire_min_min": null,
+   "refire_median_min": null,
+   "proposals_per_hour": 0.0,
+   "route_importance_l1": null,
+   "route_importance_l1_n": 0,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "SKIPPED_NO_TRIGGER": 1205
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 24.276973749743775,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "venue-steady-bursts": {
+   "falsifies": "P2",
+   "runs": 5,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "cycles_per_min": 2.0083333333333333,
+   "fires_per_run": 0.0,
+   "fire_times": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": null,
+   "delay_p10_min": null,
+   "delay_p90_min": null,
+   "misses": null,
+   "masked_by_cooldown": 0,
+   "refire_min_min": null,
+   "refire_median_min": null,
+   "proposals_per_hour": 0.0,
+   "route_importance_l1": null,
+   "route_importance_l1_n": 0,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "SKIPPED_NO_TRIGGER": 1205
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 24.36940195900388,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "venue-steady-bursts-hist15": {
+   "falsifies": "P2 P4",
+   "runs": 5,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "cycles_per_min": 2.0083333333333333,
+   "fires_per_run": 0.0,
+   "fire_times": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": null,
+   "delay_p10_min": null,
+   "delay_p90_min": null,
+   "misses": null,
+   "masked_by_cooldown": 0,
+   "refire_min_min": null,
+   "refire_median_min": null,
+   "proposals_per_hour": 0.0,
+   "route_importance_l1": null,
+   "route_importance_l1_n": 0,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "SKIPPED_NO_TRIGGER": 1205
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "wall_s": 8.150403582723811,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "school-steady-noise": {
+   "falsifies": "P2 P3",
+   "runs": 5,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "cycles_per_min": 2.0083333333333333,
+   "fires_per_run": 0.0,
+   "fire_times": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": null,
+   "delay_p10_min": null,
+   "delay_p90_min": null,
+   "misses": null,
+   "masked_by_cooldown": 0,
+   "refire_min_min": null,
+   "refire_median_min": null,
+   "proposals_per_hour": 0.0,
+   "route_importance_l1": null,
+   "route_importance_l1_n": 0,
+   "demand_cv_ratio": 6.535980828748737,
+   "demand_cv_ratio_n": 5,
+   "probe_demand_total_mean": 1.1435958764506977,
+   "probe_flow_total_mean": 208.8863070539419,
+   "explained_share": 1.0,
+   "verdicts": {
+    "SKIPPED_NO_TRIGGER": 1205
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    12,
+    12,
+    12,
+    12,
+    12
+   ],
+   "wall_s": 144.04529837565497,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "school-spread-k1-per-report": {
+   "falsifies": "refire",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 2.007142857142857,
+   "fires_per_run": 3.7,
+   "fire_times": [
+    [
+     32.5,
+     36.0,
+     62.0,
+     122.0
+    ],
+    [
+     34.0,
+     38.5,
+     60.5,
+     120.5
+    ],
+    [
+     34.5,
+     36.5,
+     60.0,
+     120.0
+    ],
+    [
+     31.0,
+     35.5,
+     59.0
+    ],
+    [
+     35.0,
+     37.5,
+     60.5,
+     120.5
+    ],
+    [
+     31.0,
+     33.5,
+     59.0,
+     119.0
+    ],
+    [
+     33.5,
+     35.0,
+     58.0,
+     118.0
+    ],
+    [
+     30.0,
+     35.0,
+     58.0,
+     118.0
+    ],
+    [
+     33.0,
+     37.0,
+     61.5
+    ],
+    [
+     35.0,
+     38.0,
+     60.0
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 13.25,
+   "delay_p10_min": 10.0,
+   "delay_p90_min": 15.0,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 1.5,
+   "refire_median_min": 23.0,
+   "proposals_per_hour": 1.5857142857142856,
+   "route_importance_l1": 9.094662590857869,
+   "route_importance_l1_n": 27,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 37,
+    "QUEUED": 102,
+    "SKIPPED_COOLDOWN": 1890,
+    "SKIPPED_NO_TRIGGER": 781
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+   ],
+   "wall_s": 125.50687945797108,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "school-spread-k4-per-report": {
+   "falsifies": "refire",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 8.007142857142858,
+   "fires_per_run": 3.8,
+   "fire_times": [
+    [
+     32.5,
+     35.875,
+     62.125,
+     122.125
+    ],
+    [
+     30.625,
+     38.875,
+     60.5,
+     120.5
+    ],
+    [
+     34.25,
+     35.125,
+     58.625
+    ],
+    [
+     31.25,
+     33.25,
+     59.25
+    ],
+    [
+     33.875,
+     37.375,
+     59.75,
+     119.75
+    ],
+    [
+     31.5,
+     34.625,
+     61.875,
+     121.875
+    ],
+    [
+     33.5,
+     36.75,
+     58.125,
+     118.125
+    ],
+    [
+     32.125,
+     57.875,
+     61.25,
+     121.25
+    ],
+    [
+     33.5,
+     36.75,
+     62.5,
+     122.5
+    ],
+    [
+     33.375,
+     39.875,
+     59.25,
+     119.25
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 12.9375,
+   "delay_p10_min": 10.625,
+   "delay_p90_min": 13.875,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 0.875,
+   "refire_median_min": 22.9375,
+   "proposals_per_hour": 1.6285714285714286,
+   "route_importance_l1": 8.7149946479591,
+   "route_importance_l1_n": 28,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 38,
+    "QUEUED": 166,
+    "SKIPPED_COOLDOWN": 8055,
+    "SKIPPED_NO_TRIGGER": 2951
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+   ],
+   "wall_s": 1128.8062305420171,
+   "invariance_mismatches": 31,
+   "invariance": {
+    "school-spread-k1-per-report": [
+     0,
+     2,
+     5,
+     2,
+     2,
+     6,
+     2,
+     6,
+     1,
+     5
+    ]
+   }
+  },
+  "school-relay-k1-per-report": {
+   "falsifies": "P1 P2",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 2.0058823529411764,
+   "fires_per_run": 4.8,
+   "fire_times": [
+    [
+     41.0,
+     42.5,
+     50.5,
+     110.5
+    ],
+    [
+     43.0,
+     48.5,
+     108.5,
+     168.5
+    ],
+    [
+     41.0,
+     44.5,
+     46.0,
+     106.0,
+     166.0
+    ],
+    [
+     41.5,
+     45.5,
+     46.0,
+     106.0,
+     166.0
+    ],
+    [
+     43.5,
+     45.5,
+     48.5,
+     108.5,
+     168.5
+    ],
+    [
+     41.0,
+     44.5,
+     47.0,
+     107.0,
+     167.0
+    ],
+    [
+     40.0,
+     43.5,
+     46.5,
+     106.5,
+     166.5
+    ],
+    [
+     41.5,
+     44.0,
+     49.0,
+     109.0,
+     169.0
+    ],
+    [
+     41.5,
+     45.0,
+     50.0,
+     110.0,
+     170.0
+    ],
+    [
+     42.5,
+     45.0,
+     49.5,
+     109.5,
+     169.5
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 21.5,
+   "delay_p10_min": 20.0,
+   "delay_p90_min": 23.0,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 0.5,
+   "refire_median_min": 34.0,
+   "proposals_per_hour": 1.6941176470588235,
+   "route_importance_l1": 9.36012394188166,
+   "route_importance_l1_n": 38,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 48,
+    "QUEUED": 1127,
+    "SKIPPED_COOLDOWN": 1402,
+    "SKIPPED_NO_TRIGGER": 833
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+   ],
+   "wall_s": 217.86925966991112,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "school-relay-k4-per-report": {
+   "falsifies": "P1 P2",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 8.005882352941176,
+   "fires_per_run": 4.9,
+   "fire_times": [
+    [
+     42.375,
+     43.75,
+     50.125,
+     110.125
+    ],
+    [
+     42.875,
+     43.625,
+     48.625,
+     108.625,
+     168.625
+    ],
+    [
+     41.25,
+     44.375,
+     45.375,
+     105.375,
+     165.375
+    ],
+    [
+     42.625,
+     44.375,
+     46.25,
+     106.25,
+     166.25
+    ],
+    [
+     42.75,
+     45.25,
+     47.75,
+     107.75,
+     167.75
+    ],
+    [
+     42.375,
+     44.75,
+     49.625,
+     109.625,
+     169.625
+    ],
+    [
+     41.375,
+     44.75,
+     46.875,
+     106.875,
+     166.875
+    ],
+    [
+     40.125,
+     44.25,
+     49.0,
+     109.0,
+     169.0
+    ],
+    [
+     41.625,
+     44.5,
+     45.875,
+     105.875,
+     165.875
+    ],
+    [
+     42.375,
+     45.125,
+     46.5,
+     106.5,
+     166.5
+    ]
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": 22.375,
+   "delay_p10_min": 20.125,
+   "delay_p90_min": 22.75,
+   "misses": 0,
+   "masked_by_cooldown": 0,
+   "refire_min_min": 0.75,
+   "refire_median_min": 6.375,
+   "proposals_per_hour": 1.7294117647058822,
+   "route_importance_l1": 9.925170930818561,
+   "route_importance_l1_n": 39,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 49,
+    "QUEUED": 1941,
+    "SKIPPED_COOLDOWN": 8262,
+    "SKIPPED_NO_TRIGGER": 3358
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+   ],
+   "wall_s": 1350.0053952059243,
+   "invariance_mismatches": 33,
+   "invariance": {
+    "school-relay-k1-per-report": [
+     2,
+     1,
+     0,
+     4,
+     0,
+     8,
+     4,
+     2,
+     6,
+     6
+    ]
+   }
+  },
+  "school-simultaneous-spread-k1-per-report": {
+   "falsifies": "refire",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 2.0068965517241377,
+   "fires_per_run": 3.0,
+   "fire_times": [
+    [
+     29.5,
+     71.0,
+     95.5
+    ],
+    [
+     28.5,
+     70.0,
+     98.0
+    ],
+    [
+     30.5,
+     67.5,
+     97.0
+    ],
+    [
+     26.5,
+     69.0,
+     98.0
+    ],
+    [
+     28.0,
+     71.0,
+     131.0
+    ],
+    [
+     28.5,
+     70.5,
+     130.5
+    ],
+    [
+     29.0,
+     68.0,
+     99.0
+    ],
+    [
+     27.5,
+     68.5,
+     96.5
+    ],
+    [
+     28.5,
+     76.0,
+     95.5
+    ],
+    [
+     29.5,
+     68.5,
+     99.0
+    ]
+   ],
+   "false_fires": 20,
+   "pre_start_fires": 0,
+   "delay_median_min": 13.0,
+   "delay_p10_min": 10.5,
+   "delay_p90_min": 45.5,
+   "misses": 0,
+   "masked_by_cooldown": 10,
+   "refire_min_min": 19.5,
+   "refire_median_min": 39.0,
+   "proposals_per_hour": 1.2413793103448276,
+   "route_importance_l1": 7.733669601432108,
+   "route_importance_l1_n": 20,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 30,
+    "QUEUED": 118,
+    "SKIPPED_COOLDOWN": 2190,
+    "SKIPPED_NO_TRIGGER": 572
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+   ],
+   "wall_s": 119.57045075204223,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "school-simultaneous-spread-k4-per-report": {
+   "falsifies": "refire",
+   "runs": 10,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "cycles_per_min": 8.006896551724138,
+   "fires_per_run": 3.0,
+   "fire_times": [
+    [
+     29.25,
+     72.125,
+     97.625
+    ],
+    [
+     28.0,
+     71.25,
+     95.875
+    ],
+    [
+     30.375,
+     74.125,
+     97.0
+    ],
+    [
+     27.375,
+     69.125,
+     97.375
+    ],
+    [
+     28.5,
+     71.0,
+     97.25
+    ],
+    [
+     29.625,
+     70.5,
+     96.125
+    ],
+    [
+     29.25,
+     68.5,
+     98.625
+    ],
+    [
+     28.5,
+     69.875,
+     97.875
+    ],
+    [
+     29.625,
+     70.25,
+     95.25
+    ],
+    [
+     29.625,
+     67.375,
+     99.375
+    ]
+   ],
+   "false_fires": 20,
+   "pre_start_fires": 0,
+   "delay_median_min": 12.3125,
+   "delay_p10_min": 10.25,
+   "delay_p90_min": 13.625,
+   "misses": 0,
+   "masked_by_cooldown": 10,
+   "refire_min_min": 22.875,
+   "refire_median_min": 34.875,
+   "proposals_per_hour": 1.2413793103448276,
+   "route_importance_l1": 8.285082616424091,
+   "route_importance_l1_n": 20,
+   "demand_cv_ratio": null,
+   "demand_cv_ratio_n": 0,
+   "probe_demand_total_mean": null,
+   "probe_flow_total_mean": null,
+   "explained_share": 1.0,
+   "verdicts": {
+    "OPTIMIZED": 30,
+    "QUEUED": 149,
+    "SKIPPED_COOLDOWN": 9110,
+    "SKIPPED_NO_TRIGGER": 2321
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12
+   ],
+   "wall_s": 1161.8388606677763,
+   "invariance_mismatches": 26,
+   "invariance": {
+    "school-simultaneous-spread-k1-per-report": [
+     4,
+     4,
+     2,
+     0,
+     2,
+     4,
+     0,
+     4,
+     4,
+     2
+    ]
+   }
+  },
+  "venue-fill-drain": {
+   "falsifies": "P3",
+   "runs": 5,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "cycles_per_min": 2.011111111111111,
+   "fires_per_run": 0.0,
+   "fire_times": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": null,
+   "delay_p10_min": null,
+   "delay_p90_min": null,
+   "misses": 5,
+   "masked_by_cooldown": 0,
+   "refire_min_min": null,
+   "refire_median_min": null,
+   "proposals_per_hour": 0.0,
+   "route_importance_l1": null,
+   "route_importance_l1_n": 0,
+   "demand_cv_ratio": 1.0812713943163867,
+   "demand_cv_ratio_n": 5,
+   "probe_demand_total_mean": 24.97742339408676,
+   "probe_flow_total_mean": 93.88950276243095,
+   "explained_share": 1.0,
+   "verdicts": {
+    "SKIPPED_NO_TRIGGER": 905
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "wall_s": 26.537475667661056,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "ring-transfer": {
+   "falsifies": "P3",
+   "runs": 5,
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "cycles_per_min": 2.011111111111111,
+   "fires_per_run": 0.0,
+   "fire_times": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": null,
+   "delay_p10_min": null,
+   "delay_p90_min": null,
+   "misses": 5,
+   "masked_by_cooldown": 0,
+   "refire_min_min": null,
+   "refire_median_min": null,
+   "proposals_per_hour": 0.0,
+   "route_importance_l1": null,
+   "route_importance_l1_n": 0,
+   "demand_cv_ratio": 4.780976735837958,
+   "demand_cv_ratio_n": 5,
+   "probe_demand_total_mean": 1.3560676346919776,
+   "probe_flow_total_mean": 63.90718232044198,
+   "explained_share": 1.0,
+   "verdicts": {
+    "SKIPPED_NO_TRIGGER": 905
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    6,
+    6,
+    6,
+    6,
+    6
+   ],
+   "wall_s": 24.265952625777572,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "venue-fill-drain-clean": {
+   "falsifies": "P3",
+   "runs": 1,
+   "seeds": [
+    0
+   ],
+   "cycles_per_min": 2.011111111111111,
+   "fires_per_run": 0.0,
+   "fire_times": [
+    []
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": null,
+   "delay_p10_min": null,
+   "delay_p90_min": null,
+   "misses": 1,
+   "masked_by_cooldown": 0,
+   "refire_min_min": null,
+   "refire_median_min": null,
+   "proposals_per_hour": 0.0,
+   "route_importance_l1": null,
+   "route_importance_l1_n": 0,
+   "demand_cv_ratio": 1.7773283811002336,
+   "demand_cv_ratio_n": 1,
+   "probe_demand_total_mean": 25.31130085384229,
+   "probe_flow_total_mean": 94.60773480662984,
+   "explained_share": 1.0,
+   "verdicts": {
+    "SKIPPED_NO_TRIGGER": 181
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    7
+   ],
+   "wall_s": 3.7921479160431772,
+   "invariance_mismatches": null,
+   "invariance": {}
+  },
+  "ring-transfer-clean": {
+   "falsifies": "P3",
+   "runs": 1,
+   "seeds": [
+    0
+   ],
+   "cycles_per_min": 2.011111111111111,
+   "fires_per_run": 0.0,
+   "fire_times": [
+    []
+   ],
+   "false_fires": 0,
+   "pre_start_fires": 0,
+   "delay_median_min": null,
+   "delay_p10_min": null,
+   "delay_p90_min": null,
+   "misses": 1,
+   "masked_by_cooldown": 0,
+   "refire_min_min": null,
+   "refire_median_min": null,
+   "proposals_per_hour": 0.0,
+   "route_importance_l1": null,
+   "route_importance_l1_n": 0,
+   "demand_cv_ratio": 14.521606777724221,
+   "demand_cv_ratio_n": 1,
+   "probe_demand_total_mean": 1.3255171932004275,
+   "probe_flow_total_mean": 63.91160220994475,
+   "explained_share": 1.0,
+   "verdicts": {
+    "SKIPPED_NO_TRIGGER": 181
+   },
+   "unexplained": {},
+   "first_cycle_p90_edges": [
+    6
+   ],
+   "wall_s": 2.9853577080648392,
+   "invariance_mismatches": null,
+   "invariance": {}
+  }
+ }
+}
