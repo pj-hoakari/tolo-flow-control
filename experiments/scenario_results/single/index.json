@@ -1,0 +1,4052 @@
+{
+  "label": "develop-65bfe74",
+  "created_at": "2026-12-15T23:21:51+09:00",
+  "count": 38,
+  "runs": [
+    {
+      "scenario": "closed-mode",
+      "mode": "CLOSED",
+      "verdict": "TRIGGERED",
+      "downstream_ran": true,
+      "triggered_edges": [
+        "e0"
+      ],
+      "triggered_nodes": [],
+      "evidence_kinds": {
+        "HighStagnationEvidence": 1,
+        "SurgeEvidence": 1
+      },
+      "timings_ms": {
+        "detection": 0.28,
+        "forecasting": 0.33,
+        "detour": 0.8,
+        "optimization": 382.23
+      },
+      "notes": [],
+      "invariants": [],
+      "forecast": {
+        "od_pairs": 1,
+        "reproduction_error": 0.0,
+        "node_confidence_min": 0.5,
+        "node_confidence_max": 1.0,
+        "resolution_modes": [
+          "DOUBLY_CONSTRAINED"
+        ],
+        "resolution_reasons": {
+          "DETERMINED": 2,
+          "SPARSE_OBSERVATION": 4
+        },
+        "imputed_arcs": [
+          "e3",
+          "e4",
+          "e5"
+        ],
+        "fallback_default_edges": [],
+        "staying_nodes": [
+          "n3"
+        ]
+      },
+      "detour": {
+        "trigger_sets": 1,
+        "k_effective": {
+          "e0": 1
+        },
+        "path_counts": {
+          "e0": 2
+        },
+        "trigger_edge_union": [
+          "e0",
+          "e1",
+          "e2",
+          "e3",
+          "e4",
+          "e5"
+        ]
+      },
+      "optimization": {
+        "solver_status": "LIGHTWEIGHT",
+        "phase1": {
+          "status": "LIGHTWEIGHT",
+          "ms": 381
+        },
+        "phase2": {
+          "status": "LIGHTWEIGHT",
+          "ms": 0
+        },
+        "lightweight": {
+          "assign_lp_ms": 74,
+          "build_ms": 307,
+          "greedy_ms": 54,
+          "greedy_iterations": 2,
+          "greedy_truncated": false,
+          "zones_processed": 1,
+          "localization_capped": false,
+          "tau_residual": 2.899999033333655
+        },
+        "tau_star": 2.899999033333655,
+        "throughput": 60.0,
+        "fallback_to_previous": false,
+        "degraded_mode": false,
+        "od_pairs_input": 1,
+        "commodities_used": 1,
+        "demand_all_cut": false,
+        "local_reachability": true,
+        "boundary_reachability": true,
+        "legal_fixed_violations": [],
+        "route_importance_nonzero": [
+          [
+            "e0",
+            "A_TO_B",
+            0.4975
+          ],
+          [
+            "e1",
+            "A_TO_B",
+            0.4975
+          ],
+          [
+            "e1",
+            "B_TO_A",
+            0.5025
+          ],
+          [
+            "e2",
+            "A_TO_B",
+            0.4975
+          ],
+          [
+            "e2",
+            "B_TO_A",
+            0.5025
+          ],
+          [
+            "e3",
+            "B_TO_A",
+            0.5075
+          ],
+          [
+            "e4",
+            "B_TO_A",
+            0.5075
+          ],
+          [
+            "e5",
+            "B_TO_A",
+            0.5075
+          ]
+        ],
+        "direction_proposals": {
+          "BIDIRECTIONAL": 6
+        },
+        "direction_change_types": {
+          "KEEP": 6
+        },
+        "restriction_proposals": [],
+        "boundary_controls": []
+      }
+    },
+    {
+      "scenario": "cooldown-queued",
+      "mode": "OPEN",
+      "verdict": "QUEUED",
+      "downstream_ran": false,
+      "triggered_edges": [],
+      "triggered_nodes": [],
+      "evidence_kinds": {
+        "HighStagnationEvidence": 1,
+        "SurgeEvidence": 1
+      },
+      "timings_ms": {
+        "detection": 0.39
+      },
+      "notes": [
+        "verdict=QUEUED: downstream skipped"
+      ],
+      "invariants": []
+    },
+    {
+      "scenario": "cooldown-skip",
+      "mode": "OPEN",
+      "verdict": "SKIPPED_COOLDOWN",
+      "downstream_ran": false,
+      "triggered_edges": [],
+      "triggered_nodes": [],
+      "evidence_kinds": {},
+      "timings_ms": {
+        "detection": 0.36
+      },
+      "notes": [
+        "verdict=SKIPPED_COOLDOWN: downstream skipped"
+      ],
+      "invariants": []
+    },
+    {
+      "scenario": "crossing-detour",
+      "mode": "OPEN",
+      "verdict": "TRIGGERED",
+      "downstream_ran": true,
+      "triggered_edges": [
+        "e_main"
+      ],
+      "triggered_nodes": [],
+      "evidence_kinds": {
+        "HighStagnationEvidence": 1,
+        "SurgeEvidence": 1
+      },
+      "timings_ms": {
+        "detection": 0.38,
+        "forecasting": 0.28,
+        "detour": 0.34,
+        "optimization": 225.97
+      },
+      "notes": [],
+      "invariants": [],
+      "forecast": {
+        "od_pairs": 1,
+        "reproduction_error": 0.0,
+        "node_confidence_min": 0.5,
+        "node_confidence_max": 1.0,
+        "resolution_modes": [
+          "DOUBLY_CONSTRAINED"
+        ],
+        "resolution_reasons": {
+          "DETERMINED": 1,
+          "SPARSE_OBSERVATION": 5
+        },
+        "imputed_arcs": [],
+        "fallback_default_edges": [],
+        "staying_nodes": [
+          "hub_e"
+        ]
+      },
+      "detour": {
+        "trigger_sets": 1,
+        "k_effective": {
+          "e_main": 2
+        },
+        "path_counts": {
+          "e_main": 3
+        },
+        "trigger_edge_union": [
+          "e_main",
+          "e_n1a",
+          "e_n1b",
+          "e_s1a",
+          "e_s1b"
+        ]
+      },
+      "optimization": {
+        "solver_status": "LIGHTWEIGHT",
+        "phase1": {
+          "status": "LIGHTWEIGHT",
+          "ms": 224
+        },
+        "phase2": {
+          "status": "LIGHTWEIGHT",
+          "ms": 0
+        },
+        "lightweight": {
+          "assign_lp_ms": 77,
+          "build_ms": 147,
+          "greedy_ms": 86,
+          "greedy_iterations": 2,
+          "greedy_truncated": false,
+          "zones_processed": 1,
+          "localization_capped": false,
+          "tau_residual": 2.458332513889162
+        },
+        "tau_star": 2.458332513889162,
+        "throughput": 50.0,
+        "fallback_to_previous": false,
+        "degraded_mode": false,
+        "od_pairs_input": 1,
+        "commodities_used": 1,
+        "demand_all_cut": false,
+        "local_reachability": true,
+        "boundary_reachability": true,
+        "legal_fixed_violations": [],
+        "route_importance_nonzero": [
+          [
+            "e_in",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e_main",
+            "A_TO_B",
+            0.3333
+          ],
+          [
+            "e_n1a",
+            "A_TO_B",
+            0.8333
+          ],
+          [
+            "e_n1b",
+            "A_TO_B",
+            0.8333
+          ],
+          [
+            "e_s1a",
+            "A_TO_B",
+            0.8333
+          ],
+          [
+            "e_s1b",
+            "A_TO_B",
+            0.8333
+          ]
+        ],
+        "direction_proposals": {
+          "BIDIRECTIONAL": 7
+        },
+        "direction_change_types": {
+          "KEEP": 7
+        },
+        "restriction_proposals": [],
+        "boundary_controls": []
+      }
+    },
+    {
+      "scenario": "crossing-oneway",
+      "mode": "OPEN",
+      "verdict": "TRIGGERED",
+      "downstream_ran": true,
+      "triggered_edges": [
+        "e_main"
+      ],
+      "triggered_nodes": [],
+      "evidence_kinds": {
+        "HighStagnationEvidence": 1,
+        "SurgeEvidence": 1
+      },
+      "timings_ms": {
+        "detection": 0.36,
+        "forecasting": 0.25,
+        "detour": 0.17,
+        "optimization": 213.92
+      },
+      "notes": [],
+      "invariants": [],
+      "forecast": {
+        "od_pairs": 1,
+        "reproduction_error": 0.0,
+        "node_confidence_min": 0.5,
+        "node_confidence_max": 1.0,
+        "resolution_modes": [
+          "DOUBLY_CONSTRAINED"
+        ],
+        "resolution_reasons": {
+          "DETERMINED": 1,
+          "SPARSE_OBSERVATION": 5
+        },
+        "imputed_arcs": [],
+        "fallback_default_edges": [],
+        "staying_nodes": [
+          "hub_e"
+        ]
+      },
+      "detour": {
+        "trigger_sets": 1,
+        "k_effective": {
+          "e_main": 1
+        },
+        "path_counts": {
+          "e_main": 2
+        },
+        "trigger_edge_union": [
+          "e_main",
+          "e_n1a",
+          "e_n1b"
+        ]
+      },
+      "optimization": {
+        "solver_status": "LIGHTWEIGHT",
+        "phase1": {
+          "status": "LIGHTWEIGHT",
+          "ms": 213
+        },
+        "phase2": {
+          "status": "LIGHTWEIGHT",
+          "ms": 0
+        },
+        "lightweight": {
+          "assign_lp_ms": 75,
+          "build_ms": 138,
+          "greedy_ms": 72,
+          "greedy_iterations": 2,
+          "greedy_truncated": false,
+          "zones_processed": 1,
+          "localization_capped": false,
+          "tau_residual": 2.458332513889162
+        },
+        "tau_star": 2.458332513889162,
+        "throughput": 50.0,
+        "fallback_to_previous": false,
+        "degraded_mode": false,
+        "od_pairs_input": 1,
+        "commodities_used": 1,
+        "demand_all_cut": false,
+        "local_reachability": true,
+        "boundary_reachability": true,
+        "legal_fixed_violations": [],
+        "route_importance_nonzero": [
+          [
+            "e_in",
+            "A_TO_B",
+            0.6
+          ],
+          [
+            "e_main",
+            "A_TO_B",
+            0.2
+          ],
+          [
+            "e_n1a",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e_n1b",
+            "A_TO_B",
+            1.0
+          ]
+        ],
+        "direction_proposals": {
+          "A_TO_B": 2,
+          "BIDIRECTIONAL": 3,
+          "B_TO_A": 2
+        },
+        "direction_change_types": {
+          "KEEP": 7
+        },
+        "restriction_proposals": [],
+        "boundary_controls": []
+      }
+    },
+    {
+      "scenario": "danger-flag-edge",
+      "mode": "OPEN",
+      "verdict": "TRIGGERED",
+      "downstream_ran": true,
+      "triggered_edges": [
+        "e_j1_hallB"
+      ],
+      "triggered_nodes": [],
+      "evidence_kinds": {
+        "DangerEvidence": 1
+      },
+      "timings_ms": {
+        "detection": 0.36,
+        "forecasting": 0.27,
+        "detour": 0.39,
+        "optimization": 327.04
+      },
+      "notes": [],
+      "invariants": [],
+      "forecast": {
+        "od_pairs": 2,
+        "reproduction_error": 0.0,
+        "node_confidence_min": 0.5,
+        "node_confidence_max": 1.0,
+        "resolution_modes": [
+          "DOUBLY_CONSTRAINED"
+        ],
+        "resolution_reasons": {
+          "DETERMINED": 2,
+          "SPARSE_OBSERVATION": 4
+        },
+        "imputed_arcs": [
+          "e_hallA_j2",
+          "e_hallB_j2",
+          "e_j2_out"
+        ],
+        "fallback_default_edges": [],
+        "staying_nodes": [
+          "hallA",
+          "hallB"
+        ]
+      },
+      "detour": {
+        "trigger_sets": 1,
+        "k_effective": {
+          "e_j1_hallB": 2
+        },
+        "path_counts": {
+          "e_j1_hallB": 3
+        },
+        "trigger_edge_union": [
+          "e_hallA_j2",
+          "e_hallB_j2",
+          "e_j1_hallA",
+          "e_j1_hallB",
+          "e_j1_j2"
+        ]
+      },
+      "optimization": {
+        "solver_status": "LIGHTWEIGHT",
+        "phase1": {
+          "status": "LIGHTWEIGHT",
+          "ms": 325
+        },
+        "phase2": {
+          "status": "LIGHTWEIGHT",
+          "ms": 0
+        },
+        "lightweight": {
+          "assign_lp_ms": 109,
+          "build_ms": 216,
+          "greedy_ms": 126,
+          "greedy_iterations": 2,
+          "greedy_truncated": false,
+          "zones_processed": 1,
+          "localization_capped": false,
+          "tau_residual": 0.4749998416667194
+        },
+        "tau_star": 0.4749998416667194,
+        "throughput": 45.0,
+        "fallback_to_previous": false,
+        "degraded_mode": false,
+        "od_pairs_input": 2,
+        "commodities_used": 2,
+        "demand_all_cut": false,
+        "local_reachability": true,
+        "boundary_reachability": true,
+        "legal_fixed_violations": [],
+        "route_importance_nonzero": [
+          [
+            "e_in_j1",
+            "A_TO_B",
+            0.8571
+          ],
+          [
+            "e_j1_hallA",
+            "A_TO_B",
+            0.5143
+          ],
+          [
+            "e_j1_hallB",
+            "A_TO_B",
+            0.1429
+          ],
+          [
+            "e_hallA_j2",
+            "A_TO_B",
+            0.2286
+          ],
+          [
+            "e_hallB_j2",
+            "B_TO_A",
+            1.0
+          ],
+          [
+            "e_j1_j2",
+            "A_TO_B",
+            0.7714
+          ]
+        ],
+        "direction_proposals": {
+          "BIDIRECTIONAL": 7
+        },
+        "direction_change_types": {
+          "KEEP": 7
+        },
+        "restriction_proposals": [],
+        "boundary_controls": []
+      }
+    },
+    {
+      "scenario": "danger-flag-node",
+      "mode": "OPEN",
+      "verdict": "TRIGGERED",
+      "downstream_ran": true,
+      "triggered_edges": [],
+      "triggered_nodes": [
+        "hallA"
+      ],
+      "evidence_kinds": {
+        "DangerEvidence": 1
+      },
+      "timings_ms": {
+        "detection": 0.27,
+        "forecasting": 0.21,
+        "detour": 0.0,
+        "optimization": 219.59
+      },
+      "notes": [],
+      "invariants": [],
+      "forecast": {
+        "od_pairs": 2,
+        "reproduction_error": 0.0,
+        "node_confidence_min": 0.5,
+        "node_confidence_max": 1.0,
+        "resolution_modes": [
+          "DOUBLY_CONSTRAINED"
+        ],
+        "resolution_reasons": {
+          "DETERMINED": 2,
+          "SPARSE_OBSERVATION": 4
+        },
+        "imputed_arcs": [
+          "e_hallA_j2",
+          "e_hallB_j2",
+          "e_j2_out"
+        ],
+        "fallback_default_edges": [],
+        "staying_nodes": [
+          "hallA",
+          "hallB"
+        ]
+      },
+      "detour": {
+        "trigger_sets": 0,
+        "k_effective": {},
+        "path_counts": {},
+        "trigger_edge_union": []
+      },
+      "optimization": {
+        "solver_status": "LIGHTWEIGHT",
+        "phase1": {
+          "status": "LIGHTWEIGHT",
+          "ms": 218
+        },
+        "phase2": {
+          "status": "LIGHTWEIGHT",
+          "ms": 0
+        },
+        "lightweight": {
+          "assign_lp_ms": 77,
+          "build_ms": 141,
+          "greedy_ms": 0,
+          "greedy_iterations": 0,
+          "greedy_truncated": false,
+          "zones_processed": 1,
+          "localization_capped": false,
+          "tau_residual": 0.506666497777834
+        },
+        "tau_star": 0.506666497777834,
+        "throughput": null,
+        "fallback_to_previous": false,
+        "degraded_mode": false,
+        "od_pairs_input": 2,
+        "commodities_used": 2,
+        "demand_all_cut": false,
+        "local_reachability": true,
+        "boundary_reachability": true,
+        "legal_fixed_violations": [],
+        "route_importance_nonzero": [
+          [
+            "e_in_j1",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e_j1_hallA",
+            "A_TO_B",
+            0.5833
+          ],
+          [
+            "e_j1_hallB",
+            "A_TO_B",
+            0.4167
+          ]
+        ],
+        "direction_proposals": {
+          "BIDIRECTIONAL": 7
+        },
+        "direction_change_types": {
+          "KEEP": 7
+        },
+        "restriction_proposals": [],
+        "boundary_controls": []
+      }
+    },
+    {
+      "scenario": "expo-approach-capacity",
+      "mode": "OPEN",
+      "verdict": "TRIGGERED",
+      "downstream_ran": true,
+      "triggered_edges": [
+        "e_con_A",
+        "e_gate_lobby"
+      ],
+      "triggered_nodes": [],
+      "evidence_kinds": {
+        "DangerEvidence": 1,
+        "HighStagnationEvidence": 1,
+        "SurgeEvidence": 1
+      },
+      "timings_ms": {
+        "detection": 0.43,
+        "forecasting": 0.29,
+        "detour": 0.43,
+        "optimization": 453.27
+      },
+      "notes": [],
+      "invariants": [],
+      "forecast": {
+        "od_pairs": 2,
+        "reproduction_error": 0.0,
+        "node_confidence_min": 0.5,
+        "node_confidence_max": 1.0,
+        "resolution_modes": [
+          "DOUBLY_CONSTRAINED"
+        ],
+        "resolution_reasons": {
+          "DETERMINED": 2,
+          "SPARSE_OBSERVATION": 5
+        },
+        "imputed_arcs": [
+          "e_con_D"
+        ],
+        "fallback_default_edges": [
+          "e_loop_AB",
+          "e_loop_BD",
+          "e_loop_DC",
+          "e_loop_CA"
+        ],
+        "staying_nodes": [
+          "hallA",
+          "hallB"
+        ]
+      },
+      "detour": {
+        "trigger_sets": 2,
+        "k_effective": {
+          "e_con_A": 3,
+          "e_gate_lobby": 0
+        },
+        "path_counts": {
+          "e_con_A": 4,
+          "e_gate_lobby": 1
+        },
+        "trigger_edge_union": [
+          "e_con_A",
+          "e_con_B",
+          "e_con_C",
+          "e_con_D",
+          "e_gate_lobby",
+          "e_loop_BD",
+          "e_loop_CA",
+          "e_loop_DC"
+        ]
+      },
+      "optimization": {
+        "solver_status": "LIGHTWEIGHT",
+        "phase1": {
+          "status": "LIGHTWEIGHT",
+          "ms": 451
+        },
+        "phase2": {
+          "status": "LIGHTWEIGHT",
+          "ms": 0
+        },
+        "lightweight": {
+          "assign_lp_ms": 159,
+          "build_ms": 292,
+          "greedy_ms": 260,
+          "greedy_iterations": 4,
+          "greedy_truncated": false,
+          "zones_processed": 1,
+          "localization_capped": false,
+          "tau_residual": 3.786665404444865
+        },
+        "tau_star": 3.786665404444865,
+        "throughput": 81.0,
+        "fallback_to_previous": false,
+        "degraded_mode": false,
+        "od_pairs_input": 2,
+        "commodities_used": 2,
+        "demand_all_cut": false,
+        "local_reachability": true,
+        "boundary_reachability": true,
+        "legal_fixed_violations": [],
+        "route_importance_nonzero": [
+          [
+            "e_gate_lobby",
+            "A_TO_B",
+            0.8649
+          ],
+          [
+            "e_lobby_con",
+            "A_TO_B",
+            0.8649
+          ],
+          [
+            "e_con_A",
+            "A_TO_B",
+            0.0811
+          ],
+          [
+            "e_con_B",
+            "A_TO_B",
+            0.4491
+          ],
+          [
+            "e_con_C",
+            "A_TO_B",
+            0.7089
+          ],
+          [
+            "e_con_D",
+            "A_TO_B",
+            0.1663
+          ],
+          [
+            "e_loop_BD",
+            "A_TO_B",
+            0.1247
+          ],
+          [
+            "e_loop_DC",
+            "A_TO_B",
+            0.2911
+          ],
+          [
+            "e_loop_CA",
+            "A_TO_B",
+            1.0
+          ]
+        ],
+        "direction_proposals": {
+          "A_TO_B": 4,
+          "BIDIRECTIONAL": 6
+        },
+        "direction_change_types": {
+          "KEEP": 10
+        },
+        "restriction_proposals": [],
+        "boundary_controls": []
+      }
+    },
+    {
+      "scenario": "expo-danger-hall",
+      "mode": "OPEN",
+      "verdict": "TRIGGERED",
+      "downstream_ran": true,
+      "triggered_edges": [],
+      "triggered_nodes": [
+        "hallB"
+      ],
+      "evidence_kinds": {
+        "DangerEvidence": 1
+      },
+      "timings_ms": {
+        "detection": 0.32,
+        "forecasting": 0.25,
+        "detour": 0.0,
+        "optimization": 200.28
+      },
+      "notes": [],
+      "invariants": [],
+      "forecast": {
+        "od_pairs": 3,
+        "reproduction_error": 0.0,
+        "node_confidence_min": 0.5,
+        "node_confidence_max": 1.0,
+        "resolution_modes": [
+          "DOUBLY_CONSTRAINED"
+        ],
+        "resolution_reasons": {
+          "DETERMINED": 3,
+          "SPARSE_OBSERVATION": 4
+        },
+        "imputed_arcs": [],
+        "fallback_default_edges": [
+          "e_loop_AB",
+          "e_loop_BD",
+          "e_loop_DC",
+          "e_loop_CA"
+        ],
+        "staying_nodes": [
+          "hallA",
+          "hallB",
+          "hallC"
+        ]
+      },
+      "detour": {
+        "trigger_sets": 0,
+        "k_effective": {},
+        "path_counts": {},
+        "trigger_edge_union": []
+      },
+      "optimization": {
+        "solver_status": "LIGHTWEIGHT",
+        "phase1": {
+          "status": "LIGHTWEIGHT",
+          "ms": 199
+        },
+        "phase2": {
+          "status": "LIGHTWEIGHT",
+          "ms": 0
+        },
+        "lightweight": {
+          "assign_lp_ms": 68,
+          "build_ms": 131,
+          "greedy_ms": 0,
+          "greedy_iterations": 0,
+          "greedy_truncated": false,
+          "zones_processed": 1,
+          "localization_capped": false,
+          "tau_residual": 0.44444429629634563
+        },
+        "tau_star": 0.44444429629634563,
+        "throughput": null,
+        "fallback_to_previous": false,
+        "degraded_mode": false,
+        "od_pairs_input": 3,
+        "commodities_used": 3,
+        "demand_all_cut": false,
+        "local_reachability": true,
+        "boundary_reachability": true,
+        "legal_fixed_violations": [],
+        "route_importance_nonzero": [
+          [
+            "e_gate_lobby",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e_lobby_con",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e_con_A",
+            "A_TO_B",
+            0.4412
+          ],
+          [
+            "e_con_B",
+            "A_TO_B",
+            0.2941
+          ],
+          [
+            "e_con_C",
+            "A_TO_B",
+            0.2647
+          ]
+        ],
+        "direction_proposals": {
+          "A_TO_B": 4,
+          "BIDIRECTIONAL": 6
+        },
+        "direction_change_types": {
+          "KEEP": 10
+        },
+        "restriction_proposals": [],
+        "boundary_controls": []
+      }
+    },
+    {
+      "scenario": "expo-gate-overcrowded",
+      "mode": "OPEN",
+      "verdict": "TRIGGERED",
+      "downstream_ran": true,
+      "triggered_edges": [
+        "e_gate_lobby"
+      ],
+      "triggered_nodes": [],
+      "evidence_kinds": {
+        "DangerEvidence": 1
+      },
+      "timings_ms": {
+        "detection": 0.41,
+        "forecasting": 0.31,
+        "detour": 0.14,
+        "optimization": 300.27
+      },
+      "notes": [],
+      "invariants": [],
+      "forecast": {
+        "od_pairs": 3,
+        "reproduction_error": 0.0,
+        "node_confidence_min": 0.5,
+        "node_confidence_max": 1.0,
+        "resolution_modes": [
+          "DOUBLY_CONSTRAINED"
+        ],
+        "resolution_reasons": {
+          "DETERMINED": 3,
+          "SPARSE_OBSERVATION": 4
+        },
+        "imputed_arcs": [],
+        "fallback_default_edges": [
+          "e_loop_AB",
+          "e_loop_BD",
+          "e_loop_DC",
+          "e_loop_CA"
+        ],
+        "staying_nodes": [
+          "hallA",
+          "hallB",
+          "hallD"
+        ]
+      },
+      "detour": {
+        "trigger_sets": 1,
+        "k_effective": {
+          "e_gate_lobby": 0
+        },
+        "path_counts": {
+          "e_gate_lobby": 1
+        },
+        "trigger_edge_union": [
+          "e_gate_lobby"
+        ]
+      },
+      "optimization": {
+        "solver_status": "LIGHTWEIGHT",
+        "phase1": {
+          "status": "LIGHTWEIGHT",
+          "ms": 299
+        },
+        "phase2": {
+          "status": "LIGHTWEIGHT",
+          "ms": 0
+        },
+        "lightweight": {
+          "assign_lp_ms": 110,
+          "build_ms": 189,
+          "greedy_ms": 109,
+          "greedy_iterations": 2,
+          "greedy_truncated": false,
+          "zones_processed": 1,
+          "localization_capped": false,
+          "tau_residual": 0.39999986666671106
+        },
+        "tau_star": 0.39999986666671106,
+        "throughput": 45.0,
+        "fallback_to_previous": false,
+        "degraded_mode": false,
+        "od_pairs_input": 3,
+        "commodities_used": 3,
+        "demand_all_cut": false,
+        "local_reachability": true,
+        "boundary_reachability": true,
+        "legal_fixed_violations": [],
+        "route_importance_nonzero": [
+          [
+            "e_gate_lobby",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e_lobby_con",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e_con_A",
+            "A_TO_B",
+            0.4444
+          ],
+          [
+            "e_con_B",
+            "A_TO_B",
+            0.3333
+          ],
+          [
+            "e_con_D",
+            "A_TO_B",
+            0.2222
+          ]
+        ],
+        "direction_proposals": {
+          "A_TO_B": 4,
+          "BIDIRECTIONAL": 6
+        },
+        "direction_change_types": {
+          "KEEP": 10
+        },
+        "restriction_proposals": [],
+        "boundary_controls": [
+          [
+            "gate",
+            "PAUSE_INGRESS"
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "expo-incident-resume",
+      "mode": "OPEN",
+      "verdict": "TRIGGERED",
+      "downstream_ran": true,
+      "triggered_edges": [
+        "e_gate_lobby"
+      ],
+      "triggered_nodes": [],
+      "evidence_kinds": {
+        "HighStagnationEvidence": 1,
+        "SurgeEvidence": 1
+      },
+      "timings_ms": {
+        "detection": 0.44,
+        "forecasting": 0.29,
+        "detour": 0.11,
+        "optimization": 257.08
+      },
+      "notes": [],
+      "invariants": [],
+      "forecast": {
+        "od_pairs": 2,
+        "reproduction_error": 0.0,
+        "node_confidence_min": 0.5,
+        "node_confidence_max": 1.0,
+        "resolution_modes": [
+          "DOUBLY_CONSTRAINED"
+        ],
+        "resolution_reasons": {
+          "DETERMINED": 2,
+          "SPARSE_OBSERVATION": 5
+        },
+        "imputed_arcs": [
+          "e_con_D"
+        ],
+        "fallback_default_edges": [
+          "e_loop_AB",
+          "e_loop_BD",
+          "e_loop_DC",
+          "e_loop_CA"
+        ],
+        "staying_nodes": [
+          "hallA",
+          "hallB"
+        ]
+      },
+      "detour": {
+        "trigger_sets": 1,
+        "k_effective": {
+          "e_gate_lobby": 0
+        },
+        "path_counts": {
+          "e_gate_lobby": 1
+        },
+        "trigger_edge_union": [
+          "e_gate_lobby"
+        ]
+      },
+      "optimization": {
+        "solver_status": "LIGHTWEIGHT",
+        "phase1": {
+          "status": "LIGHTWEIGHT",
+          "ms": 256
+        },
+        "phase2": {
+          "status": "LIGHTWEIGHT",
+          "ms": 0
+        },
+        "lightweight": {
+          "assign_lp_ms": 89,
+          "build_ms": 167,
+          "greedy_ms": 95,
+          "greedy_iterations": 2,
+          "greedy_truncated": false,
+          "zones_processed": 1,
+          "localization_capped": false,
+          "tau_residual": 3.8199987266670914
+        },
+        "tau_star": 3.8199987266670914,
+        "throughput": 27.0,
+        "fallback_to_previous": false,
+        "degraded_mode": false,
+        "od_pairs_input": 2,
+        "commodities_used": 2,
+        "demand_all_cut": false,
+        "local_reachability": true,
+        "boundary_reachability": true,
+        "legal_fixed_violations": [],
+        "route_importance_nonzero": [
+          [
+            "e_gate_lobby",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e_lobby_con",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e_con_A",
+            "A_TO_B",
+            0.5556
+          ],
+          [
+            "e_con_B",
+            "A_TO_B",
+            0.4444
+          ]
+        ],
+        "direction_proposals": {
+          "A_TO_B": 4,
+          "BIDIRECTIONAL": 6
+        },
+        "direction_change_types": {
+          "KEEP": 10
+        },
+        "restriction_proposals": [],
+        "boundary_controls": [
+          [
+            "gate",
+            "RESUME"
+          ]
+        ]
+      }
+    },
+    {
+      "scenario": "expo-multi-hall-surge",
+      "mode": "OPEN",
+      "verdict": "TRIGGERED",
+      "downstream_ran": true,
+      "triggered_edges": [
+        "e_con_A",
+        "e_con_B"
+      ],
+      "triggered_nodes": [],
+      "evidence_kinds": {
+        "HighStagnationEvidence": 2,
+        "SurgeEvidence": 2
+      },
+      "timings_ms": {
+        "detection": 0.36,
+        "forecasting": 0.49,
+        "detour": 0.51,
+        "optimization": 383.24
+      },
+      "notes": [],
+      "invariants": [],
+      "forecast": {
+        "od_pairs": 4,
+        "reproduction_error": 2.121023081268841e-16,
+        "node_confidence_min": 0.4999999999999999,
+        "node_confidence_max": 0.9999999999999998,
+        "resolution_modes": [
+          "DOUBLY_CONSTRAINED"
+        ],
+        "resolution_reasons": {
+          "DETERMINED": 3,
+          "SPARSE_OBSERVATION": 4
+        },
+        "imputed_arcs": [],
+        "fallback_default_edges": [
+          "e_loop_AB",
+          "e_loop_BD",
+          "e_loop_DC",
+          "e_loop_CA"
+        ],
+        "staying_nodes": [
+          "hallA",
+          "hallB",
+          "hallC",
+          "hallD"
+        ]
+      },
+      "detour": {
+        "trigger_sets": 2,
+        "k_effective": {
+          "e_con_A": 3,
+          "e_con_B": 3
+        },
+        "path_counts": {
+          "e_con_A": 4,
+          "e_con_B": 4
+        },
+        "trigger_edge_union": [
+          "e_con_A",
+          "e_con_B",
+          "e_con_C",
+          "e_con_D",
+          "e_loop_AB",
+          "e_loop_BD",
+          "e_loop_CA",
+          "e_loop_DC"
+        ]
+      },
+      "optimization": {
+        "solver_status": "LIGHTWEIGHT",
+        "phase1": {
+          "status": "LIGHTWEIGHT",
+          "ms": 381
+        },
+        "phase2": {
+          "status": "LIGHTWEIGHT",
+          "ms": 0
+        },
+        "lightweight": {
+          "assign_lp_ms": 138,
+          "build_ms": 243,
+          "greedy_ms": 212,
+          "greedy_iterations": 4,
+          "greedy_truncated": false,
+          "zones_processed": 1,
+          "localization_capped": false,
+          "tau_residual": 2.5893209262148127
+        },
+        "tau_star": 2.5893209262148127,
+        "throughput": 58.298701298701296,
+        "fallback_to_previous": false,
+        "degraded_mode": false,
+        "od_pairs_input": 4,
+        "commodities_used": 3,
+        "demand_all_cut": false,
+        "local_reachability": true,
+        "boundary_reachability": true,
+        "legal_fixed_violations": [],
+        "route_importance_nonzero": [
+          [
+            "e_gate_lobby",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e_lobby_con",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e_con_A",
+            "A_TO_B",
+            0.3731
+          ],
+          [
+            "e_con_B",
+            "A_TO_B",
+            0.2985
+          ],
+          [
+            "e_con_C",
+            "A_TO_B",
+            0.4533
+          ],
+          [
+            "e_con_D",
+            "A_TO_B",
+            0.6469
+          ],
+          [
+            "e_loop_AB",
+            "A_TO_B",
+            0.3431
+          ],
+          [
+            "e_loop_DC",
+            "A_TO_B",
+            0.3186
+          ],
+          [
+            "e_loop_CA",
+            "A_TO_B",
+            0.7719
+          ]
+        ],
+        "direction_proposals": {
+          "A_TO_B": 4,
+          "BIDIRECTIONAL": 6
+        },
+        "direction_change_types": {
+          "KEEP": 10
+        },
+        "restriction_proposals": [],
+        "boundary_controls": []
+      }
+    },
+    {
+      "scenario": "expo-oneway-unobserved",
+      "mode": "OPEN",
+      "verdict": "TRIGGERED",
+      "downstream_ran": true,
+      "triggered_edges": [
+        "e_gate_lobby"
+      ],
+      "triggered_nodes": [],
+      "evidence_kinds": {
+        "HighStagnationEvidence": 1,
+        "SurgeEvidence": 1
+      },
+      "timings_ms": {
+        "detection": 0.35,
+        "forecasting": 0.5,
+        "detour": 0.09,
+        "optimization": 278.79
+      },
+      "notes": [],
+      "invariants": [],
+      "forecast": {
+        "od_pairs": 4,
+        "reproduction_error": 0.0,
+        "node_confidence_min": 0.5,
+        "node_confidence_max": 1.0,
+        "resolution_modes": [
+          "DOUBLY_CONSTRAINED"
+        ],
+        "resolution_reasons": {
+          "DETERMINED": 2,
+          "SPARSE_OBSERVATION": 5
+        },
+        "imputed_arcs": [
+          "e_con_D"
+        ],
+        "fallback_default_edges": [
+          "e_con_D",
+          "e_loop_AB",
+          "e_loop_BD",
+          "e_loop_DC",
+          "e_loop_CA"
+        ],
+        "staying_nodes": [
+          "hallA",
+          "hallB",
+          "hallC",
+          "hallD"
+        ]
+      },
+      "detour": {
+        "trigger_sets": 1,
+        "k_effective": {
+          "e_gate_lobby": 0
+        },
+        "path_counts": {
+          "e_gate_lobby": 1
+        },
+        "trigger_edge_union": [
+          "e_gate_lobby"
+        ]
+      },
+      "optimization": {
+        "solver_status": "LIGHTWEIGHT",
+        "phase1": {
+          "status": "LIGHTWEIGHT",
+          "ms": 277
+        },
+        "phase2": {
+          "status": "LIGHTWEIGHT",
+          "ms": 0
+        },
+        "lightweight": {
+          "assign_lp_ms": 99,
+          "build_ms": 178,
+          "greedy_ms": 92,
+          "greedy_iterations": 2,
+          "greedy_truncated": false,
+          "zones_processed": 1,
+          "localization_capped": false,
+          "tau_residual": 3.691427340952791
+        },
+        "tau_star": 3.691427340952791,
+        "throughput": 46.285714285714285,
+        "fallback_to_previous": false,
+        "degraded_mode": false,
+        "od_pairs_input": 4,
+        "commodities_used": 3,
+        "demand_all_cut": false,
+        "local_reachability": true,
+        "boundary_reachability": true,
+        "legal_fixed_violations": [],
+        "route_importance_nonzero": [
+          [
+            "e_gate_lobby",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e_lobby_con",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e_con_A",
+            "A_TO_B",
+            0.3704
+          ],
+          [
+            "e_con_B",
+            "A_TO_B",
+            0.2778
+          ],
+          [
+            "e_con_D",
+            "A_TO_B",
+            0.3519
+          ]
+        ],
+        "direction_proposals": {
+          "A_TO_B": 4,
+          "BIDIRECTIONAL": 6
+        },
+        "direction_change_types": {
+          "KEEP": 10
+        },
+        "restriction_proposals": [],
+        "boundary_controls": []
+      }
+    },
+    {
+      "scenario": "expo-single-hall-surge",
+      "mode": "OPEN",
+      "verdict": "TRIGGERED",
+      "downstream_ran": true,
+      "triggered_edges": [
+        "e_con_A"
+      ],
+      "triggered_nodes": [],
+      "evidence_kinds": {
+        "HighStagnationEvidence": 1,
+        "SurgeEvidence": 1
+      },
+      "timings_ms": {
+        "detection": 0.36,
+        "forecasting": 0.26,
+        "detour": 0.28,
+        "optimization": 266.97
+      },
+      "notes": [],
+      "invariants": [],
+      "forecast": {
+        "od_pairs": 4,
+        "reproduction_error": 0.0,
+        "node_confidence_min": 0.5,
+        "node_confidence_max": 1.0,
+        "resolution_modes": [
+          "DOUBLY_CONSTRAINED"
+        ],
+        "resolution_reasons": {
+          "DETERMINED": 3,
+          "SPARSE_OBSERVATION": 4
+        },
+        "imputed_arcs": [],
+        "fallback_default_edges": [
+          "e_loop_AB",
+          "e_loop_BD",
+          "e_loop_DC",
+          "e_loop_CA"
+        ],
+        "staying_nodes": [
+          "hallA",
+          "hallB",
+          "hallC",
+          "hallD"
+        ]
+      },
+      "detour": {
+        "trigger_sets": 1,
+        "k_effective": {
+          "e_con_A": 3
+        },
+        "path_counts": {
+          "e_con_A": 4
+        },
+        "trigger_edge_union": [
+          "e_con_A",
+          "e_con_B",
+          "e_con_C",
+          "e_con_D",
+          "e_loop_BD",
+          "e_loop_CA",
+          "e_loop_DC"
+        ]
+      },
+      "optimization": {
+        "solver_status": "LIGHTWEIGHT",
+        "phase1": {
+          "status": "LIGHTWEIGHT",
+          "ms": 265
+        },
+        "phase2": {
+          "status": "LIGHTWEIGHT",
+          "ms": 0
+        },
+        "lightweight": {
+          "assign_lp_ms": 93,
+          "build_ms": 172,
+          "greedy_ms": 110,
+          "greedy_iterations": 2,
+          "greedy_truncated": false,
+          "zones_processed": 1,
+          "localization_capped": false,
+          "tau_residual": 2.53333248888917
+        },
+        "tau_star": 2.53333248888917,
+        "throughput": 45.0,
+        "fallback_to_previous": false,
+        "degraded_mode": false,
+        "od_pairs_input": 4,
+        "commodities_used": 2,
+        "demand_all_cut": false,
+        "local_reachability": true,
+        "boundary_reachability": true,
+        "legal_fixed_violations": [],
+        "route_importance_nonzero": [
+          [
+            "e_gate_lobby",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e_lobby_con",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e_con_A",
+            "A_TO_B",
+            0.6667
+          ],
+          [
+            "e_con_B",
+            "A_TO_B",
+            0.4872
+          ],
+          [
+            "e_con_C",
+            "A_TO_B",
+            0.3077
+          ],
+          [
+            "e_con_D",
+            "A_TO_B",
+            0.2051
+          ],
+          [
+            "e_loop_BD",
+            "A_TO_B",
+            0.1538
+          ],
+          [
+            "e_loop_DC",
+            "A_TO_B",
+            0.359
+          ],
+          [
+            "e_loop_CA",
+            "A_TO_B",
+            0.6667
+          ]
+        ],
+        "direction_proposals": {
+          "A_TO_B": 4,
+          "BIDIRECTIONAL": 6
+        },
+        "direction_change_types": {
+          "KEEP": 10
+        },
+        "restriction_proposals": [],
+        "boundary_controls": []
+      }
+    },
+    {
+      "scenario": "festival-gate-split",
+      "mode": "OPEN",
+      "verdict": "TRIGGERED",
+      "downstream_ran": true,
+      "triggered_edges": [
+        "e_gate_plaza"
+      ],
+      "triggered_nodes": [],
+      "evidence_kinds": {
+        "HighStagnationEvidence": 1,
+        "SurgeEvidence": 1
+      },
+      "timings_ms": {
+        "detection": 0.31,
+        "forecasting": 0.2,
+        "detour": 0.08,
+        "optimization": 441.49
+      },
+      "notes": [],
+      "invariants": [],
+      "forecast": {
+        "od_pairs": 2,
+        "reproduction_error": 0.0,
+        "node_confidence_min": 0.5,
+        "node_confidence_max": 1.0,
+        "resolution_modes": [
+          "DOUBLY_CONSTRAINED"
+        ],
+        "resolution_reasons": {
+          "DETERMINED": 2,
+          "SPARSE_OBSERVATION": 3
+        },
+        "imputed_arcs": [],
+        "fallback_default_edges": [],
+        "staying_nodes": [
+          "food",
+          "main_stage"
+        ]
+      },
+      "detour": {
+        "trigger_sets": 1,
+        "k_effective": {
+          "e_gate_plaza": 0
+        },
+        "path_counts": {
+          "e_gate_plaza": 1
+        },
+        "trigger_edge_union": [
+          "e_gate_plaza"
+        ]
+      },
+      "optimization": {
+        "solver_status": "LIGHTWEIGHT",
+        "phase1": {
+          "status": "LIGHTWEIGHT",
+          "ms": 239
+        },
+        "phase2": {
+          "status": "LIGHTWEIGHT",
+          "ms": 0
+        },
+        "lightweight": {
+          "assign_lp_ms": 86,
+          "build_ms": 153,
+          "greedy_ms": 93,
+          "greedy_iterations": 2,
+          "greedy_truncated": false,
+          "zones_processed": 1,
+          "localization_capped": false,
+          "tau_residual": 3.5999988000004
+        },
+        "tau_star": 3.5999988000004,
+        "throughput": 30.0,
+        "fallback_to_previous": false,
+        "degraded_mode": false,
+        "od_pairs_input": 2,
+        "commodities_used": 2,
+        "demand_all_cut": false,
+        "local_reachability": true,
+        "boundary_reachability": true,
+        "legal_fixed_violations": [],
+        "route_importance_nonzero": [
+          [
+            "e_gate_plaza",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e_food",
+            "A_TO_B",
+            0.4
+          ],
+          [
+            "e_stage",
+            "A_TO_B",
+            0.6
+          ]
+        ],
+        "direction_proposals": {
+          "BIDIRECTIONAL": 6
+        },
+        "direction_change_types": {
+          "KEEP": 6
+        },
+        "restriction_proposals": [
+          {
+            "edge_id": "e_gate_plaza",
+            "action": "LIMIT",
+            "limit_value": 10.714285714285714,
+            "limit_ratio": 0.3571428571428571,
+            "reason": "RESIDUAL_TAU",
+            "confidence": 1.0
+          }
+        ],
+        "boundary_controls": []
+      }
+    },
+    {
+      "scenario": "high-stagnation",
+      "mode": "OPEN",
+      "verdict": "NO_TRIGGER",
+      "downstream_ran": false,
+      "triggered_edges": [],
+      "triggered_nodes": [],
+      "evidence_kinds": {},
+      "timings_ms": {
+        "detection": 0.36
+      },
+      "notes": [
+        "verdict=NO_TRIGGER: downstream skipped"
+      ],
+      "invariants": []
+    },
+    {
+      "scenario": "infeasible-fallback",
+      "mode": "OPEN",
+      "verdict": "TRIGGERED",
+      "downstream_ran": true,
+      "triggered_edges": [
+        "e1"
+      ],
+      "triggered_nodes": [],
+      "evidence_kinds": {
+        "DangerEvidence": 1
+      },
+      "timings_ms": {
+        "detection": 0.15,
+        "forecasting": 0.14,
+        "detour": 0.03,
+        "optimization": 124.76
+      },
+      "notes": [],
+      "invariants": [],
+      "forecast": {
+        "od_pairs": 1,
+        "reproduction_error": 0.0,
+        "node_confidence_min": 1.0,
+        "node_confidence_max": 1.0,
+        "resolution_modes": [
+          "TURNING_EXACT"
+        ],
+        "resolution_reasons": {
+          "DETERMINED": 3
+        },
+        "imputed_arcs": [],
+        "fallback_default_edges": [],
+        "staying_nodes": [
+          "dead"
+        ]
+      },
+      "detour": {
+        "trigger_sets": 1,
+        "k_effective": {
+          "e1": 0
+        },
+        "path_counts": {
+          "e1": 1
+        },
+        "trigger_edge_union": [
+          "e1"
+        ]
+      },
+      "optimization": {
+        "solver_status": "INFEASIBLE",
+        "phase1": {
+          "status": "INFEASIBLE",
+          "ms": 123
+        },
+        "phase2": {
+          "status": "SKIPPED",
+          "ms": 0
+        },
+        "lightweight": {
+          "assign_lp_ms": 19,
+          "build_ms": 17,
+          "greedy_ms": 0,
+          "greedy_iterations": 0,
+          "greedy_truncated": false,
+          "zones_processed": 0,
+          "localization_capped": false,
+          "tau_residual": 0.0
+        },
+        "tau_star": 0.0,
+        "throughput": 20.0,
+        "fallback_to_previous": false,
+        "degraded_mode": true,
+        "od_pairs_input": 1,
+        "commodities_used": 1,
+        "demand_all_cut": false,
+        "local_reachability": false,
+        "boundary_reachability": true,
+        "legal_fixed_violations": [],
+        "route_importance_nonzero": [
+          [
+            "e1",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e2",
+            "A_TO_B",
+            1.0
+          ]
+        ],
+        "direction_proposals": {
+          "A_TO_B": 1,
+          "BIDIRECTIONAL": 1
+        },
+        "direction_change_types": {
+          "KEEP": 2
+        },
+        "restriction_proposals": [],
+        "boundary_controls": []
+      }
+    },
+    {
+      "scenario": "multi-route-surge",
+      "mode": "OPEN",
+      "verdict": "TRIGGERED",
+      "downstream_ran": true,
+      "triggered_edges": [
+        "e_in_j1",
+        "e_j1_hallA"
+      ],
+      "triggered_nodes": [],
+      "evidence_kinds": {
+        "HighStagnationEvidence": 2,
+        "SurgeEvidence": 2
+      },
+      "timings_ms": {
+        "detection": 0.39,
+        "forecasting": 0.27,
+        "detour": 0.42,
+        "optimization": 369.78
+      },
+      "notes": [],
+      "invariants": [],
+      "forecast": {
+        "od_pairs": 2,
+        "reproduction_error": 0.0,
+        "node_confidence_min": 0.5,
+        "node_confidence_max": 1.0,
+        "resolution_modes": [
+          "DOUBLY_CONSTRAINED"
+        ],
+        "resolution_reasons": {
+          "DETERMINED": 2,
+          "SPARSE_OBSERVATION": 4
+        },
+        "imputed_arcs": [
+          "e_hallA_j2",
+          "e_hallB_j2",
+          "e_j2_out"
+        ],
+        "fallback_default_edges": [],
+        "staying_nodes": [
+          "hallA",
+          "hallB"
+        ]
+      },
+      "detour": {
+        "trigger_sets": 2,
+        "k_effective": {
+          "e_in_j1": 0,
+          "e_j1_hallA": 2
+        },
+        "path_counts": {
+          "e_in_j1": 1,
+          "e_j1_hallA": 3
+        },
+        "trigger_edge_union": [
+          "e_hallA_j2",
+          "e_hallB_j2",
+          "e_in_j1",
+          "e_j1_hallA",
+          "e_j1_hallB",
+          "e_j1_j2"
+        ]
+      },
+      "optimization": {
+        "solver_status": "LIGHTWEIGHT",
+        "phase1": {
+          "status": "LIGHTWEIGHT",
+          "ms": 368
+        },
+        "phase2": {
+          "status": "LIGHTWEIGHT",
+          "ms": 0
+        },
+        "lightweight": {
+          "assign_lp_ms": 116,
+          "build_ms": 252,
+          "greedy_ms": 193,
+          "greedy_iterations": 4,
+          "greedy_truncated": false,
+          "zones_processed": 1,
+          "localization_capped": false,
+          "tau_residual": 3.76666541111153
+        },
+        "tau_star": 3.76666541111153,
+        "throughput": 70.0,
+        "fallback_to_previous": false,
+        "degraded_mode": false,
+        "od_pairs_input": 2,
+        "commodities_used": 2,
+        "demand_all_cut": false,
+        "local_reachability": true,
+        "boundary_reachability": true,
+        "legal_fixed_violations": [],
+        "route_importance_nonzero": [
+          [
+            "e_in_j1",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e_j1_hallA",
+            "A_TO_B",
+            0.7143
+          ],
+          [
+            "e_j1_hallB",
+            "A_TO_B",
+            0.5714
+          ],
+          [
+            "e_hallA_j2",
+            "B_TO_A",
+            0.7143
+          ],
+          [
+            "e_hallB_j2",
+            "A_TO_B",
+            0.2857
+          ],
+          [
+            "e_j1_j2",
+            "A_TO_B",
+            0.4286
+          ]
+        ],
+        "direction_proposals": {
+          "BIDIRECTIONAL": 7
+        },
+        "direction_change_types": {
+          "KEEP": 7
+        },
+        "restriction_proposals": [],
+        "boundary_controls": []
+      }
+    },
+    {
+      "scenario": "museum-special-exhibit-limit",
+      "mode": "OPEN",
+      "verdict": "TRIGGERED",
+      "downstream_ran": true,
+      "triggered_edges": [
+        "e_foyer_special"
+      ],
+      "triggered_nodes": [],
+      "evidence_kinds": {
+        "HighStagnationEvidence": 1,
+        "SurgeEvidence": 1
+      },
+      "timings_ms": {
+        "detection": 0.26,
+        "forecasting": 0.2,
+        "detour": 0.06,
+        "optimization": 212.47
+      },
+      "notes": [],
+      "invariants": [],
+      "forecast": {
+        "od_pairs": 3,
+        "reproduction_error": 0.0,
+        "node_confidence_min": 1.0,
+        "node_confidence_max": 1.0,
+        "resolution_modes": [
+          "TURNING_EXACT"
+        ],
+        "resolution_reasons": {
+          "DETERMINED": 5
+        },
+        "imputed_arcs": [],
+        "fallback_default_edges": [],
+        "staying_nodes": [
+          "special_hall",
+          "main_hall",
+          "cafe"
+        ]
+      },
+      "detour": {
+        "trigger_sets": 1,
+        "k_effective": {
+          "e_foyer_special": 0
+        },
+        "path_counts": {
+          "e_foyer_special": 1
+        },
+        "trigger_edge_union": [
+          "e_foyer_special"
+        ]
+      },
+      "optimization": {
+        "solver_status": "LIGHTWEIGHT",
+        "phase1": {
+          "status": "LIGHTWEIGHT",
+          "ms": 211
+        },
+        "phase2": {
+          "status": "LIGHTWEIGHT",
+          "ms": 0
+        },
+        "lightweight": {
+          "assign_lp_ms": 75,
+          "build_ms": 136,
+          "greedy_ms": 69,
+          "greedy_iterations": 2,
+          "greedy_truncated": false,
+          "zones_processed": 1,
+          "localization_capped": false,
+          "tau_residual": 3.899998700000433
+        },
+        "tau_star": 3.899998700000433,
+        "throughput": 30.0,
+        "fallback_to_previous": false,
+        "degraded_mode": false,
+        "od_pairs_input": 3,
+        "commodities_used": 1,
+        "demand_all_cut": false,
+        "local_reachability": true,
+        "boundary_reachability": true,
+        "legal_fixed_violations": [],
+        "route_importance_nonzero": [
+          [
+            "e_entrance_foyer",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e_foyer_special",
+            "A_TO_B",
+            1.0
+          ]
+        ],
+        "direction_proposals": {
+          "BIDIRECTIONAL": 4
+        },
+        "direction_change_types": {
+          "KEEP": 4
+        },
+        "restriction_proposals": [
+          {
+            "edge_id": "e_entrance_foyer",
+            "action": "LIMIT",
+            "limit_value": 22.714285714285715,
+            "limit_ratio": 0.5408163265306123,
+            "reason": "RESIDUAL_TAU",
+            "confidence": 1.0
+          }
+        ],
+        "boundary_controls": []
+      }
+    },
+    {
+      "scenario": "normal-no-trigger",
+      "mode": "OPEN",
+      "verdict": "NO_TRIGGER",
+      "downstream_ran": false,
+      "triggered_edges": [],
+      "triggered_nodes": [],
+      "evidence_kinds": {},
+      "timings_ms": {
+        "detection": 0.29
+      },
+      "notes": [
+        "verdict=NO_TRIGGER: downstream skipped"
+      ],
+      "invariants": []
+    },
+    {
+      "scenario": "observation-as-sent",
+      "mode": "OPEN",
+      "verdict": "NO_TRIGGER",
+      "downstream_ran": false,
+      "triggered_edges": [],
+      "triggered_nodes": [],
+      "evidence_kinds": {},
+      "timings_ms": {
+        "detection": 0.1
+      },
+      "notes": [
+        "verdict=NO_TRIGGER: downstream skipped"
+      ],
+      "invariants": []
+    },
+    {
+      "scenario": "observation-with-history",
+      "mode": "OPEN",
+      "verdict": "TRIGGERED",
+      "downstream_ran": true,
+      "triggered_edges": [
+        "e_j1_hallA"
+      ],
+      "triggered_nodes": [],
+      "evidence_kinds": {
+        "HighStagnationEvidence": 1,
+        "SurgeEvidence": 1
+      },
+      "timings_ms": {
+        "detection": 0.35,
+        "forecasting": 0.24,
+        "detour": 0.27,
+        "optimization": 452.54
+      },
+      "notes": [],
+      "invariants": [],
+      "forecast": {
+        "od_pairs": 2,
+        "reproduction_error": 0.0,
+        "node_confidence_min": 0.75,
+        "node_confidence_max": 1.0,
+        "resolution_modes": [
+          "DOUBLY_CONSTRAINED"
+        ],
+        "resolution_reasons": {
+          "DETERMINED": 3,
+          "SPARSE_OBSERVATION": 3
+        },
+        "imputed_arcs": [
+          "e_hallA_j2",
+          "e_j1_j2"
+        ],
+        "fallback_default_edges": [
+          "e_in_j1",
+          "e_j1_hallA",
+          "e_j1_hallB",
+          "e_hallA_j2",
+          "e_hallB_j2",
+          "e_j1_j2",
+          "e_j2_out"
+        ],
+        "staying_nodes": [
+          "hallA",
+          "out"
+        ]
+      },
+      "detour": {
+        "trigger_sets": 1,
+        "k_effective": {
+          "e_j1_hallA": 2
+        },
+        "path_counts": {
+          "e_j1_hallA": 3
+        },
+        "trigger_edge_union": [
+          "e_hallA_j2",
+          "e_hallB_j2",
+          "e_j1_hallA",
+          "e_j1_hallB",
+          "e_j1_j2"
+        ]
+      },
+      "optimization": {
+        "solver_status": "LIGHTWEIGHT",
+        "phase1": {
+          "status": "LIGHTWEIGHT",
+          "ms": 257
+        },
+        "phase2": {
+          "status": "LIGHTWEIGHT",
+          "ms": 0
+        },
+        "lightweight": {
+          "assign_lp_ms": 103,
+          "build_ms": 154,
+          "greedy_ms": 91,
+          "greedy_iterations": 2,
+          "greedy_truncated": false,
+          "zones_processed": 1,
+          "localization_capped": false,
+          "tau_residual": 0.8749991250008751
+        },
+        "tau_star": 0.8749991250008751,
+        "throughput": 80.29535999999997,
+        "fallback_to_previous": false,
+        "degraded_mode": false,
+        "od_pairs_input": 2,
+        "commodities_used": 2,
+        "demand_all_cut": false,
+        "local_reachability": true,
+        "boundary_reachability": true,
+        "legal_fixed_violations": [],
+        "route_importance_nonzero": [
+          [
+            "e_in_j1",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e_j1_hallA",
+            "A_TO_B",
+            0.9377
+          ],
+          [
+            "e_j1_hallB",
+            "A_TO_B",
+            0.3751
+          ],
+          [
+            "e_hallA_j2",
+            "B_TO_A",
+            0.9355
+          ],
+          [
+            "e_hallB_j2",
+            "A_TO_B",
+            0.3751
+          ],
+          [
+            "e_j1_j2",
+            "A_TO_B",
+            0.6227
+          ],
+          [
+            "e_j2_out",
+            "A_TO_B",
+            0.0623
+          ]
+        ],
+        "direction_proposals": {
+          "BIDIRECTIONAL": 7
+        },
+        "direction_change_types": {
+          "KEEP": 7
+        },
+        "restriction_proposals": [],
+        "boundary_controls": []
+      }
+    },
+    {
+      "scenario": "open-mode",
+      "mode": "OPEN",
+      "verdict": "TRIGGERED",
+      "downstream_ran": true,
+      "triggered_edges": [
+        "e1"
+      ],
+      "triggered_nodes": [],
+      "evidence_kinds": {
+        "HighStagnationEvidence": 1,
+        "SurgeEvidence": 1
+      },
+      "timings_ms": {
+        "detection": 0.35,
+        "forecasting": 0.25,
+        "detour": 0.12,
+        "optimization": 185.43
+      },
+      "notes": [],
+      "invariants": [],
+      "forecast": {
+        "od_pairs": 2,
+        "reproduction_error": 0.0,
+        "node_confidence_min": 1.0,
+        "node_confidence_max": 1.0,
+        "resolution_modes": [
+          "TURNING_EXACT"
+        ],
+        "resolution_reasons": {
+          "DETERMINED": 5
+        },
+        "imputed_arcs": [],
+        "fallback_default_edges": [],
+        "staying_nodes": [
+          "plaza"
+        ]
+      },
+      "detour": {
+        "trigger_sets": 1,
+        "k_effective": {
+          "e1": 0
+        },
+        "path_counts": {
+          "e1": 1
+        },
+        "trigger_edge_union": [
+          "e1"
+        ]
+      },
+      "optimization": {
+        "solver_status": "LIGHTWEIGHT",
+        "phase1": {
+          "status": "LIGHTWEIGHT",
+          "ms": 184
+        },
+        "phase2": {
+          "status": "LIGHTWEIGHT",
+          "ms": 0
+        },
+        "lightweight": {
+          "assign_lp_ms": 57,
+          "build_ms": 127,
+          "greedy_ms": 46,
+          "greedy_iterations": 2,
+          "greedy_truncated": false,
+          "zones_processed": 1,
+          "localization_capped": false,
+          "tau_residual": 3.833332055555981
+        },
+        "tau_star": 3.833332055555981,
+        "throughput": 25.0,
+        "fallback_to_previous": false,
+        "degraded_mode": false,
+        "od_pairs_input": 2,
+        "commodities_used": 2,
+        "demand_all_cut": false,
+        "local_reachability": true,
+        "boundary_reachability": true,
+        "legal_fixed_violations": [],
+        "route_importance_nonzero": [
+          [
+            "e0",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e1",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e2",
+            "B_TO_A",
+            0.32
+          ],
+          [
+            "e3",
+            "B_TO_A",
+            0.32
+          ]
+        ],
+        "direction_proposals": {
+          "BIDIRECTIONAL": 4
+        },
+        "direction_change_types": {
+          "KEEP": 4
+        },
+        "restriction_proposals": [],
+        "boundary_controls": []
+      }
+    },
+    {
+      "scenario": "puncture-scalar-corridor",
+      "mode": "OPEN",
+      "verdict": "TRIGGERED",
+      "downstream_ran": true,
+      "triggered_edges": [
+        "e_j1_j2"
+      ],
+      "triggered_nodes": [],
+      "evidence_kinds": {
+        "PunctureEvidence": 1
+      },
+      "timings_ms": {
+        "detection": 0.49,
+        "forecasting": 0.3,
+        "detour": 0.32,
+        "optimization": 269.32
+      },
+      "notes": [],
+      "invariants": [],
+      "forecast": {
+        "od_pairs": 2,
+        "reproduction_error": 0.0,
+        "node_confidence_min": 0.5,
+        "node_confidence_max": 1.0,
+        "resolution_modes": [
+          "DOUBLY_CONSTRAINED"
+        ],
+        "resolution_reasons": {
+          "DETERMINED": 2,
+          "SPARSE_OBSERVATION": 4
+        },
+        "imputed_arcs": [
+          "e_hallA_j2",
+          "e_hallB_j2",
+          "e_j1_hallB"
+        ],
+        "fallback_default_edges": [],
+        "staying_nodes": [
+          "hallA",
+          "out"
+        ]
+      },
+      "detour": {
+        "trigger_sets": 1,
+        "k_effective": {
+          "e_j1_j2": 2
+        },
+        "path_counts": {
+          "e_j1_j2": 3
+        },
+        "trigger_edge_union": [
+          "e_hallA_j2",
+          "e_hallB_j2",
+          "e_j1_hallA",
+          "e_j1_hallB",
+          "e_j1_j2"
+        ]
+      },
+      "optimization": {
+        "solver_status": "LIGHTWEIGHT",
+        "phase1": {
+          "status": "LIGHTWEIGHT",
+          "ms": 267
+        },
+        "phase2": {
+          "status": "LIGHTWEIGHT",
+          "ms": 0
+        },
+        "lightweight": {
+          "assign_lp_ms": 85,
+          "build_ms": 182,
+          "greedy_ms": 110,
+          "greedy_iterations": 2,
+          "greedy_truncated": false,
+          "zones_processed": 1,
+          "localization_capped": false,
+          "tau_residual": 2.666665777778074
+        },
+        "tau_star": 2.666665777778074,
+        "throughput": 120.0,
+        "fallback_to_previous": false,
+        "degraded_mode": false,
+        "od_pairs_input": 2,
+        "commodities_used": 1,
+        "demand_all_cut": false,
+        "local_reachability": true,
+        "boundary_reachability": true,
+        "legal_fixed_violations": [],
+        "route_importance_nonzero": [
+          [
+            "e_in_j1",
+            "A_TO_B",
+            0.8571
+          ],
+          [
+            "e_j1_hallA",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e_j1_hallB",
+            "A_TO_B",
+            0.7143
+          ],
+          [
+            "e_hallA_j2",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e_hallB_j2",
+            "A_TO_B",
+            0.7143
+          ],
+          [
+            "e_j2_out",
+            "A_TO_B",
+            0.8571
+          ]
+        ],
+        "direction_proposals": {
+          "BIDIRECTIONAL": 7
+        },
+        "direction_change_types": {
+          "KEEP": 7
+        },
+        "restriction_proposals": [],
+        "boundary_controls": []
+      }
+    },
+    {
+      "scenario": "queue-burst-fire",
+      "mode": "OPEN",
+      "verdict": "TRIGGERED",
+      "downstream_ran": true,
+      "triggered_edges": [
+        "e_j1_hallA",
+        "e_j1_hallB",
+        "e_j1_j2",
+        "e_in_j1"
+      ],
+      "triggered_nodes": [],
+      "evidence_kinds": {
+        "HighStagnationEvidence": 1,
+        "QueueDiversityEvidence": 1,
+        "QueuedEvidence": 3,
+        "SurgeEvidence": 1
+      },
+      "timings_ms": {
+        "detection": 0.46,
+        "forecasting": 0.3,
+        "detour": 1.01,
+        "optimization": 597.74
+      },
+      "notes": [],
+      "invariants": [],
+      "forecast": {
+        "od_pairs": 2,
+        "reproduction_error": 0.0,
+        "node_confidence_min": 0.5,
+        "node_confidence_max": 1.0,
+        "resolution_modes": [
+          "DOUBLY_CONSTRAINED"
+        ],
+        "resolution_reasons": {
+          "DETERMINED": 2,
+          "SPARSE_OBSERVATION": 4
+        },
+        "imputed_arcs": [
+          "e_hallA_j2",
+          "e_hallB_j2",
+          "e_j2_out"
+        ],
+        "fallback_default_edges": [],
+        "staying_nodes": [
+          "hallA",
+          "hallB"
+        ]
+      },
+      "detour": {
+        "trigger_sets": 4,
+        "k_effective": {
+          "e_j1_hallA": 2,
+          "e_j1_hallB": 2,
+          "e_j1_j2": 2,
+          "e_in_j1": 0
+        },
+        "path_counts": {
+          "e_j1_hallA": 3,
+          "e_j1_hallB": 3,
+          "e_j1_j2": 3,
+          "e_in_j1": 1
+        },
+        "trigger_edge_union": [
+          "e_hallA_j2",
+          "e_hallB_j2",
+          "e_in_j1",
+          "e_j1_hallA",
+          "e_j1_hallB",
+          "e_j1_j2"
+        ]
+      },
+      "optimization": {
+        "solver_status": "LIGHTWEIGHT",
+        "phase1": {
+          "status": "LIGHTWEIGHT",
+          "ms": 595
+        },
+        "phase2": {
+          "status": "LIGHTWEIGHT",
+          "ms": 0
+        },
+        "lightweight": {
+          "assign_lp_ms": 209,
+          "build_ms": 386,
+          "greedy_ms": 440,
+          "greedy_iterations": 8,
+          "greedy_truncated": false,
+          "zones_processed": 1,
+          "localization_capped": false,
+          "tau_residual": 3.76666541111153
+        },
+        "tau_star": 3.76666541111153,
+        "throughput": 70.0,
+        "fallback_to_previous": false,
+        "degraded_mode": false,
+        "od_pairs_input": 2,
+        "commodities_used": 2,
+        "demand_all_cut": false,
+        "local_reachability": true,
+        "boundary_reachability": true,
+        "legal_fixed_violations": [],
+        "route_importance_nonzero": [
+          [
+            "e_in_j1",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e_j1_hallA",
+            "A_TO_B",
+            0.7143
+          ],
+          [
+            "e_j1_hallB",
+            "A_TO_B",
+            0.2857
+          ]
+        ],
+        "direction_proposals": {
+          "BIDIRECTIONAL": 7
+        },
+        "direction_change_types": {
+          "KEEP": 7
+        },
+        "restriction_proposals": [],
+        "boundary_controls": []
+      }
+    },
+    {
+      "scenario": "restriction-undrainable",
+      "mode": "OPEN",
+      "verdict": "TRIGGERED",
+      "downstream_ran": true,
+      "triggered_edges": [
+        "e_lobby_dead"
+      ],
+      "triggered_nodes": [],
+      "evidence_kinds": {
+        "HighStagnationEvidence": 1,
+        "SurgeEvidence": 1
+      },
+      "timings_ms": {
+        "detection": 0.29,
+        "forecasting": 0.17,
+        "detour": 0.05,
+        "optimization": 211.51
+      },
+      "notes": [],
+      "invariants": [],
+      "forecast": {
+        "od_pairs": 2,
+        "reproduction_error": 0.0,
+        "node_confidence_min": 1.0,
+        "node_confidence_max": 1.0,
+        "resolution_modes": [
+          "TURNING_EXACT"
+        ],
+        "resolution_reasons": {
+          "DETERMINED": 4
+        },
+        "imputed_arcs": [],
+        "fallback_default_edges": [],
+        "staying_nodes": [
+          "deadend_hall",
+          "side_hall"
+        ]
+      },
+      "detour": {
+        "trigger_sets": 1,
+        "k_effective": {
+          "e_lobby_dead": 0
+        },
+        "path_counts": {
+          "e_lobby_dead": 1
+        },
+        "trigger_edge_union": [
+          "e_lobby_dead"
+        ]
+      },
+      "optimization": {
+        "solver_status": "LIGHTWEIGHT",
+        "phase1": {
+          "status": "LIGHTWEIGHT",
+          "ms": 210
+        },
+        "phase2": {
+          "status": "LIGHTWEIGHT",
+          "ms": 0
+        },
+        "lightweight": {
+          "assign_lp_ms": 74,
+          "build_ms": 136,
+          "greedy_ms": 63,
+          "greedy_iterations": 2,
+          "greedy_truncated": false,
+          "zones_processed": 1,
+          "localization_capped": false,
+          "tau_residual": 3.899998700000433
+        },
+        "tau_star": 3.899998700000433,
+        "throughput": 30.0,
+        "fallback_to_previous": false,
+        "degraded_mode": false,
+        "od_pairs_input": 2,
+        "commodities_used": 2,
+        "demand_all_cut": false,
+        "local_reachability": true,
+        "boundary_reachability": true,
+        "legal_fixed_violations": [],
+        "route_importance_nonzero": [
+          [
+            "e_gate_lobby",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e_lobby_dead",
+            "A_TO_B",
+            0.75
+          ],
+          [
+            "e_lobby_side",
+            "A_TO_B",
+            0.25
+          ]
+        ],
+        "direction_proposals": {
+          "BIDIRECTIONAL": 3
+        },
+        "direction_change_types": {
+          "KEEP": 3
+        },
+        "restriction_proposals": [
+          {
+            "edge_id": "e_gate_lobby",
+            "action": "LIMIT",
+            "limit_value": 20.714285714285715,
+            "limit_ratio": 0.5178571428571429,
+            "reason": "RESIDUAL_TAU",
+            "confidence": 1.0
+          }
+        ],
+        "boundary_controls": []
+      }
+    },
+    {
+      "scenario": "reversible-corridor-flip",
+      "mode": "OPEN",
+      "verdict": "NO_TRIGGER",
+      "downstream_ran": false,
+      "triggered_edges": [],
+      "triggered_nodes": [],
+      "evidence_kinds": {},
+      "timings_ms": {
+        "detection": 0.18
+      },
+      "notes": [
+        "verdict=NO_TRIGGER: downstream skipped"
+      ],
+      "invariants": []
+    },
+    {
+      "scenario": "school-north-stair-maintenance",
+      "mode": "OPEN",
+      "verdict": "TRIGGERED",
+      "downstream_ran": true,
+      "triggered_edges": [
+        "e_north_stairs_f4_5"
+      ],
+      "triggered_nodes": [],
+      "evidence_kinds": {
+        "DangerEvidence": 1
+      },
+      "timings_ms": {
+        "detection": 0.66,
+        "forecasting": 0.86,
+        "detour": 0.9,
+        "optimization": 243.85
+      },
+      "notes": [],
+      "invariants": [],
+      "forecast": {
+        "od_pairs": 6,
+        "reproduction_error": 0.0,
+        "node_confidence_min": 0.5,
+        "node_confidence_max": 1.0,
+        "resolution_modes": [
+          "DOUBLY_CONSTRAINED"
+        ],
+        "resolution_reasons": {
+          "DETERMINED": 2,
+          "SPARSE_OBSERVATION": 18
+        },
+        "imputed_arcs": [
+          "e_hall_north_landing_f1",
+          "e_hall_north_landing_f2",
+          "e_hall_north_landing_f3",
+          "e_hall_north_landing_f4",
+          "e_hall_north_landing_f5",
+          "e_hall_north_landing_f6"
+        ],
+        "fallback_default_edges": [
+          "e_hall_north_landing_f1",
+          "e_hall_south_landing_f1",
+          "e_hall_north_landing_f2",
+          "e_hall_south_landing_f2",
+          "e_hall_north_landing_f3",
+          "e_hall_south_landing_f3",
+          "e_hall_north_landing_f4",
+          "e_hall_south_landing_f4",
+          "e_hall_north_landing_f5",
+          "e_hall_south_landing_f5",
+          "e_hall_north_landing_f6",
+          "e_hall_south_landing_f6",
+          "e_vertical_elevator_f1_2",
+          "e_vertical_elevator_f2_3",
+          "e_vertical_elevator_f3_4",
+          "e_vertical_elevator_f4_5",
+          "e_vertical_elevator_f5_6"
+        ],
+        "staying_nodes": [
+          "floor6_goal"
+        ]
+      },
+      "detour": {
+        "trigger_sets": 1,
+        "k_effective": {
+          "e_north_stairs_f4_5": 3
+        },
+        "path_counts": {
+          "e_north_stairs_f4_5": 4
+        },
+        "trigger_edge_union": [
+          "e_hall_north_landing_f3",
+          "e_hall_north_landing_f4",
+          "e_hall_north_landing_f5",
+          "e_hall_south_landing_f4",
+          "e_hall_south_landing_f5",
+          "e_north_stairs_f3_4",
+          "e_north_stairs_f4_5",
+          "e_south_stairs_f4_5",
+          "e_vertical_elevator_f3_4",
+          "e_vertical_elevator_f4_5"
+        ]
+      },
+      "optimization": {
+        "solver_status": "LIGHTWEIGHT",
+        "phase1": {
+          "status": "LIGHTWEIGHT",
+          "ms": 241
+        },
+        "phase2": {
+          "status": "LIGHTWEIGHT",
+          "ms": 0
+        },
+        "lightweight": {
+          "assign_lp_ms": 94,
+          "build_ms": 147,
+          "greedy_ms": 112,
+          "greedy_iterations": 2,
+          "greedy_truncated": false,
+          "zones_processed": 1,
+          "localization_capped": false,
+          "tau_residual": 0.5555553703704321
+        },
+        "tau_star": 0.5555553703704321,
+        "throughput": 20.0,
+        "fallback_to_previous": false,
+        "degraded_mode": false,
+        "od_pairs_input": 6,
+        "commodities_used": 1,
+        "demand_all_cut": false,
+        "local_reachability": true,
+        "boundary_reachability": true,
+        "legal_fixed_violations": [],
+        "route_importance_nonzero": [
+          [
+            "e_hall_north_landing_f3",
+            "B_TO_A",
+            0.2176
+          ],
+          [
+            "e_hall_north_landing_f4",
+            "B_TO_A",
+            0.5802
+          ],
+          [
+            "e_hall_south_landing_f4",
+            "A_TO_B",
+            0.2176
+          ],
+          [
+            "e_hall_north_landing_f5",
+            "A_TO_B",
+            0.7977
+          ],
+          [
+            "e_hall_south_landing_f5",
+            "B_TO_A",
+            0.2176
+          ],
+          [
+            "e_hall_f6_goal",
+            "A_TO_B",
+            0.4198
+          ],
+          [
+            "e_vertical_elevator_f1_2",
+            "A_TO_B",
+            0.4198
+          ],
+          [
+            "e_vertical_elevator_f2_3",
+            "A_TO_B",
+            0.4198
+          ],
+          [
+            "e_vertical_elevator_f3_4",
+            "A_TO_B",
+            0.6374
+          ],
+          [
+            "e_north_stairs_f3_4",
+            "B_TO_A",
+            0.2176
+          ],
+          [
+            "e_vertical_elevator_f4_5",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e_south_stairs_f4_5",
+            "A_TO_B",
+            0.2176
+          ],
+          [
+            "e_vertical_elevator_f5_6",
+            "A_TO_B",
+            0.4198
+          ]
+        ],
+        "direction_proposals": {
+          "BIDIRECTIONAL": 29
+        },
+        "direction_change_types": {
+          "KEEP": 29
+        },
+        "restriction_proposals": [],
+        "boundary_controls": []
+      }
+    },
+    {
+      "scenario": "school-north-stair-peak",
+      "mode": "OPEN",
+      "verdict": "TRIGGERED",
+      "downstream_ran": true,
+      "triggered_edges": [
+        "e_north_stairs_f3_4"
+      ],
+      "triggered_nodes": [],
+      "evidence_kinds": {
+        "HighStagnationEvidence": 1,
+        "SurgeEvidence": 1
+      },
+      "timings_ms": {
+        "detection": 0.67,
+        "forecasting": 3.15,
+        "detour": 1.26,
+        "optimization": 215.8
+      },
+      "notes": [],
+      "invariants": [],
+      "forecast": {
+        "od_pairs": 6,
+        "reproduction_error": 0.0,
+        "node_confidence_min": 0.5,
+        "node_confidence_max": 1.0,
+        "resolution_modes": [
+          "DOUBLY_CONSTRAINED"
+        ],
+        "resolution_reasons": {
+          "DETERMINED": 2,
+          "SPARSE_OBSERVATION": 18
+        },
+        "imputed_arcs": [
+          "e_hall_north_landing_f1",
+          "e_hall_north_landing_f2",
+          "e_hall_north_landing_f3",
+          "e_hall_north_landing_f4",
+          "e_hall_north_landing_f5",
+          "e_hall_north_landing_f6"
+        ],
+        "fallback_default_edges": [
+          "e_hall_north_landing_f1",
+          "e_hall_south_landing_f1",
+          "e_hall_north_landing_f2",
+          "e_hall_south_landing_f2",
+          "e_hall_north_landing_f3",
+          "e_hall_south_landing_f3",
+          "e_hall_north_landing_f4",
+          "e_hall_south_landing_f4",
+          "e_hall_north_landing_f5",
+          "e_hall_south_landing_f5",
+          "e_hall_north_landing_f6",
+          "e_hall_south_landing_f6",
+          "e_vertical_elevator_f1_2",
+          "e_vertical_elevator_f2_3",
+          "e_vertical_elevator_f3_4",
+          "e_vertical_elevator_f4_5",
+          "e_vertical_elevator_f5_6"
+        ],
+        "staying_nodes": [
+          "floor6_goal"
+        ]
+      },
+      "detour": {
+        "trigger_sets": 1,
+        "k_effective": {
+          "e_north_stairs_f3_4": 3
+        },
+        "path_counts": {
+          "e_north_stairs_f3_4": 4
+        },
+        "trigger_edge_union": [
+          "e_hall_north_landing_f2",
+          "e_hall_north_landing_f3",
+          "e_hall_north_landing_f4",
+          "e_hall_south_landing_f3",
+          "e_hall_south_landing_f4",
+          "e_north_stairs_f2_3",
+          "e_north_stairs_f3_4",
+          "e_south_stairs_f3_4",
+          "e_vertical_elevator_f2_3",
+          "e_vertical_elevator_f3_4"
+        ]
+      },
+      "optimization": {
+        "solver_status": "LIGHTWEIGHT",
+        "phase1": {
+          "status": "LIGHTWEIGHT",
+          "ms": 213
+        },
+        "phase2": {
+          "status": "LIGHTWEIGHT",
+          "ms": 0
+        },
+        "lightweight": {
+          "assign_lp_ms": 73,
+          "build_ms": 140,
+          "greedy_ms": 77,
+          "greedy_iterations": 2,
+          "greedy_truncated": false,
+          "zones_processed": 1,
+          "localization_capped": false,
+          "tau_residual": 3.3333322222225923
+        },
+        "tau_star": 3.3333322222225923,
+        "throughput": 20.0,
+        "fallback_to_previous": false,
+        "degraded_mode": false,
+        "od_pairs_input": 6,
+        "commodities_used": 1,
+        "demand_all_cut": false,
+        "local_reachability": true,
+        "boundary_reachability": true,
+        "legal_fixed_violations": [],
+        "route_importance_nonzero": [
+          [
+            "e_hall_north_landing_f2",
+            "B_TO_A",
+            0.2073
+          ],
+          [
+            "e_hall_north_landing_f3",
+            "B_TO_A",
+            0.5528
+          ],
+          [
+            "e_hall_south_landing_f3",
+            "A_TO_B",
+            0.2073
+          ],
+          [
+            "e_hall_north_landing_f4",
+            "A_TO_B",
+            0.7602
+          ],
+          [
+            "e_hall_south_landing_f4",
+            "B_TO_A",
+            0.2073
+          ],
+          [
+            "e_hall_f6_goal",
+            "A_TO_B",
+            0.4472
+          ],
+          [
+            "e_vertical_elevator_f1_2",
+            "A_TO_B",
+            0.4472
+          ],
+          [
+            "e_vertical_elevator_f2_3",
+            "A_TO_B",
+            0.6545
+          ],
+          [
+            "e_north_stairs_f2_3",
+            "B_TO_A",
+            0.2073
+          ],
+          [
+            "e_vertical_elevator_f3_4",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e_south_stairs_f3_4",
+            "A_TO_B",
+            0.2073
+          ],
+          [
+            "e_vertical_elevator_f4_5",
+            "A_TO_B",
+            0.4472
+          ],
+          [
+            "e_vertical_elevator_f5_6",
+            "A_TO_B",
+            0.4472
+          ]
+        ],
+        "direction_proposals": {
+          "BIDIRECTIONAL": 29
+        },
+        "direction_change_types": {
+          "KEEP": 29
+        },
+        "restriction_proposals": [],
+        "boundary_controls": []
+      }
+    },
+    {
+      "scenario": "school-south-stair-peak",
+      "mode": "OPEN",
+      "verdict": "TRIGGERED",
+      "downstream_ran": true,
+      "triggered_edges": [
+        "e_south_stairs_f2_3"
+      ],
+      "triggered_nodes": [],
+      "evidence_kinds": {
+        "HighStagnationEvidence": 1,
+        "SurgeEvidence": 1
+      },
+      "timings_ms": {
+        "detection": 0.93,
+        "forecasting": 0.77,
+        "detour": 0.75,
+        "optimization": 204.57
+      },
+      "notes": [],
+      "invariants": [],
+      "forecast": {
+        "od_pairs": 6,
+        "reproduction_error": 0.0,
+        "node_confidence_min": 0.5,
+        "node_confidence_max": 1.0,
+        "resolution_modes": [
+          "DOUBLY_CONSTRAINED"
+        ],
+        "resolution_reasons": {
+          "DETERMINED": 2,
+          "SPARSE_OBSERVATION": 18
+        },
+        "imputed_arcs": [
+          "e_hall_south_landing_f1",
+          "e_hall_south_landing_f2",
+          "e_hall_south_landing_f3",
+          "e_hall_south_landing_f4",
+          "e_hall_south_landing_f5",
+          "e_hall_south_landing_f6"
+        ],
+        "fallback_default_edges": [
+          "e_hall_north_landing_f1",
+          "e_hall_south_landing_f1",
+          "e_hall_north_landing_f2",
+          "e_hall_south_landing_f2",
+          "e_hall_north_landing_f3",
+          "e_hall_south_landing_f3",
+          "e_hall_north_landing_f4",
+          "e_hall_south_landing_f4",
+          "e_hall_north_landing_f5",
+          "e_hall_south_landing_f5",
+          "e_hall_north_landing_f6",
+          "e_hall_south_landing_f6",
+          "e_vertical_elevator_f1_2",
+          "e_vertical_elevator_f2_3",
+          "e_vertical_elevator_f3_4",
+          "e_vertical_elevator_f4_5",
+          "e_vertical_elevator_f5_6"
+        ],
+        "staying_nodes": [
+          "floor6_goal"
+        ]
+      },
+      "detour": {
+        "trigger_sets": 1,
+        "k_effective": {
+          "e_south_stairs_f2_3": 3
+        },
+        "path_counts": {
+          "e_south_stairs_f2_3": 4
+        },
+        "trigger_edge_union": [
+          "e_hall_north_landing_f2",
+          "e_hall_north_landing_f3",
+          "e_hall_south_landing_f1",
+          "e_hall_south_landing_f2",
+          "e_hall_south_landing_f3",
+          "e_north_stairs_f2_3",
+          "e_south_stairs_f1_2",
+          "e_south_stairs_f2_3",
+          "e_vertical_elevator_f1_2",
+          "e_vertical_elevator_f2_3"
+        ]
+      },
+      "optimization": {
+        "solver_status": "LIGHTWEIGHT",
+        "phase1": {
+          "status": "LIGHTWEIGHT",
+          "ms": 202
+        },
+        "phase2": {
+          "status": "LIGHTWEIGHT",
+          "ms": 0
+        },
+        "lightweight": {
+          "assign_lp_ms": 61,
+          "build_ms": 141,
+          "greedy_ms": 66,
+          "greedy_iterations": 2,
+          "greedy_truncated": false,
+          "zones_processed": 1,
+          "localization_capped": false,
+          "tau_residual": 3.3333322222225923
+        },
+        "tau_star": 3.3333322222225923,
+        "throughput": 20.0,
+        "fallback_to_previous": false,
+        "degraded_mode": false,
+        "od_pairs_input": 6,
+        "commodities_used": 1,
+        "demand_all_cut": false,
+        "local_reachability": true,
+        "boundary_reachability": true,
+        "legal_fixed_violations": [],
+        "route_importance_nonzero": [
+          [
+            "e_hall_south_landing_f1",
+            "B_TO_A",
+            0.1957
+          ],
+          [
+            "e_hall_north_landing_f2",
+            "A_TO_B",
+            0.1957
+          ],
+          [
+            "e_hall_south_landing_f2",
+            "B_TO_A",
+            0.5217
+          ],
+          [
+            "e_hall_north_landing_f3",
+            "B_TO_A",
+            0.1957
+          ],
+          [
+            "e_hall_south_landing_f3",
+            "A_TO_B",
+            0.7174
+          ],
+          [
+            "e_hall_f6_goal",
+            "A_TO_B",
+            0.4783
+          ],
+          [
+            "e_vertical_elevator_f1_2",
+            "A_TO_B",
+            0.6739
+          ],
+          [
+            "e_south_stairs_f1_2",
+            "B_TO_A",
+            0.1957
+          ],
+          [
+            "e_vertical_elevator_f2_3",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e_north_stairs_f2_3",
+            "A_TO_B",
+            0.1957
+          ],
+          [
+            "e_vertical_elevator_f3_4",
+            "A_TO_B",
+            0.4783
+          ],
+          [
+            "e_vertical_elevator_f4_5",
+            "A_TO_B",
+            0.4783
+          ],
+          [
+            "e_vertical_elevator_f5_6",
+            "A_TO_B",
+            0.4783
+          ]
+        ],
+        "direction_proposals": {
+          "BIDIRECTIONAL": 29
+        },
+        "direction_change_types": {
+          "KEEP": 29
+        },
+        "restriction_proposals": [],
+        "boundary_controls": []
+      }
+    },
+    {
+      "scenario": "single-route-surge",
+      "mode": "OPEN",
+      "verdict": "TRIGGERED",
+      "downstream_ran": true,
+      "triggered_edges": [
+        "e_in_j1"
+      ],
+      "triggered_nodes": [],
+      "evidence_kinds": {
+        "HighStagnationEvidence": 1,
+        "SurgeEvidence": 1
+      },
+      "timings_ms": {
+        "detection": 0.44,
+        "forecasting": 0.22,
+        "detour": 0.08,
+        "optimization": 271.48
+      },
+      "notes": [],
+      "invariants": [],
+      "forecast": {
+        "od_pairs": 2,
+        "reproduction_error": 0.0,
+        "node_confidence_min": 0.5,
+        "node_confidence_max": 1.0,
+        "resolution_modes": [
+          "DOUBLY_CONSTRAINED"
+        ],
+        "resolution_reasons": {
+          "DETERMINED": 2,
+          "SPARSE_OBSERVATION": 4
+        },
+        "imputed_arcs": [
+          "e_hallA_j2",
+          "e_hallB_j2",
+          "e_j2_out"
+        ],
+        "fallback_default_edges": [],
+        "staying_nodes": [
+          "hallA",
+          "hallB"
+        ]
+      },
+      "detour": {
+        "trigger_sets": 1,
+        "k_effective": {
+          "e_in_j1": 0
+        },
+        "path_counts": {
+          "e_in_j1": 1
+        },
+        "trigger_edge_union": [
+          "e_in_j1"
+        ]
+      },
+      "optimization": {
+        "solver_status": "LIGHTWEIGHT",
+        "phase1": {
+          "status": "LIGHTWEIGHT",
+          "ms": 270
+        },
+        "phase2": {
+          "status": "LIGHTWEIGHT",
+          "ms": 0
+        },
+        "lightweight": {
+          "assign_lp_ms": 88,
+          "build_ms": 182,
+          "greedy_ms": 102,
+          "greedy_iterations": 2,
+          "greedy_truncated": false,
+          "zones_processed": 1,
+          "localization_capped": false,
+          "tau_residual": 3.76666541111153
+        },
+        "tau_star": 3.76666541111153,
+        "throughput": 35.0,
+        "fallback_to_previous": false,
+        "degraded_mode": false,
+        "od_pairs_input": 2,
+        "commodities_used": 2,
+        "demand_all_cut": false,
+        "local_reachability": true,
+        "boundary_reachability": true,
+        "legal_fixed_violations": [],
+        "route_importance_nonzero": [
+          [
+            "e_in_j1",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e_j1_hallA",
+            "A_TO_B",
+            0.7143
+          ],
+          [
+            "e_j1_hallB",
+            "A_TO_B",
+            0.2857
+          ]
+        ],
+        "direction_proposals": {
+          "BIDIRECTIONAL": 7
+        },
+        "direction_change_types": {
+          "KEEP": 7
+        },
+        "restriction_proposals": [],
+        "boundary_controls": []
+      }
+    },
+    {
+      "scenario": "stadium-egress-concourse",
+      "mode": "OPEN",
+      "verdict": "NO_TRIGGER",
+      "downstream_ran": false,
+      "triggered_edges": [],
+      "triggered_nodes": [],
+      "evidence_kinds": {},
+      "timings_ms": {
+        "detection": 0.33
+      },
+      "notes": [
+        "verdict=NO_TRIGGER: downstream skipped"
+      ],
+      "invariants": []
+    },
+    {
+      "scenario": "station-platform-closure",
+      "mode": "OPEN",
+      "verdict": "TRIGGERED",
+      "downstream_ran": true,
+      "triggered_edges": [
+        "e_stairs_a"
+      ],
+      "triggered_nodes": [],
+      "evidence_kinds": {
+        "DangerEvidence": 1
+      },
+      "timings_ms": {
+        "detection": 0.25,
+        "forecasting": 0.19,
+        "detour": 0.18,
+        "optimization": 222.61
+      },
+      "notes": [],
+      "invariants": [],
+      "forecast": {
+        "od_pairs": 1,
+        "reproduction_error": 0.0,
+        "node_confidence_min": 0.5,
+        "node_confidence_max": 1.0,
+        "resolution_modes": [
+          "DOUBLY_CONSTRAINED"
+        ],
+        "resolution_reasons": {
+          "DETERMINED": 2,
+          "SPARSE_OBSERVATION": 3
+        },
+        "imputed_arcs": [
+          "e_stairs_b",
+          "e_stairs_b_platform"
+        ],
+        "fallback_default_edges": [],
+        "staying_nodes": [
+          "platform"
+        ]
+      },
+      "detour": {
+        "trigger_sets": 1,
+        "k_effective": {
+          "e_stairs_a": 1
+        },
+        "path_counts": {
+          "e_stairs_a": 2
+        },
+        "trigger_edge_union": [
+          "e_stairs_a",
+          "e_stairs_a_platform",
+          "e_stairs_b",
+          "e_stairs_b_platform"
+        ]
+      },
+      "optimization": {
+        "solver_status": "LIGHTWEIGHT",
+        "phase1": {
+          "status": "LIGHTWEIGHT",
+          "ms": 221
+        },
+        "phase2": {
+          "status": "LIGHTWEIGHT",
+          "ms": 0
+        },
+        "lightweight": {
+          "assign_lp_ms": 74,
+          "build_ms": 147,
+          "greedy_ms": 76,
+          "greedy_iterations": 2,
+          "greedy_truncated": false,
+          "zones_processed": 1,
+          "localization_capped": false,
+          "tau_residual": 0.5305553787037626
+        },
+        "tau_star": 0.5305553787037626,
+        "throughput": 50.0,
+        "fallback_to_previous": false,
+        "degraded_mode": false,
+        "od_pairs_input": 1,
+        "commodities_used": 1,
+        "demand_all_cut": false,
+        "local_reachability": true,
+        "boundary_reachability": true,
+        "legal_fixed_violations": [],
+        "route_importance_nonzero": [
+          [
+            "e_gate_concourse",
+            "A_TO_B",
+            0.5319
+          ],
+          [
+            "e_stairs_a",
+            "A_TO_B",
+            0.0638
+          ],
+          [
+            "e_stairs_a_platform",
+            "A_TO_B",
+            0.0638
+          ],
+          [
+            "e_stairs_a_platform",
+            "B_TO_A",
+            0.5319
+          ],
+          [
+            "e_stairs_b",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e_stairs_b_platform",
+            "A_TO_B",
+            1.0
+          ]
+        ],
+        "direction_proposals": {
+          "BIDIRECTIONAL": 5
+        },
+        "direction_change_types": {
+          "KEEP": 5
+        },
+        "restriction_proposals": [],
+        "boundary_controls": []
+      }
+    },
+    {
+      "scenario": "station-transfer-peak",
+      "mode": "OPEN",
+      "verdict": "TRIGGERED",
+      "downstream_ran": true,
+      "triggered_edges": [
+        "e_passage"
+      ],
+      "triggered_nodes": [],
+      "evidence_kinds": {
+        "HighStagnationEvidence": 1,
+        "SurgeEvidence": 1
+      },
+      "timings_ms": {
+        "detection": 0.32,
+        "forecasting": 0.25,
+        "detour": 0.17,
+        "optimization": 212.98
+      },
+      "notes": [],
+      "invariants": [],
+      "forecast": {
+        "od_pairs": 3,
+        "reproduction_error": 0.0,
+        "node_confidence_min": 0.875,
+        "node_confidence_max": 1.0,
+        "resolution_modes": [
+          "DOUBLY_CONSTRAINED"
+        ],
+        "resolution_reasons": {
+          "DETERMINED": 4,
+          "SPARSE_OBSERVATION": 2
+        },
+        "imputed_arcs": [
+          "e_underpass"
+        ],
+        "fallback_default_edges": [
+          "e_underpass"
+        ],
+        "staying_nodes": [
+          "plat2"
+        ]
+      },
+      "detour": {
+        "trigger_sets": 1,
+        "k_effective": {
+          "e_passage": 1
+        },
+        "path_counts": {
+          "e_passage": 2
+        },
+        "trigger_edge_union": [
+          "e_passage",
+          "e_underpass"
+        ]
+      },
+      "optimization": {
+        "solver_status": "LIGHTWEIGHT",
+        "phase1": {
+          "status": "LIGHTWEIGHT",
+          "ms": 211
+        },
+        "phase2": {
+          "status": "LIGHTWEIGHT",
+          "ms": 0
+        },
+        "lightweight": {
+          "assign_lp_ms": 70,
+          "build_ms": 141,
+          "greedy_ms": 75,
+          "greedy_iterations": 2,
+          "greedy_truncated": false,
+          "zones_processed": 1,
+          "localization_capped": false,
+          "tau_residual": 3.3424988858337046
+        },
+        "tau_star": 3.3424988858337046,
+        "throughput": 42.0,
+        "fallback_to_previous": false,
+        "degraded_mode": false,
+        "od_pairs_input": 3,
+        "commodities_used": 2,
+        "demand_all_cut": false,
+        "local_reachability": true,
+        "boundary_reachability": true,
+        "legal_fixed_violations": [],
+        "route_importance_nonzero": [
+          [
+            "e_gate_w",
+            "A_TO_B",
+            0.7143
+          ],
+          [
+            "e_passage",
+            "A_TO_B",
+            0.4286
+          ],
+          [
+            "e_underpass",
+            "A_TO_B",
+            0.9524
+          ],
+          [
+            "e_cw_p1",
+            "B_TO_A",
+            0.2857
+          ],
+          [
+            "e_ce_p2",
+            "A_TO_B",
+            1.0
+          ]
+        ],
+        "direction_proposals": {
+          "BIDIRECTIONAL": 6
+        },
+        "direction_change_types": {
+          "KEEP": 6
+        },
+        "restriction_proposals": [],
+        "boundary_controls": []
+      }
+    },
+    {
+      "scenario": "stress-design-limit",
+      "mode": "OPEN",
+      "verdict": "TRIGGERED",
+      "downstream_ran": true,
+      "triggered_edges": [
+        "e_gate_hallA",
+        "e_gate_hallB",
+        "e_gate_hallC"
+      ],
+      "triggered_nodes": [],
+      "evidence_kinds": {
+        "HighStagnationEvidence": 3,
+        "SurgeEvidence": 3
+      },
+      "timings_ms": {
+        "detection": 7.22,
+        "forecasting": 1.77,
+        "detour": 7.07,
+        "optimization": 272.17
+      },
+      "notes": [],
+      "invariants": [],
+      "forecast": {
+        "od_pairs": 8,
+        "reproduction_error": 9.392091977141652e-12,
+        "node_confidence_min": 0.499999999995304,
+        "node_confidence_max": 0.6499999999926742,
+        "resolution_modes": [
+          "DOUBLY_CONSTRAINED"
+        ],
+        "resolution_reasons": {
+          "SPARSE_OBSERVATION": 20
+        },
+        "imputed_arcs": [],
+        "fallback_default_edges": [],
+        "staying_nodes": [
+          "hallA",
+          "hallB",
+          "hallC",
+          "hallD"
+        ]
+      },
+      "detour": {
+        "trigger_sets": 3,
+        "k_effective": {
+          "e_gate_hallA": 3,
+          "e_gate_hallB": 3,
+          "e_gate_hallC": 3
+        },
+        "path_counts": {
+          "e_gate_hallA": 4,
+          "e_gate_hallB": 4,
+          "e_gate_hallC": 4
+        },
+        "trigger_edge_union": [
+          "e_gate_hallA",
+          "e_gate_hallB",
+          "e_gate_hallC",
+          "e_gate_j_e",
+          "e_hallA_hallB",
+          "e_hallA_hallC",
+          "e_hallB_hallC",
+          "e_hallI_gate",
+          "e_hallI_hallA",
+          "e_hallJ_gate",
+          "e_hallJ_hallB",
+          "e_j_e_hallC"
+        ]
+      },
+      "optimization": {
+        "solver_status": "LIGHTWEIGHT",
+        "phase1": {
+          "status": "LIGHTWEIGHT",
+          "ms": 263
+        },
+        "phase2": {
+          "status": "LIGHTWEIGHT",
+          "ms": 0
+        },
+        "lightweight": {
+          "assign_lp_ms": 107,
+          "build_ms": 156,
+          "greedy_ms": 160,
+          "greedy_iterations": 6,
+          "greedy_truncated": false,
+          "zones_processed": 1,
+          "localization_capped": false,
+          "tau_residual": 2.2970902366650203
+        },
+        "tau_star": 2.2970902366650203,
+        "throughput": 56.148710076163624,
+        "fallback_to_previous": false,
+        "degraded_mode": false,
+        "od_pairs_input": 8,
+        "commodities_used": 2,
+        "demand_all_cut": false,
+        "local_reachability": true,
+        "boundary_reachability": true,
+        "legal_fixed_violations": [],
+        "route_importance_nonzero": [
+          [
+            "e_gate_hallA",
+            "A_TO_B",
+            0.536
+          ],
+          [
+            "e_gate_j_e",
+            "A_TO_B",
+            0.6338
+          ],
+          [
+            "e_gate_hallC",
+            "A_TO_B",
+            0.6338
+          ],
+          [
+            "e_j_e_hallC",
+            "A_TO_B",
+            0.6338
+          ],
+          [
+            "e_hallI_gate",
+            "B_TO_A",
+            1.0
+          ],
+          [
+            "e_hallI_hallA",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e_hallJ_gate",
+            "B_TO_A",
+            0.5833
+          ],
+          [
+            "e_hallJ_hallB",
+            "A_TO_B",
+            0.5833
+          ]
+        ],
+        "direction_proposals": {
+          "BIDIRECTIONAL": 100
+        },
+        "direction_change_types": {
+          "KEEP": 100
+        },
+        "restriction_proposals": [],
+        "boundary_controls": []
+      }
+    },
+    {
+      "scenario": "surge-fourfold-ramp-at-threshold-10",
+      "mode": "OPEN",
+      "verdict": "NO_TRIGGER",
+      "downstream_ran": false,
+      "triggered_edges": [],
+      "triggered_nodes": [],
+      "evidence_kinds": {},
+      "timings_ms": {
+        "detection": 0.46
+      },
+      "notes": [
+        "verdict=NO_TRIGGER: downstream skipped"
+      ],
+      "invariants": []
+    },
+    {
+      "scenario": "surge-fourfold-ramp-at-threshold-5",
+      "mode": "OPEN",
+      "verdict": "TRIGGERED",
+      "downstream_ran": true,
+      "triggered_edges": [
+        "e_in_j1"
+      ],
+      "triggered_nodes": [],
+      "evidence_kinds": {
+        "HighStagnationEvidence": 1,
+        "SurgeEvidence": 1
+      },
+      "timings_ms": {
+        "detection": 0.46,
+        "forecasting": 0.26,
+        "detour": 0.11,
+        "optimization": 252.47
+      },
+      "notes": [],
+      "invariants": [],
+      "forecast": {
+        "od_pairs": 1,
+        "reproduction_error": 0.0,
+        "node_confidence_min": 0.5,
+        "node_confidence_max": 1.0,
+        "resolution_modes": [
+          "DOUBLY_CONSTRAINED"
+        ],
+        "resolution_reasons": {
+          "DETERMINED": 1,
+          "SPARSE_OBSERVATION": 5
+        },
+        "imputed_arcs": [
+          "e_hallA_j2",
+          "e_hallB_j2",
+          "e_j1_hallB",
+          "e_j2_out"
+        ],
+        "fallback_default_edges": [],
+        "staying_nodes": [
+          "hallA"
+        ]
+      },
+      "detour": {
+        "trigger_sets": 1,
+        "k_effective": {
+          "e_in_j1": 0
+        },
+        "path_counts": {
+          "e_in_j1": 1
+        },
+        "trigger_edge_union": [
+          "e_in_j1"
+        ]
+      },
+      "optimization": {
+        "solver_status": "LIGHTWEIGHT",
+        "phase1": {
+          "status": "LIGHTWEIGHT",
+          "ms": 251
+        },
+        "phase2": {
+          "status": "LIGHTWEIGHT",
+          "ms": 0
+        },
+        "lightweight": {
+          "assign_lp_ms": 84,
+          "build_ms": 167,
+          "greedy_ms": 104,
+          "greedy_iterations": 2,
+          "greedy_truncated": false,
+          "zones_processed": 1,
+          "localization_capped": false,
+          "tau_residual": 3.1999989333336885
+        },
+        "tau_star": 3.1999989333336885,
+        "throughput": 24.0,
+        "fallback_to_previous": false,
+        "degraded_mode": false,
+        "od_pairs_input": 1,
+        "commodities_used": 1,
+        "demand_all_cut": false,
+        "local_reachability": true,
+        "boundary_reachability": true,
+        "legal_fixed_violations": [],
+        "route_importance_nonzero": [
+          [
+            "e_in_j1",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e_j1_hallA",
+            "A_TO_B",
+            1.0
+          ]
+        ],
+        "direction_proposals": {
+          "BIDIRECTIONAL": 7
+        },
+        "direction_change_types": {
+          "KEEP": 7
+        },
+        "restriction_proposals": [],
+        "boundary_controls": []
+      }
+    },
+    {
+      "scenario": "warmup-skip",
+      "mode": "OPEN",
+      "verdict": "SKIPPED_WARMUP",
+      "downstream_ran": false,
+      "triggered_edges": [],
+      "triggered_nodes": [],
+      "evidence_kinds": {},
+      "timings_ms": {
+        "detection": 0.14
+      },
+      "notes": [
+        "verdict=SKIPPED_WARMUP: downstream skipped"
+      ],
+      "invariants": []
+    }
+  ]
+}
