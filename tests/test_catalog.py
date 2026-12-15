@@ -7,6 +7,8 @@ from devtools.pipeline import run_pipeline
 from devtools.report import run_summary
 
 ROWS = catalog.all_rows({name: scenarios.get_scenario(name) for name in catalog.ENTRIES})
+SINGLE = [row for row in ROWS if row.kind == "single"]
+TIMELINE = [row for row in ROWS if row.kind == "timeline"]
 
 
 def test_every_scenario_has_a_catalog_entry() -> None:
@@ -37,18 +39,32 @@ def test_scenario_meets_its_expectation(name: str) -> None:
     assert catalog.failures(catalog.ENTRIES[name].expect, summary) == []
 
 
-def test_every_level_is_covered_or_explained() -> None:
+def test_every_level_is_checked_or_explained() -> None:
     reasons = {**catalog.UNCOVERED, **catalog.COVERED_ELSEWHERE}
-    cells = catalog.coverage(ROWS)
-    assert [key for key, names in cells.items() if not names and key not in reasons] == []
-    assert [key for key in reasons if cells[key]] == []
+    checked = catalog.coverage(SINGLE)
+    measured = catalog.coverage(TIMELINE)
+    unexplained = [
+        key
+        for key, names in checked.items()
+        if not names and not measured[key] and key not in reasons
+    ]
+    assert unexplained == []
+    assert [key for key in reasons if checked[key]] == []
 
 
 def test_every_behavior_is_covered_or_explained() -> None:
     reasons = {**catalog.BEHAVIOR_GAPS, **catalog.BEHAVIOR_ELSEWHERE}
     cells = catalog.behavior_coverage(ROWS)
     assert [b for b, names in cells.items() if not names and b not in reasons] == []
-    assert [b for b in reasons if cells[b]] == []
+    assert [b for b in catalog.BEHAVIOR_GAPS if cells[b]] == []
+
+
+def test_every_output_value_is_checked_or_explained() -> None:
+    cells = catalog.output_coverage()
+    assert [
+        key for key, names in cells.items() if not names and key not in catalog.OUTPUT_ELSEWHERE
+    ] == []
+    assert [key for key in catalog.OUTPUT_ELSEWHERE if cells[key]] == []
 
 
 def test_catalog_document_is_up_to_date() -> None:

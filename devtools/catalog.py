@@ -21,14 +21,22 @@ BEHAVIORS: dict[str, tuple[str, str]] = {
     "T5": ("発火の判定", "危険フラグで即時に発火し、容量の上限を配分に入れる（§4.2）"),
     "T6": ("発火の判定", "クールタイム中は抑え、キューに積み、多様性の条件で発火する（§4.3）"),
     "T7": ("発火の判定", "ウォームアップ中は発火しない（§4.4）"),
+    "T8": ("発火の判定", "危険フラグを下げると容量の上限を外す（§4.2.1）"),
+    "T9": ("発火の判定", "スケジュールのイベントで発火する（§4.5）"),
+    "T10": ("発火の判定", "古いキューは鮮度ガードで捨てる（§4.3）"),
     "E1": ("需要推定", "入退出点の有無で Open と Closed のモードを切り替える（§2.5、§5.1.1）"),
     "E2": ("需要推定", "観測のないルートやポイントがあっても、需要を補って提案を出す（§5.6）"),
     "R1": ("提案", "混んだルートの重要度を下げ、代わりのルートへ流れを移す（§6.2.1）"),
-    "R2": ("提案", "方向属性の変更（一方通行の解除・反転・設定）を提案する（§6.2.2）"),
-    "R3": ("提案", "入退出点で入場の停止と再開を提案する（§6.2.3）"),
+    "R2": ("提案", "方向属性の変更（一方通行の解除、反転、設定）を提案する（§6.2.2）"),
+    "R3": ("提案", "入退出点で入退場の停止と再開を提案する（§6.2.3）"),
     "R4": ("提案", "迂回できない滞留に、上流の通行制限を提案する（§6.2.4、機能 2）"),
     "R5": ("提案", "制約が成り立たないとき、フォールバックで提案を出す（§5.3.3）"),
-    "R6": ("提案", "規模の上限（ノード 20、エッジ 100）のグラフで時間内に解く（§5.4）"),
+    "R6": ("提案", "規模の上限（ノード 20、エッジ 100）のグラフを軽量分解で解く（§5.4）"),
+    "R7": ("提案", "厳密モード（MILP）で解く（§5.2.1）"),
+    "R8": ("提案", "計算時間を超えたら SKIPPED_TIME を返す（§5.4.2）"),
+    "R9": ("提案", "規模の上限を超えたら error_size_exceeded を返す（§5.4.3）"),
+    "R10": ("提案", "同じルートで発火が続くと再発火を警告する（§5.5.1）"),
+    "R11": ("提案", "フィードバック値を返す（§6.4）"),
     "X1": ("外部連携", "tolo-observation が組み立てる形のリクエストで、期待どおりに判定する"),
     "P1": (
         "時間を通した性質",
@@ -42,6 +50,24 @@ BEHAVIORS: dict[str, tuple[str, str]] = {
     "P7": ("時間を通した性質", "調整パラメータを増やさない"),
     "latency": ("時間を通した性質", "変化が始まってから最初の提案までの遅れ"),
     "refire": ("時間を通した性質", "続けて起きる発火の間隔"),
+}
+
+BEHAVIOR_ELSEWHERE: dict[str, str] = {
+    "T8": "単体テスト tests/detection/test_danger_flag_down.py",
+    "T9": "単体テスト tests/detection/test_scheduled.py",
+    "T10": "単体テスト tests/detection/test_cooldown.py",
+    "R7": "単体テスト tests/optimization/test_optimize.py。シナリオはすべて軽量分解で解く",
+    "R8": "単体テスト tests/service/test_handler.py",
+    "R9": "単体テスト tests/service/test_handler.py",
+    "R10": "単体テスト tests/detection/test_retrigger.py",
+    "R11": "単体テスト tests/service/test_feedback_extractor.py",
+    "P5": "timeline の全シナリオで explained を測る。自動の合否の基準はない",
+    "P7": "対象外。設計の規則で、シナリオの結果では確かめられない",
+}
+
+BEHAVIOR_GAPS: dict[str, str] = {
+    "R2": "未カバー。方向の変更を出すシナリオがない。可変通路の 2 シナリオは既知の未達",
+    "P6": "未カバー。提案どうしの矛盾を調べるシナリオと指標がない",
 }
 
 SITUATIONS: dict[str, str] = {
@@ -111,39 +137,69 @@ AXES: dict[str, tuple[str, dict[str, str]]] = {
 }
 
 COVERED_ELSEWHERE: dict[tuple[str, str], str] = {
-    (
-        "situation",
-        "evacuation",
-    ): "対象外。要件は通常運営の誘導だけを扱い、避難と法的な対処を含まない",
+    ("situation", "evacuation"): (
+        "対象外。要件は通常運営の誘導だけを扱い、避難と法的な対処を含まない"
+    ),
     ("scale", "over"): "単体テスト tests/service/test_handler.py（error_size_exceeded）",
-    (
-        "observation",
-        "gain_unknown",
-    ): "単体テスト tests/detection と hoakari-root proofs/flow_control の G、experiments/degraded_operation",
-}
-
-BEHAVIOR_ELSEWHERE: dict[str, str] = {
-    "P5": "timeline の全シナリオで explained を測る。自動の合否の基準はない",
-    "P7": "対象外。設計の規則で、シナリオの結果では確かめられない",
-}
-
-BEHAVIOR_GAPS: dict[str, str] = {
-    "R2": "未カバー。方向の変更を出すシナリオがない。可変通路の 2 シナリオは既知の未達",
-    "P6": "未カバー。提案どうしの矛盾を調べるシナリオと指標がない",
+    ("observation", "gain_unknown"): (
+        "単体テスト tests/detection と hoakari-root proofs/flow_control の G、"
+        "experiments/degraded_operation"
+    ),
 }
 
 UNCOVERED: dict[tuple[str, str], str] = {
     ("scale", "M"): "未カバー。ノード 8〜14 の会場がない",
-    (
-        "situation",
-        "mode_switch",
-    ): "未カバー。可変通路の 2 シナリオは発火せず、方向の変更も出ない（既知の未達）",
-    (
-        "situation",
-        "egress_peak",
-    ): "未カバー。退場のシナリオは stadium-egress-concourse だけで、既知の未達",
+    ("situation", "mode_switch"): (
+        "未カバー。可変通路の 2 シナリオは発火せず、方向の変更も出ない（既知の未達）"
+    ),
+    ("situation", "egress_peak"): (
+        "未カバー。退場のシナリオは stadium-egress-concourse だけで、既知の未達"
+    ),
     ("structure", "reversible"): "未カバー。可変通路の 2 シナリオは既知の未達",
+    ("observation", "unobserved_node"): (
+        "未カバー。人数を測らないホールを含むシナリオ（expo-multi-hall-surge、"
+        "expo-oneway-unobserved）はあるが、そのホールにかかわる結果を基準にしていない"
+    ),
 }
+
+OUTPUTS: dict[str, tuple[str, tuple[str, ...]]] = {
+    "verdict": (
+        "判定",
+        ("TRIGGERED", "NO_TRIGGER", "QUEUED", "SKIPPED_COOLDOWN", "SKIPPED_WARMUP"),
+    ),
+    "solver": (
+        "ソルバーの状態",
+        ("LIGHTWEIGHT", "INFEASIBLE", "OPTIMAL", "FEASIBLE", "TIMEOUT"),
+    ),
+    "direction_change": (
+        "方向の変更",
+        ("KEEP", "RELEASE_ONEWAY", "CONVERT_ONEWAY", "FLIP_ONEWAY"),
+    ),
+    "boundary": ("境界の制御", ("PAUSE_INGRESS", "PAUSE_EGRESS", "RESUME")),
+    "restriction": ("通行制限", ("LIMIT", "CLOSE", "RESUME")),
+}
+
+OUTPUT_ELSEWHERE: dict[tuple[str, str], str] = {
+    (
+        "solver",
+        "OPTIMAL",
+    ): "単体テスト tests/optimization/test_optimize.py。シナリオは厳密モードを通らない",
+    (
+        "solver",
+        "FEASIBLE",
+    ): "単体テスト tests/optimization/test_optimize.py。シナリオは厳密モードを通らない",
+    ("solver", "TIMEOUT"): "単体テスト tests/optimization/test_optimize.py",
+    ("direction_change", "RELEASE_ONEWAY"): "未カバー。シナリオにも単体テストにもない",
+    ("direction_change", "CONVERT_ONEWAY"): "未カバー。シナリオにも単体テストにもない",
+    ("direction_change", "FLIP_ONEWAY"): (
+        "未カバー。単体テストは tests/rpc/test_codec.py の変換だけ"
+    ),
+    ("boundary", "PAUSE_EGRESS"): "単体テスト tests/optimization/test_boundary.py",
+    ("restriction", "CLOSE"): "単体テスト tests/optimization/test_restriction.py",
+    ("restriction", "RESUME"): "単体テスト tests/optimization/test_restriction.py",
+}
+
+TIMELINE_ONLY = "timeline で計測だけしている（自動の合否の基準はない）"
 
 
 @dataclass(frozen=True)
@@ -160,6 +216,23 @@ class Expect:
     restriction: frozenset[tuple[str, str]] = frozenset()
     direction_change: frozenset[str] = frozenset()
 
+    def elements(self) -> set[str]:
+        out = set(self.triggered) | set(self.uses)
+        out |= {e for pair in self.prefers for e in pair}
+        out |= {e for e, _action in self.restriction}
+        out |= {n for n, _action in self.boundary}
+        return out
+
+    def outputs(self) -> set[tuple[str, str]]:
+        out = {("direction_change", c) for c in self.direction_change}
+        out |= {("boundary", a) for _n, a in self.boundary}
+        out |= {("restriction", a) for _e, a in self.restriction}
+        if self.verdict:
+            out.add(("verdict", self.verdict))
+        if self.solver:
+            out.add(("solver", self.solver))
+        return out
+
 
 @dataclass(frozen=True)
 class Entry:
@@ -168,6 +241,7 @@ class Entry:
     situation: str
     structure: tuple[str, ...]
     expect: Expect
+    focus: tuple[str, ...] = ()
     known_gap: str = ""
     note: str = ""
 
@@ -201,17 +275,19 @@ def _e(
     )
 
 
+SURGE_AND_STAGNATION = {"SurgeEvidence", "HighStagnationEvidence"}
+SCHOOL_NOTE = (
+    "最も重要度が高いのは観測点のないエレベーター（1.0）。"
+    "school の容量のヒントはエレベーターが 36、階段が 22"
+)
+
 ENTRIES: dict[str, Entry] = {
     "single-route-surge": Entry(
         "T1",
         "入口のルート 1 本で停滞警戒と急増がそろうと発火する",
         "entry_peak",
         ("branch", "parallel"),
-        _e(
-            verdict="TRIGGERED",
-            evidence={"SurgeEvidence", "HighStagnationEvidence"},
-            triggered={"e_in_j1"},
-        ),
+        _e(verdict="TRIGGERED", evidence=SURGE_AND_STAGNATION, triggered={"e_in_j1"}),
     ),
     "multi-route-surge": Entry(
         "T1",
@@ -233,13 +309,14 @@ ENTRIES: dict[str, Entry] = {
         "queue",
         ("branch", "parallel"),
         _e(verdict="NO_TRIGGER"),
+        focus=("e_hallA_j2",),
     ),
     "surge-fourfold-ramp-at-threshold-5": Entry(
         "T2",
         "15 分で 4 倍に増える流れは、しきい値 5 %/分なら発火する",
         "entry_peak",
         ("branch", "parallel"),
-        _e(verdict="TRIGGERED", evidence={"SurgeEvidence"}),
+        _e(verdict="TRIGGERED", evidence={"SurgeEvidence"}, triggered={"e_in_j1"}),
     ),
     "surge-fourfold-ramp-at-threshold-10": Entry(
         "T2",
@@ -263,6 +340,7 @@ ENTRIES: dict[str, Entry] = {
         _e(
             verdict="TRIGGERED",
             evidence={"DangerEvidence"},
+            triggered={"e_j1_hallB"},
             prefers=(("e_j1_hallA", "e_j1_hallB"),),
         ),
     ),
@@ -272,7 +350,15 @@ ENTRIES: dict[str, Entry] = {
         "hazard",
         ("branch", "parallel"),
         _e(verdict="TRIGGERED", evidence={"DangerEvidence"}, triggered={"hallA"}),
-        note="通過量の上限が配分に入ったことは確かめていない",
+        note="通過量の上限が配分に入ったことは基準にしていない",
+    ),
+    "expo-danger-hall": Entry(
+        "T5",
+        "一方通行の会場で、ホールの危険フラグで発火する",
+        "hazard",
+        ("oneway", "branch"),
+        _e(verdict="TRIGGERED", evidence={"DangerEvidence"}, triggered={"hallB"}),
+        note="通過量の上限が配分に入ったことは基準にしていない",
     ),
     "cooldown-skip": Entry(
         "T6",
@@ -307,14 +393,14 @@ ENTRIES: dict[str, Entry] = {
         "入退出点のあるグラフを Open モードで解く",
         "entry_peak",
         ("linear",),
-        _e(verdict="TRIGGERED", mode="OPEN"),
+        _e(verdict="TRIGGERED", mode="OPEN", triggered={"e1"}),
     ),
     "closed-mode": Entry(
         "E1",
         "入退出点のない環状のグラフを Closed モードで解く",
         "internal_peak",
         ("closed",),
-        _e(verdict="TRIGGERED", mode="CLOSED"),
+        _e(verdict="TRIGGERED", mode="CLOSED", triggered={"e0"}),
     ),
     "expo-single-hall-surge": Entry(
         "E2",
@@ -343,22 +429,31 @@ ENTRIES: dict[str, Entry] = {
         "乗換の集中で混んだ連絡通路から、観測点のない地下通路へ流れを移す",
         "internal_peak",
         ("parallel", "multi_gate"),
-        _e(verdict="TRIGGERED", prefers=(("e_underpass", "e_passage"),)),
+        _e(verdict="TRIGGERED", triggered={"e_passage"}, prefers=(("e_underpass", "e_passage"),)),
     ),
     "crossing-detour": Entry(
         "R1",
         "混んだ主通路から、並行する 2 本のバイパスへ流れを移す",
         "internal_peak",
         ("parallel",),
-        _e(verdict="TRIGGERED", prefers=(("e_n1a", "e_main"), ("e_s1a", "e_main"))),
+        _e(
+            verdict="TRIGGERED",
+            triggered={"e_main"},
+            prefers=(("e_n1a", "e_main"), ("e_s1a", "e_main")),
+        ),
     ),
     "crossing-oneway": Entry(
         "R1",
-        "バイパスが一方通行のときも、向きの合うバイパスへ流れを移す",
+        "バイパスが一方通行のときも、向きの合うバイパスへ流れを移し、方向属性は今の向きのまま提示する",
         "internal_peak",
         ("parallel", "oneway"),
-        _e(verdict="TRIGGERED", prefers=(("e_n1a", "e_main"),)),
-        note="方向属性はすべて KEEP で、方向の変更は出ない",
+        _e(
+            verdict="TRIGGERED",
+            triggered={"e_main"},
+            prefers=(("e_n1a", "e_main"),),
+            direction_change={"KEEP"},
+        ),
+        note="提示する方向属性は有向と双方向を含むが、変更の種類はすべて KEEP",
     ),
     "expo-approach-capacity": Entry(
         "R1",
@@ -380,7 +475,7 @@ ENTRIES: dict[str, Entry] = {
     ),
     "festival-gate-split": Entry(
         "R1",
-        "入場の急増を、フード広場とメインステージの 2 系統へ分ける",
+        "入場の急増を、フード広場とメインステージの 2 系統へ分け、入場側を抑える",
         "entry_peak",
         ("branch",),
         _e(
@@ -395,7 +490,7 @@ ENTRIES: dict[str, Entry] = {
         "internal_peak",
         ("multilevel", "parallel"),
         _e(verdict="TRIGGERED", prefers=(("e_south_stairs_f3_4", "e_north_stairs_f3_4"),)),
-        note="最も重要度が高いのは観測点のないエレベーター（1.0）で、南階段は 0.21",
+        note=SCHOOL_NOTE,
     ),
     "school-south-stair-peak": Entry(
         "R1",
@@ -403,7 +498,7 @@ ENTRIES: dict[str, Entry] = {
         "internal_peak",
         ("multilevel", "parallel"),
         _e(verdict="TRIGGERED", prefers=(("e_north_stairs_f2_3", "e_south_stairs_f2_3"),)),
-        note="最も重要度が高いのは観測点のないエレベーター（1.0）で、北階段は 0.20",
+        note=SCHOOL_NOTE,
     ),
     "school-north-stair-maintenance": Entry(
         "R1",
@@ -411,7 +506,7 @@ ENTRIES: dict[str, Entry] = {
         "capacity_drop",
         ("multilevel", "parallel"),
         _e(verdict="TRIGGERED", prefers=(("e_south_stairs_f4_5", "e_north_stairs_f4_5"),)),
-        note="最も重要度が高いのは観測点のないエレベーター（1.0）で、南階段は 0.22",
+        note=SCHOOL_NOTE,
     ),
     "reversible-corridor-flip": Entry(
         "R2",
@@ -424,7 +519,7 @@ ENTRIES: dict[str, Entry] = {
     "stadium-egress-concourse": Entry(
         "R2",
         "退場のピークで、入場向きのまま残った可変コンコースを双方向に戻す",
-        "mode_switch",
+        "egress_peak",
         ("reversible", "multi_gate", "branch"),
         _e(verdict="TRIGGERED", direction_change={"RELEASE_ONEWAY"}),
         known_gap="発火しない（NO_TRIGGER）。--force で下流を動かしても方向属性は KEEP のまま",
@@ -443,27 +538,27 @@ ENTRIES: dict[str, Entry] = {
         ("oneway", "branch"),
         _e(verdict="TRIGGERED", boundary={("gate", "RESUME")}),
     ),
-    "expo-danger-hall": Entry(
-        "T5",
-        "一方通行の会場で、ホールの危険フラグで発火する",
-        "hazard",
-        ("oneway", "branch"),
-        _e(verdict="TRIGGERED", evidence={"DangerEvidence"}, triggered={"hallB"}),
-        note="通過量の上限が配分に入ったことは確かめていない",
-    ),
     "restriction-undrainable": Entry(
         "R4",
         "迂回できない袋小路の滞留に、上流の通行制限を提案する",
         "queue",
         ("deadend", "branch"),
-        _e(verdict="TRIGGERED", restriction={("e_gate_lobby", "LIMIT")}),
+        _e(
+            verdict="TRIGGERED",
+            triggered={"e_lobby_dead"},
+            restriction={("e_gate_lobby", "LIMIT")},
+        ),
     ),
     "museum-special-exhibit-limit": Entry(
         "R4",
         "特別展の待ち列に、上流で整理入場の制限を提案する",
         "queue",
         ("deadend", "branch"),
-        _e(verdict="TRIGGERED", restriction={("e_entrance_foyer", "LIMIT")}),
+        _e(
+            verdict="TRIGGERED",
+            triggered={"e_foyer_special"},
+            restriction={("e_entrance_foyer", "LIMIT")},
+        ),
     ),
     "infeasible-fallback": Entry(
         "R5",
@@ -474,7 +569,7 @@ ENTRIES: dict[str, Entry] = {
     ),
     "stress-design-limit": Entry(
         "R6",
-        "上限の規模（ノード 20、エッジ 100）のグラフで、軽量分解で解く",
+        "上限の規模（ノード 20、エッジ 100）のグラフを、軽量分解で解く",
         "entry_peak",
         ("dense", "multi_gate"),
         _e(verdict="TRIGGERED", solver="LIGHTWEIGHT"),
@@ -491,7 +586,7 @@ ENTRIES: dict[str, Entry] = {
         "停滞の観測と直近 30 サイクルの履歴を足すと発火する",
         "entry_peak",
         ("branch", "parallel"),
-        _e(verdict="TRIGGERED"),
+        _e(verdict="TRIGGERED", triggered={"e_j1_hallA"}),
     ),
 }
 
@@ -499,6 +594,11 @@ PRESET_STRUCTURE: dict[str, tuple[str, ...]] = {
     "venue": ("branch", "parallel"),
     "school": ("multilevel", "parallel"),
     "closed-ring": ("closed",),
+}
+PRESET_SIZE: dict[str, tuple[int, int]] = {
+    "venue": (6, 7),
+    "school": (20, 29),
+    "closed-ring": (6, 6),
 }
 
 
@@ -512,25 +612,29 @@ def scale_of(nodes: int, edges: int) -> str:
     return "S"
 
 
-def observation_tags(scenario: Scenario) -> tuple[str, ...]:
+def observation_tags(scenario: Scenario, elements: Iterable[str]) -> tuple[str, ...]:
     obs = scenario.observations
-    flows = {a.edge_id for a in obs.arc_flows}
-    scalars = {a.edge_id for a in obs.arc_scalar_flows}
-    stagnations = {a.edge_id for a in obs.arc_stagnations}
-    occupied = {n.node_id for n in obs.node_occupancies}
-    edges = scenario.graph.edges
+    flows = {a.edge_id.value for a in obs.arc_flows}
+    scalars = {a.edge_id.value for a in obs.arc_scalar_flows}
+    stagnations = {a.edge_id.value for a in obs.arc_stagnations}
+    occupied = {n.node_id.value for n in obs.node_occupancies}
+    wanted = set(elements)
+    edges = [e for e in scenario.graph.edges if e.edge_id.value in wanted]
+    nodes = [n for n in scenario.graph.nodes if n.node_id.value in wanted]
     tags = []
-    if flows:
+    if any(e.edge_id.value in flows for e in edges):
         tags.append("vector")
     if any(e.observation_type.value == "SCALAR" for e in edges):
         tags.append("scalar")
-    if any(e.edge_id in stagnations and e.edge_id not in flows | scalars for e in edges):
+    if any(e.edge_id.value in stagnations - flows - scalars for e in edges):
         tags.append("lineless")
-    if any(e.edge_id not in flows | scalars | stagnations for e in edges):
+    if any(e.edge_id.value not in flows | scalars | stagnations for e in edges):
         tags.append("unobserved_edge")
     if any(
-        n.kind != NodeKind.TRANSIT_ONLY and not n.has_active_boundary and n.node_id not in occupied
-        for n in scenario.graph.nodes
+        n.kind != NodeKind.TRANSIT_ONLY
+        and not n.has_active_boundary
+        and n.node_id.value not in occupied
+        for n in nodes
     ):
         tags.append("unobserved_node")
     return tuple(tags)
@@ -553,6 +657,7 @@ def single_rows(scenarios: dict[str, Scenario]) -> list[Row]:
     for name, entry in ENTRIES.items():
         scenario = scenarios[name]
         graph = scenario.graph
+        optimized = entry.expect.verdict == "TRIGGERED"
         rows.append(
             Row(
                 name=name,
@@ -561,9 +666,11 @@ def single_rows(scenarios: dict[str, Scenario]) -> list[Row]:
                 purpose=entry.purpose,
                 tags={
                     "situation": (entry.situation,),
-                    "scale": (scale_of(len(graph.nodes), len(graph.edges)),),
-                    "structure": entry.structure,
-                    "observation": observation_tags(scenario),
+                    "scale": (scale_of(len(graph.nodes), len(graph.edges)),) if optimized else (),
+                    "structure": entry.structure if optimized else (),
+                    "observation": observation_tags(
+                        scenario, entry.expect.elements() | set(entry.focus)
+                    ),
                     "time_shape": ("single",),
                 },
                 checks=describe(entry.expect),
@@ -575,9 +682,8 @@ def single_rows(scenarios: dict[str, Scenario]) -> list[Row]:
 
 
 def _shape_tags(scenario: TimelineScenario) -> tuple[str, ...]:
-    spec = scenario.spec
     kinds: set[str] = set()
-    for demand in spec.demands:
+    for demand in scenario.spec.demands:
         shape = demand.shape
         while shape is not None:
             if shape.kind == "ramp":
@@ -608,8 +714,6 @@ def timeline_rows() -> list[Row]:
                 observation.append("staggered")
         if spec.history_min < 240.0:
             observation.append("short_history")
-        nodes = {"venue": 6, "school": 20, "closed-ring": 6}[spec.preset]
-        edges = {"venue": 7, "school": 29, "closed-ring": 6}[spec.preset]
         rows.append(
             Row(
                 name=name,
@@ -618,7 +722,7 @@ def timeline_rows() -> list[Row]:
                 purpose="",
                 tags={
                     "situation": tuple(situation),
-                    "scale": (scale_of(nodes, edges),),
+                    "scale": (scale_of(*PRESET_SIZE[spec.preset]),),
                     "structure": PRESET_STRUCTURE[spec.preset],
                     "observation": tuple(observation),
                     "time_shape": _shape_tags(scenario),
@@ -641,7 +745,7 @@ def describe(expect: Expect) -> tuple[str, ...]:
     if expect.solver:
         out.append(f"ソルバーの状態 {expect.solver}")
     if expect.degraded is not None:
-        out.append("フォールバックした" if expect.degraded else "フォールバックしない")
+        out.append("フォールバックする" if expect.degraded else "フォールバックしない")
     for alt, hot in expect.prefers:
         out.append(f"重要度 {alt} > {hot}")
     if expect.uses:
@@ -655,18 +759,15 @@ def describe(expect: Expect) -> tuple[str, ...]:
     return tuple(out)
 
 
-def _importance(summary: dict[str, Any]) -> dict[str, float]:
+def _importance(opt: dict[str, Any]) -> dict[str, float]:
     out: dict[str, float] = {}
-    for edge, _direction, value in summary.get("optimization", {}).get(
-        "route_importance_nonzero", []
-    ):
+    for edge, _direction, value in opt.get("route_importance_nonzero", []):
         out[edge] = max(out.get(edge, 0.0), value)
     return out
 
 
 def failures(expect: Expect, summary: dict[str, Any]) -> list[str]:
     out = []
-    opt = summary.get("optimization", {})
     if expect.verdict and summary["verdict"] != expect.verdict:
         out.append(f"verdict {summary['verdict']} != {expect.verdict}")
     missing = expect.evidence - set(summary["evidence_kinds"])
@@ -677,6 +778,7 @@ def failures(expect: Expect, summary: dict[str, Any]) -> list[str]:
         out.append(f"triggered missing {sorted(missing)}")
     if expect.mode and summary["mode"] != expect.mode:
         out.append(f"mode {summary['mode']} != {expect.mode}")
+    opt = summary.get("optimization", {})
     needs_opt = (
         expect.solver
         or expect.degraded is not None
@@ -692,7 +794,7 @@ def failures(expect: Expect, summary: dict[str, Any]) -> list[str]:
         out.append(f"solver {opt['solver_status']} != {expect.solver}")
     if expect.degraded is not None and opt["degraded_mode"] != expect.degraded:
         out.append(f"degraded {opt['degraded_mode']} != {expect.degraded}")
-    importance = _importance(summary)
+    importance = _importance(opt)
     for alt, hot in expect.prefers:
         if importance.get(alt, 0.0) <= importance.get(hot, 0.0):
             out.append(
@@ -738,6 +840,25 @@ def behavior_coverage(rows: Iterable[Row]) -> dict[str, list[str]]:
     return cells
 
 
+def output_coverage() -> dict[tuple[str, str], list[str]]:
+    cells: dict[tuple[str, str], list[str]] = {
+        (kind, value): [] for kind, (_label, values) in OUTPUTS.items() for value in values
+    }
+    for name, entry in ENTRIES.items():
+        if entry.known_gap:
+            continue
+        for key in entry.expect.outputs():
+            cells[key].append(name)
+    return cells
+
+
+def level_reason(key: tuple[str, str], timeline_count: int) -> str:
+    reason = UNCOVERED.get(key) or COVERED_ELSEWHERE.get(key)
+    if reason:
+        return reason
+    return TIMELINE_ONLY if timeline_count else ""
+
+
 GENERATED_START = "<!-- generated by `python -m devtools catalog`: start -->"
 GENERATED_END = "<!-- generated by `python -m devtools catalog`: end -->"
 
@@ -755,7 +876,7 @@ def render(rows: list[Row]) -> str:
         if family != group:
             group = family
             out += [f"#### {family}", ""]
-        out += [f"**{behavior}**: {text}", ""]
+        out += [f"{behavior}: {text}", ""]
         mine = [r for r in single if behavior in r.behaviors]
         if mine:
             out += ["| シナリオ | 確かめること | 合否の基準 | 備考 |", "| --- | --- | --- | --- |"]
@@ -765,10 +886,23 @@ def render(rows: list[Row]) -> str:
             out.append("")
         names = [r.name for r in timeline if behavior in r.behaviors]
         if names:
-            out += [f"timeline（{len(names)} 件）: {_names(names)}", ""]
-        if not mine and not names:
-            reason = BEHAVIOR_GAPS.get(behavior) or BEHAVIOR_ELSEWHERE.get(behavior, "")
-            out += [f"シナリオなし。{reason}", ""]
+            out += [f"timeline（{len(names)} 件、計測のみ）: {_names(names)}", ""]
+        reason = BEHAVIOR_GAPS.get(behavior) or BEHAVIOR_ELSEWHERE.get(behavior)
+        if reason:
+            out += [f"{'シナリオなし。' if not mine and not names else ''}{reason}", ""]
+    out += ["### 出力の値の網羅", ""]
+    outputs = output_coverage()
+    out += [
+        "| 出力 | 値 | 合否の基準で検査するシナリオ | シナリオのない理由 |",
+        "| --- | --- | --- | --- |",
+    ]
+    for kind, (label, values) in OUTPUTS.items():
+        for value in values:
+            key = (kind, value)
+            out.append(
+                f"| {label} | {value} | {_names(outputs[key])} | {OUTPUT_ELSEWHERE.get(key, '')} |"
+            )
+    out.append("")
     out += ["### 網羅の表", ""]
     cells_single = coverage(single)
     cells_timeline = coverage(timeline)
@@ -776,13 +910,13 @@ def render(rows: list[Row]) -> str:
         out += [
             f"#### {label}",
             "",
-            "| 水準 | 単発のシナリオ | timeline | シナリオのない理由 |",
+            "| 水準 | 合否の基準で検査する単発シナリオ | timeline（計測のみ） | 単発シナリオのない理由 |",
             "| --- | --- | --- | --- |",
         ]
         for level, text in levels.items():
             key = (axis, level)
             count = len(cells_timeline[key])
-            reason = UNCOVERED.get(key) or COVERED_ELSEWHERE.get(key, "")
+            reason = "" if cells_single[key] else level_reason(key, count)
             out.append(f"| {text} | {_names(cells_single[key])} | {count or ''} | {reason} |")
         out.append("")
     out.append(GENERATED_END)
