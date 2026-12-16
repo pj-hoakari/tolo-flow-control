@@ -22,10 +22,10 @@ class Arc:
 # 方向制約から (A→B, B→A) それぞれの「許容フラグ α」と「法規制固定フラグ β」を導く
 # α=1: その向きを有効化してよい / β=1: その向きの有効・無効が固定されている（x=α を強制）
 _ALPHA_BETA: dict[DirectionConstraint, tuple[tuple[int, int], tuple[int, int]]] = {
-    # PRIOR 系は既定の向きを示すだけで、最適化が両向きを選べる
+    # ONEWAY_*_PRIOR は逆向きを禁じる（数理 v0 §11.1.1）
     DirectionConstraint.BIDIRECTIONAL_PRIOR: ((1, 1), (0, 0)),
-    DirectionConstraint.ONEWAY_A_TO_B_PRIOR: ((1, 1), (0, 0)),
-    DirectionConstraint.ONEWAY_B_TO_A_PRIOR: ((1, 1), (0, 0)),
+    DirectionConstraint.ONEWAY_A_TO_B_PRIOR: ((1, 0), (0, 0)),
+    DirectionConstraint.ONEWAY_B_TO_A_PRIOR: ((0, 1), (0, 0)),
     # LEGAL_FIXED は法規制等で固定。許容外の向きは無効に固定される
     DirectionConstraint.LEGAL_FIXED_A_TO_B: ((1, 0), (1, 1)),
     DirectionConstraint.LEGAL_FIXED_B_TO_A: ((0, 1), (1, 1)),
