@@ -215,8 +215,8 @@ def _probe(request: pb.OptimizeRequest) -> dict[str, float]:
 
 class _Regimes:
     def __init__(self, spec: RunSpec, graph: Graph) -> None:
-        self.spec = spec
-        self.graph = graph
+        self.spec: RunSpec = spec
+        self.graph: Graph = graph
         self.starts: list[int] = [-(2**62)]
         self.truths: list[Truth] = [build_truth(graph, spec)]
         self.backlog: dict[str, tuple[list[int], list[int]]] = {}

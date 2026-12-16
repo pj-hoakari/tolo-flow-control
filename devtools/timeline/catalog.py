@@ -355,11 +355,13 @@ COUNTERFLOW_SURGE = replace(
 )
 
 
-def _venue_counterflow(name: str, *, surge: Shape, noise: str | None) -> RunSpec:
+def _venue_counterflow(
+    name: str, *, surge: Shape, noise: str | None, duration_min: float = COUNTERFLOW_DECLINE + 90.0
+) -> RunSpec:
     spec = _venue(
         name,
         hot=surge,
-        duration_min=COUNTERFLOW_DECLINE + 90.0,
+        duration_min=duration_min,
         onset_min=COUNTERFLOW_ONSET if surge is not FLAT else None,
         noise=noise,
         scale=0.5,
@@ -735,10 +737,15 @@ def _scenarios() -> list[TimelineScenario]:
         TimelineScenario(
             f"venue-counterflow-{suffix}",
             "R2",
-            _venue_counterflow(f"venue-counterflow-{suffix}", surge=shape, noise="p5"),
+            _venue_counterflow(
+                f"venue-counterflow-{suffix}", surge=shape, noise="p5", duration_min=duration
+            ),
             SEEDS_PERSIST,
         )
-        for suffix, shape in (("surge", COUNTERFLOW_SURGE), ("sustained", COUNTERFLOW_SUSTAINED))
+        for suffix, shape, duration in (
+            ("surge", COUNTERFLOW_SURGE, COUNTERFLOW_DECLINE + 90.0),
+            ("sustained", COUNTERFLOW_SUSTAINED, COUNTERFLOW_ONSET + 375.0),
+        )
     ]
     out += [
         TimelineScenario(
