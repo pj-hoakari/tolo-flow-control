@@ -1,6 +1,6 @@
 {
-  "label": "one-way-single",
-  "created_at": "2026-12-16T12:15:14+09:00",
+  "label": "residual-single",
+  "created_at": "2026-12-16T14:37:52+09:00",
   "count": 41,
   "runs": [
     {
@@ -17,10 +17,10 @@
         "SurgeEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.16,
-        "forecasting": 0.18,
-        "detour": 0.31,
-        "optimization": 187.18
+        "detection": 0.17,
+        "forecasting": 0.17,
+        "detour": 0.3,
+        "optimization": 138.12
       },
       "notes": [],
       "invariants": [],
@@ -67,23 +67,23 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 186
+          "ms": 137
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 23,
-          "build_ms": 163,
+          "assign_lp_ms": 16,
+          "build_ms": 121,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
           "zones_processed": 1,
           "localization_capped": false,
-          "tau_residual": 2.899999033333655
+          "tau_residual": 2.933332355555881
         },
-        "tau_star": 2.899999033333655,
+        "tau_star": 2.933332355555881,
         "throughput": 60.0,
         "fallback_to_previous": false,
         "degraded_mode": false,
@@ -97,42 +97,42 @@
           [
             "e0",
             "A_TO_B",
-            0.4975
+            0.4
           ],
           [
             "e1",
             "A_TO_B",
-            0.4975
+            0.4
           ],
           [
             "e1",
             "B_TO_A",
-            0.5025
+            0.6
           ],
           [
             "e2",
             "A_TO_B",
-            0.4975
+            0.4
           ],
           [
             "e2",
             "B_TO_A",
-            0.5025
+            0.6
           ],
           [
             "e3",
             "B_TO_A",
-            0.5075
+            0.8
           ],
           [
             "e4",
             "B_TO_A",
-            0.5075
+            0.8
           ],
           [
             "e5",
             "B_TO_A",
-            0.5075
+            0.8
           ]
         ],
         "direction_proposals": {
@@ -196,8 +196,8 @@
       "timings_ms": {
         "detection": 0.14,
         "forecasting": 0.13,
-        "detour": 0.17,
-        "optimization": 61.66
+        "detour": 0.16,
+        "optimization": 53.56
       },
       "notes": [],
       "invariants": [],
@@ -239,15 +239,15 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 61
+          "ms": 53
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 17,
-          "build_ms": 44,
+          "assign_lp_ms": 14,
+          "build_ms": 39,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
@@ -324,7 +324,7 @@
         "detection": 0.17,
         "forecasting": 0.11,
         "detour": 0.1,
-        "optimization": 62.38
+        "optimization": 53.87
       },
       "notes": [],
       "invariants": [],
@@ -364,15 +364,15 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 62
+          "ms": 52
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 17,
-          "build_ms": 45,
+          "assign_lp_ms": 13,
+          "build_ms": 39,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
@@ -437,10 +437,10 @@
         "DangerEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.17,
-        "forecasting": 0.13,
-        "detour": 0.16,
-        "optimization": 83.15
+        "detection": 0.16,
+        "forecasting": 0.12,
+        "detour": 0.15,
+        "optimization": 73.74
       },
       "notes": [],
       "invariants": [],
@@ -487,15 +487,15 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 82
+          "ms": 72
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 24,
-          "build_ms": 58,
+          "assign_lp_ms": 21,
+          "build_ms": 51,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
@@ -568,10 +568,10 @@
         "DangerEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.19,
+        "detection": 0.17,
         "forecasting": 0.13,
         "detour": 0.0,
-        "optimization": 86.81
+        "optimization": 77.01
       },
       "notes": [],
       "invariants": [],
@@ -608,15 +608,15 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 86
+          "ms": 76
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 25,
-          "build_ms": 61,
+          "assign_lp_ms": 21,
+          "build_ms": 55,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
@@ -677,10 +677,10 @@
         "SurgeEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.21,
+        "detection": 0.2,
         "forecasting": 0.14,
         "detour": 0.2,
-        "optimization": 83.55
+        "optimization": 74.5
       },
       "notes": [],
       "invariants": [],
@@ -735,15 +735,15 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 82
+          "ms": 73
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 24,
-          "build_ms": 58,
+          "assign_lp_ms": 21,
+          "build_ms": 52,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
@@ -832,10 +832,10 @@
         "DangerEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.2,
-        "forecasting": 0.15,
+        "detection": 0.19,
+        "forecasting": 0.14,
         "detour": 0.0,
-        "optimization": 85.12
+        "optimization": 76.84
       },
       "notes": [],
       "invariants": [],
@@ -874,15 +874,15 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 84
+          "ms": 75
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 24,
-          "build_ms": 60,
+          "assign_lp_ms": 21,
+          "build_ms": 54,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
@@ -951,10 +951,10 @@
         "DangerEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.22,
-        "forecasting": 0.16,
-        "detour": 0.06,
-        "optimization": 82.54
+        "detection": 0.19,
+        "forecasting": 0.14,
+        "detour": 0.05,
+        "optimization": 73.75
       },
       "notes": [],
       "invariants": [],
@@ -999,15 +999,15 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 81
+          "ms": 73
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 24,
-          "build_ms": 57,
+          "assign_lp_ms": 21,
+          "build_ms": 52,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
@@ -1085,7 +1085,7 @@
         "detection": 0.21,
         "forecasting": 0.14,
         "detour": 0.05,
-        "optimization": 74.44
+        "optimization": 65.35
       },
       "notes": [],
       "invariants": [],
@@ -1131,15 +1131,15 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 73
+          "ms": 64
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 20,
-          "build_ms": 53,
+          "assign_lp_ms": 17,
+          "build_ms": 47,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
@@ -1210,10 +1210,10 @@
         "SurgeEvidence": 2
       },
       "timings_ms": {
-        "detection": 0.24,
-        "forecasting": 0.3,
-        "detour": 0.3,
-        "optimization": 73.5
+        "detection": 0.22,
+        "forecasting": 0.28,
+        "detour": 0.29,
+        "optimization": 65.38
       },
       "notes": [],
       "invariants": [],
@@ -1268,15 +1268,15 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 72
+          "ms": 64
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 20,
-          "build_ms": 52,
+          "assign_lp_ms": 18,
+          "build_ms": 46,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
@@ -1366,10 +1366,10 @@
         "SurgeEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.22,
-        "forecasting": 0.3,
+        "detection": 0.2,
+        "forecasting": 0.28,
         "detour": 0.05,
-        "optimization": 73.87
+        "optimization": 65.77
       },
       "notes": [],
       "invariants": [],
@@ -1418,15 +1418,15 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 72
+          "ms": 65
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 20,
-          "build_ms": 52,
+          "assign_lp_ms": 18,
+          "build_ms": 47,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
@@ -1497,9 +1497,9 @@
       },
       "timings_ms": {
         "detection": 0.21,
-        "forecasting": 0.15,
-        "detour": 0.17,
-        "optimization": 73.64
+        "forecasting": 0.14,
+        "detour": 0.16,
+        "optimization": 65.13
       },
       "notes": [],
       "invariants": [],
@@ -1551,15 +1551,15 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 72
+          "ms": 64
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 20,
-          "build_ms": 52,
+          "assign_lp_ms": 17,
+          "build_ms": 47,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
@@ -1652,7 +1652,7 @@
         "detection": 0.18,
         "forecasting": 0.11,
         "detour": 0.04,
-        "optimization": 144.81
+        "optimization": 133.21
       },
       "notes": [],
       "invariants": [],
@@ -1691,15 +1691,15 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 60
+          "ms": 53
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 16,
-          "build_ms": 44,
+          "assign_lp_ms": 14,
+          "build_ms": 39,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
@@ -1768,9 +1768,9 @@
       },
       "timings_ms": {
         "detection": 0.36,
-        "forecasting": 0.49,
+        "forecasting": 0.5,
         "detour": 0.29,
-        "optimization": 48.7
+        "optimization": 41.93
       },
       "notes": [],
       "invariants": [],
@@ -1825,15 +1825,15 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 47
+          "ms": 40
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 12,
-          "build_ms": 35,
+          "assign_lp_ms": 10,
+          "build_ms": 30,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
@@ -1963,9 +1963,9 @@
       },
       "timings_ms": {
         "detection": 0.08,
-        "forecasting": 0.09,
+        "forecasting": 0.08,
         "detour": 0.02,
-        "optimization": 28.41
+        "optimization": 27.62
       },
       "notes": [],
       "invariants": [],
@@ -2066,10 +2066,10 @@
         "SurgeEvidence": 2
       },
       "timings_ms": {
-        "detection": 0.2,
-        "forecasting": 0.14,
-        "detour": 0.2,
-        "optimization": 73.17
+        "detection": 0.18,
+        "forecasting": 0.12,
+        "detour": 0.19,
+        "optimization": 64.71
       },
       "notes": [],
       "invariants": [],
@@ -2119,15 +2119,15 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 72
+          "ms": 63
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 20,
-          "build_ms": 52,
+          "assign_lp_ms": 17,
+          "build_ms": 46,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
@@ -2201,10 +2201,10 @@
         "SurgeEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.18,
-        "forecasting": 0.12,
-        "detour": 0.04,
-        "optimization": 60.86
+        "detection": 0.15,
+        "forecasting": 0.11,
+        "detour": 0.03,
+        "optimization": 53.27
       },
       "notes": [],
       "invariants": [],
@@ -2243,15 +2243,15 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 60
+          "ms": 52
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 16,
-          "build_ms": 44,
+          "assign_lp_ms": 13,
+          "build_ms": 39,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
@@ -2309,7 +2309,7 @@
       "triggered_nodes": [],
       "evidence_kinds": {},
       "timings_ms": {
-        "detection": 0.19
+        "detection": 0.18
       },
       "notes": [
         "verdict=NO_TRIGGER: downstream skipped"
@@ -2325,7 +2325,7 @@
       "triggered_nodes": [],
       "evidence_kinds": {},
       "timings_ms": {
-        "detection": 0.06
+        "detection": 0.05
       },
       "notes": [
         "verdict=NO_TRIGGER: downstream skipped"
@@ -2346,10 +2346,10 @@
         "SurgeEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.23,
-        "forecasting": 0.15,
-        "detour": 0.16,
-        "optimization": 143.75
+        "detection": 0.2,
+        "forecasting": 0.14,
+        "detour": 0.15,
+        "optimization": 132.09
       },
       "notes": [],
       "invariants": [],
@@ -2403,15 +2403,15 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 59
+          "ms": 51
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 16,
-          "build_ms": 43,
+          "assign_lp_ms": 13,
+          "build_ms": 38,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
@@ -2493,7 +2493,7 @@
         "detection": 0.15,
         "forecasting": 0.11,
         "detour": 0.06,
-        "optimization": 49.28
+        "optimization": 41.37
       },
       "notes": [],
       "invariants": [],
@@ -2530,15 +2530,15 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 48
+          "ms": 41
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 12,
-          "build_ms": 36,
+          "assign_lp_ms": 10,
+          "build_ms": 31,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
@@ -2602,9 +2602,9 @@
       },
       "timings_ms": {
         "detection": 0.2,
-        "forecasting": 0.14,
-        "detour": 0.15,
-        "optimization": 67.12
+        "forecasting": 0.13,
+        "detour": 0.14,
+        "optimization": 64.86
       },
       "notes": [],
       "invariants": [],
@@ -2651,15 +2651,15 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 66
+          "ms": 63
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 18,
-          "build_ms": 48,
+          "assign_lp_ms": 17,
+          "build_ms": 46,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
@@ -2738,10 +2738,10 @@
         "SurgeEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.21,
-        "forecasting": 0.13,
-        "detour": 0.44,
-        "optimization": 75.38
+        "detection": 0.19,
+        "forecasting": 0.12,
+        "detour": 0.4,
+        "optimization": 66.15
       },
       "notes": [],
       "invariants": [],
@@ -2795,15 +2795,15 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 74
+          "ms": 65
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 21,
-          "build_ms": 53,
+          "assign_lp_ms": 17,
+          "build_ms": 48,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
@@ -2865,7 +2865,7 @@
         "detection": 0.14,
         "forecasting": 0.09,
         "detour": 0.03,
-        "optimization": 60.44
+        "optimization": 52.22
       },
       "notes": [],
       "invariants": [],
@@ -2903,15 +2903,15 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 59
+          "ms": 51
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 16,
-          "build_ms": 43,
+          "assign_lp_ms": 13,
+          "build_ms": 38,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
@@ -2978,10 +2978,10 @@
         "DangerEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.4,
+        "detection": 0.38,
         "forecasting": 0.43,
-        "detour": 0.74,
-        "optimization": 64.98
+        "detour": 0.72,
+        "optimization": 62.9
       },
       "notes": [],
       "invariants": [],
@@ -3053,15 +3053,15 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 64
+          "ms": 61
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 19,
-          "build_ms": 45,
+          "assign_lp_ms": 18,
+          "build_ms": 43,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
@@ -3170,10 +3170,10 @@
         "SurgeEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.4,
-        "forecasting": 0.43,
-        "detour": 0.53,
-        "optimization": 56.14
+        "detection": 0.39,
+        "forecasting": 0.44,
+        "detour": 0.52,
+        "optimization": 54.83
       },
       "notes": [],
       "invariants": [],
@@ -3245,7 +3245,7 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 54
+          "ms": 53
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
@@ -3253,7 +3253,7 @@
         },
         "lightweight": {
           "assign_lp_ms": 14,
-          "build_ms": 40,
+          "build_ms": 39,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
@@ -3362,10 +3362,10 @@
         "SurgeEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.41,
+        "detection": 0.39,
         "forecasting": 0.43,
-        "detour": 0.43,
-        "optimization": 56.79
+        "detour": 0.42,
+        "optimization": 54.34
       },
       "notes": [],
       "invariants": [],
@@ -3437,15 +3437,15 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 55
+          "ms": 53
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 15,
-          "build_ms": 40,
+          "assign_lp_ms": 14,
+          "build_ms": 39,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
@@ -3554,10 +3554,10 @@
         "SurgeEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.19,
-        "forecasting": 0.13,
+        "detection": 0.18,
+        "forecasting": 0.12,
         "detour": 0.05,
-        "optimization": 72.89
+        "optimization": 67.66
       },
       "notes": [],
       "invariants": [],
@@ -3600,15 +3600,15 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 72
+          "ms": 66
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 20,
-          "build_ms": 52,
+          "assign_lp_ms": 19,
+          "build_ms": 47,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
@@ -3666,10 +3666,10 @@
         "DangerEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.17,
-        "forecasting": 0.12,
-        "detour": 0.14,
-        "optimization": 58.14
+        "detection": 0.16,
+        "forecasting": 0.11,
+        "detour": 0.11,
+        "optimization": 49.78
       },
       "notes": [],
       "invariants": [],
@@ -3713,15 +3713,15 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 57
+          "ms": 48
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 16,
-          "build_ms": 41,
+          "assign_lp_ms": 13,
+          "build_ms": 35,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
@@ -3795,10 +3795,10 @@
         "SurgeEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.21,
-        "forecasting": 0.16,
-        "detour": 0.12,
-        "optimization": 61.91
+        "detection": 0.19,
+        "forecasting": 0.14,
+        "detour": 0.09,
+        "optimization": 54.17
       },
       "notes": [],
       "invariants": [],
@@ -3841,15 +3841,15 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 60
+          "ms": 53
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 16,
-          "build_ms": 44,
+          "assign_lp_ms": 14,
+          "build_ms": 39,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
@@ -3920,10 +3920,10 @@
         "SurgeEvidence": 3
       },
       "timings_ms": {
-        "detection": 2.54,
+        "detection": 2.58,
         "forecasting": 0.66,
-        "detour": 2.1,
-        "optimization": 54.13
+        "detour": 2.11,
+        "optimization": 46.08
       },
       "notes": [],
       "invariants": [],
@@ -3978,15 +3978,15 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 51
+          "ms": 43
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 14,
-          "build_ms": 37,
+          "assign_lp_ms": 12,
+          "build_ms": 31,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
@@ -4086,10 +4086,10 @@
         "SurgeEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.18,
-        "forecasting": 0.12,
+        "detection": 0.19,
+        "forecasting": 0.11,
         "detour": 0.05,
-        "optimization": 73.91
+        "optimization": 65.97
       },
       "notes": [],
       "invariants": [],
@@ -4132,15 +4132,15 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 73
+          "ms": 64
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 20,
-          "build_ms": 53,
+          "assign_lp_ms": 17,
+          "build_ms": 47,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
@@ -4194,10 +4194,10 @@
         "SurgeEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.23,
-        "forecasting": 0.17,
-        "detour": 0.16,
-        "optimization": 74.02
+        "detection": 0.19,
+        "forecasting": 0.13,
+        "detour": 0.15,
+        "optimization": 65.33
       },
       "notes": [],
       "invariants": [],
@@ -4243,15 +4243,15 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 73
+          "ms": 64
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 21,
-          "build_ms": 52,
+          "assign_lp_ms": 17,
+          "build_ms": 47,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
@@ -4325,10 +4325,10 @@
         "SurgeEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.18,
+        "detection": 0.17,
         "forecasting": 0.2,
-        "detour": 0.16,
-        "optimization": 94.55
+        "detour": 0.15,
+        "optimization": 86.52
       },
       "notes": [],
       "invariants": [],
@@ -4376,15 +4376,15 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 93
+          "ms": 85
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 27,
-          "build_ms": 66,
+          "assign_lp_ms": 24,
+          "build_ms": 61,
           "greedy_ms": 20,
           "greedy_iterations": 1,
           "greedy_truncated": false,
@@ -4455,10 +4455,10 @@
       "triggered_nodes": [],
       "evidence_kinds": {},
       "timings_ms": {
-        "detection": 0.18,
+        "detection": 0.17,
         "forecasting": 0.23,
         "detour": 0.0,
-        "optimization": 67.68
+        "optimization": 65.31
       },
       "notes": [],
       "invariants": [],
@@ -4494,15 +4494,15 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 66
+          "ms": 64
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 18,
-          "build_ms": 48,
+          "assign_lp_ms": 17,
+          "build_ms": 47,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
@@ -4552,13 +4552,10 @@
       "triggered_nodes": [],
       "evidence_kinds": {},
       "timings_ms": {
-        "detection": 0.18,
-        "forecasting": 0.24,
-        "detour": 0.0,
-        "optimization": 66.86
+        "detection": 0.17
       },
       "notes": [
-        "one-way review: release not adopted"
+        "verdict=NO_TRIGGER: downstream skipped"
       ],
       "invariants": []
     },
@@ -4571,7 +4568,7 @@
       "triggered_nodes": [],
       "evidence_kinds": {},
       "timings_ms": {
-        "detection": 0.09
+        "detection": 0.07
       },
       "notes": [
         "verdict=SKIPPED_WARMUP: downstream skipped"

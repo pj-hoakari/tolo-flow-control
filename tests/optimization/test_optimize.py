@@ -842,6 +842,223 @@ def test_lightweight_residual_tau_clips_overdrained_edge_to_zero(observed_at):
     assert opt.objective_values.tau_star == pytest.approx(0.0, abs=1e-6)
 
 
+def test_restriction_judges_the_observed_stagnation_not_the_flow_routed_through_it(observed_at):
+    from flow_control.domain import (
+        ArcHistoryStat,
+        ArcStagnation,
+        Boundary,
+        BoundaryDirection,
+        CurrentDirection,
+        DirectionConstraint,
+        Edge,
+        EdgeID,
+        Graph,
+        HistoryDigest,
+        Node,
+        NodeID,
+        NodeKind,
+        Observations,
+        ObservationType,
+    )
+    from flow_control.forecasting import ForecastResult, ODDemand
+    from flow_control.forecasting.sensitivity import ArcFlowSensitivity
+    from flow_control.optimization import RestrictionReason
+
+    n1, n2, e1 = NodeID("n1"), NodeID("n2"), EdgeID("e1")
+    graph = Graph(
+        nodes=(
+            Node(
+                n1,
+                NodeKind.GOAL,
+                boundary=Boundary(BoundaryDirection.ENTRY_AND_EXIT, active=True),
+                enabled=True,
+            ),
+            Node(n2, NodeKind.GOAL, enabled=True),
+        ),
+        edges=(
+            Edge(
+                edge_id=e1,
+                endpoint_a=n1,
+                endpoint_b=n2,
+                direction_constraint=DirectionConstraint.BIDIRECTIONAL_PRIOR,
+                current_direction=CurrentDirection.BIDIRECTIONAL,
+                enabled=True,
+                observation_type=ObservationType.VECTOR,
+            ),
+        ),
+    )
+
+    result = optimize(
+        graph,
+        Observations(observed_at=observed_at, arc_stagnations=(ArcStagnation(e1, 3.0),)),
+        ForecastResult(
+            od_matrix=(ODDemand(n1, n2, 12.0),),
+            arc_flow_sensitivity=(ArcFlowSensitivity(e1, 1.0),),
+        ),
+        DetourResult(),
+        HistoryDigest(arc_stats=(ArcHistoryStat(e1, baseline_stagnation=1.0),)),
+        previous_result=None,
+        config=ResolvedConfig(restriction_proposal_enabled=True, tau_danger_threshold=2.0),
+        seed=1,
+        time_limit=30.0,
+        triggered_edges=(e1,),
+    )
+
+    assert [(p.edge_id, p.reason) for p in result.optimization_result.restriction_proposal] == [
+        (e1, RestrictionReason.RESIDUAL_TAU)
+    ]
+
+
+def test_restriction_leaves_out_people_the_observed_flow_explains(observed_at):
+    from flow_control.domain import (
+        ArcFlow,
+        ArcHistoryStat,
+        ArcStagnation,
+        Boundary,
+        BoundaryDirection,
+        CurrentDirection,
+        DirectionConstraint,
+        Edge,
+        EdgeID,
+        FlowDirection,
+        Graph,
+        HistoryDigest,
+        Node,
+        NodeID,
+        NodeKind,
+        Observations,
+        ObservationType,
+    )
+    from flow_control.forecasting import ForecastResult, ODDemand
+    from flow_control.forecasting.sensitivity import ArcFlowSensitivity
+
+    n1, n2, e1 = NodeID("n1"), NodeID("n2"), EdgeID("e1")
+    graph = Graph(
+        nodes=(
+            Node(
+                n1,
+                NodeKind.GOAL,
+                boundary=Boundary(BoundaryDirection.ENTRY_AND_EXIT, active=True),
+                enabled=True,
+            ),
+            Node(n2, NodeKind.GOAL, enabled=True),
+        ),
+        edges=(
+            Edge(
+                edge_id=e1,
+                endpoint_a=n1,
+                endpoint_b=n2,
+                direction_constraint=DirectionConstraint.BIDIRECTIONAL_PRIOR,
+                current_direction=CurrentDirection.BIDIRECTIONAL,
+                enabled=True,
+                observation_type=ObservationType.VECTOR,
+            ),
+        ),
+    )
+
+    result = optimize(
+        graph,
+        Observations(
+            observed_at=observed_at,
+            arc_flows=(ArcFlow(e1, FlowDirection.A_TO_B, 12.0),),
+            arc_stagnations=(ArcStagnation(e1, 3.0),),
+        ),
+        ForecastResult(
+            od_matrix=(ODDemand(n1, n2, 12.0),),
+            arc_flow_sensitivity=(ArcFlowSensitivity(e1, 1.0),),
+        ),
+        DetourResult(),
+        HistoryDigest(
+            arc_stats=(ArcHistoryStat(e1, baseline_stagnation=1.0, free_flow_dwell_min=0.25),)
+        ),
+        previous_result=None,
+        config=ResolvedConfig(restriction_proposal_enabled=True, tau_danger_threshold=2.0),
+        seed=1,
+        time_limit=30.0,
+        triggered_edges=(e1,),
+    )
+
+    assert result.optimization_result.restriction_proposal == ()
+
+
+def test_spread_moves_flow_off_a_stagnated_route(observed_at):
+    from flow_control.domain import (
+        ArcHistoryStat,
+        ArcStagnation,
+        Boundary,
+        BoundaryDirection,
+        CurrentDirection,
+        DirectionConstraint,
+        Edge,
+        EdgeID,
+        Graph,
+        HistoryDigest,
+        Node,
+        NodeID,
+        NodeKind,
+        Observations,
+        ObservationType,
+    )
+    from flow_control.forecasting import ForecastResult, ODDemand
+    from flow_control.forecasting.sensitivity import ArcFlowSensitivity
+
+    def node(name, kind=NodeKind.TRANSIT_ONLY, boundary=False):
+        return Node(
+            NodeID(name),
+            kind,
+            boundary=Boundary(BoundaryDirection.ENTRY_AND_EXIT, active=True) if boundary else None,
+            enabled=True,
+        )
+
+    def edge(eid, a, b):
+        return Edge(
+            edge_id=EdgeID(eid),
+            endpoint_a=NodeID(a),
+            endpoint_b=NodeID(b),
+            direction_constraint=DirectionConstraint.BIDIRECTIONAL_PRIOR,
+            current_direction=CurrentDirection.BIDIRECTIONAL,
+            enabled=True,
+            observation_type=ObservationType.VECTOR,
+        )
+
+    graph = Graph(
+        nodes=(
+            node("src", NodeKind.GOAL, boundary=True),
+            node("north"),
+            node("south"),
+            node("dst", NodeKind.GOAL, boundary=True),
+        ),
+        edges=(
+            edge("e_n_in", "src", "north"),
+            edge("e_n_out", "north", "dst"),
+            edge("e_s_in", "src", "south"),
+            edge("e_s_out", "south", "dst"),
+        ),
+    )
+    stagnated = EdgeID("e_n_in")
+
+    result = optimize(
+        graph,
+        Observations(observed_at=observed_at, arc_stagnations=(ArcStagnation(stagnated, 12.0),)),
+        ForecastResult(
+            od_matrix=(ODDemand(NodeID("src"), NodeID("dst"), 30.0),),
+            arc_flow_sensitivity=(ArcFlowSensitivity(stagnated, 0.25),),
+        ),
+        DetourResult(),
+        HistoryDigest(arc_stats=(ArcHistoryStat(stagnated, baseline_stagnation=3.0),)),
+        previous_result=None,
+        config=ResolvedConfig(),
+        seed=1,
+        time_limit=30.0,
+        triggered_edges=(stagnated,),
+    )
+
+    importance = {
+        ri.edge_id.value: ri.importance for ri in result.optimization_result.route_importance
+    }
+    assert importance["e_s_in"] > 0.1
+
+
 def _two_cycles(entry: str | None, exit_: str | None):
     from flow_control.domain import (
         Boundary,

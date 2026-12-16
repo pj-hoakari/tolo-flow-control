@@ -1,6 +1,6 @@
-# timeline run-all: one-way-proposals
+# timeline run-all: residual-timeline
 
-Measured on 2026-12-16T12:09:21+09:00. Wall time 2123 s with 10 workers. Definitions in `devtools/timeline/README.md`.
+Measured on 2026-12-16T15:03:44+09:00. Wall time 1548 s with 10 workers. Definitions in `devtools/timeline/README.md`.
 
 | scenario | prop | runs | cycles/min | fires/run | false fires | pre-start fires | delay min (median [p10-p90]) | refire min / median | proposals/h | invariance mismatches | RI L1 (n) | demand CV ratio (n) [OD / flow per min] | explained |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -26,24 +26,24 @@ Measured on 2026-12-16T12:09:21+09:00. Wall time 2123 s with 10 workers. Definit
 | venue-growth-k4-aligned-per-report | P1 | 10 | 8.0 | 2.4 | 0 | 0 | 20.8 [16.5-24.0] | 60.0 / 60.0 | 0.90 | 6 vs venue-growth-k1-per-report | 1.94 (14) | - | 1.00 |
 | venue-growth-k4-fixed30 | P1 | 10 | 2.0 | 2.5 | 0 | 0 | 20.5 [18.0-23.0] | 60.0 / 60.0 | 0.94 | 17 vs venue-growth-k1-per-report | 1.87 (15) | - | 1.00 |
 | venue-growth-k4-fixed15 | P1 | 10 | 4.0 | 2.4 | 0 | 0 | 20.6 [18.2-23.0] | 60.0 / 60.0 | 0.90 | 16 vs venue-growth-k1-per-report | 2.12 (14) | - | 1.00 |
-| venue-worsen-k1-per-report | refire | 10 | 2.0 | 2.0 | 0 | 0 | 12.2 [10.5-14.0] | 60.0 / 60.0 | 0.86 | - | 2.52 (10) | - | 1.00 |
-| venue-worsen-k4-per-report | refire | 10 | 8.0 | 2.0 | 0 | 0 | 12.4 [10.4-13.6] | 60.0 / 60.0 | 0.86 | 8 vs venue-worsen-k1-per-report | 2.83 (10) | - | 1.00 |
-| venue-worsen-k4-aligned-per-report | refire | 10 | 8.0 | 2.0 | 0 | 0 | 12.8 [11.0-14.0] | 60.0 / 60.0 | 0.86 | 0 vs venue-worsen-k1-per-report | 2.73 (10) | - | 1.00 |
-| venue-worsen-k4-fixed30 | refire | 10 | 2.0 | 2.0 | 0 | 0 | 12.5 [10.5-13.5] | 60.0 / 60.0 | 0.86 | 4 vs venue-worsen-k1-per-report | 2.84 (10) | - | 1.00 |
-| venue-worsen-k4-fixed15 | refire | 10 | 4.0 | 2.0 | 0 | 0 | 12.5 [10.5-13.8] | 60.0 / 60.0 | 0.86 | 4 vs venue-worsen-k1-per-report | 2.81 (10) | - | 1.00 |
-| venue-mild-k1-per-report | P2 | 10 | 2.0 | 1.6 | 0 | 0 | 20.5 [16.0-23.5] | 60.0 / 60.0 | 0.69 | - | 2.02 (6) | - | 1.00 |
-| venue-mild-k4-per-report | P2 | 10 | 8.0 | 1.5 | 0 | 0 | 20.6 [18.1-23.0] | 60.0 / 60.0 | 0.64 | 11 vs venue-mild-k1-per-report | 1.54 (5) | - | 1.00 |
-| venue-mild-k4-aligned-per-report | P2 | 10 | 8.0 | 1.8 | 0 | 0 | 20.8 [16.5-24.0] | 60.0 / 60.0 | 0.77 | 6 vs venue-mild-k1-per-report | 1.88 (8) | - | 1.00 |
-| venue-mild-k4-fixed30 | P2 | 10 | 2.0 | 1.5 | 0 | 0 | 20.5 [18.0-23.0] | 60.0 / 60.0 | 0.64 | 11 vs venue-mild-k1-per-report | 1.37 (5) | - | 1.00 |
-| venue-mild-k4-fixed15 | P2 | 10 | 4.0 | 1.5 | 0 | 0 | 20.6 [18.2-23.0] | 60.0 / 60.0 | 0.64 | 11 vs venue-mild-k1-per-report | 1.54 (5) | - | 1.00 |
+| venue-worsen-k1-per-report | refire | 10 | 2.0 | 2.0 | 0 | 0 | 12.2 [10.5-14.0] | 60.0 / 60.0 | 0.86 | - | 1.48 (10) | - | 1.00 |
+| venue-worsen-k4-per-report | refire | 10 | 8.0 | 2.0 | 0 | 0 | 12.4 [10.4-13.6] | 60.0 / 60.0 | 0.86 | 8 vs venue-worsen-k1-per-report | 1.64 (10) | - | 1.00 |
+| venue-worsen-k4-aligned-per-report | refire | 10 | 8.0 | 2.0 | 0 | 0 | 12.8 [11.0-14.0] | 60.0 / 60.0 | 0.86 | 0 vs venue-worsen-k1-per-report | 1.63 (10) | - | 1.00 |
+| venue-worsen-k4-fixed30 | refire | 10 | 2.0 | 2.0 | 0 | 0 | 12.5 [10.5-13.5] | 60.0 / 60.0 | 0.86 | 4 vs venue-worsen-k1-per-report | 1.64 (10) | - | 1.00 |
+| venue-worsen-k4-fixed15 | refire | 10 | 4.0 | 2.0 | 0 | 0 | 12.5 [10.5-13.8] | 60.0 / 60.0 | 0.86 | 4 vs venue-worsen-k1-per-report | 1.59 (10) | - | 1.00 |
+| venue-mild-k1-per-report | P2 | 10 | 2.0 | 1.6 | 0 | 0 | 20.5 [16.0-23.5] | 60.0 / 60.0 | 0.69 | - | 1.86 (6) | - | 1.00 |
+| venue-mild-k4-per-report | P2 | 10 | 8.0 | 1.5 | 0 | 0 | 20.6 [18.1-23.0] | 60.0 / 60.0 | 0.64 | 11 vs venue-mild-k1-per-report | 1.47 (5) | - | 1.00 |
+| venue-mild-k4-aligned-per-report | P2 | 10 | 8.0 | 1.8 | 0 | 0 | 20.8 [16.5-24.0] | 60.0 / 60.0 | 0.77 | 6 vs venue-mild-k1-per-report | 1.75 (8) | - | 1.00 |
+| venue-mild-k4-fixed30 | P2 | 10 | 2.0 | 1.5 | 0 | 0 | 20.5 [18.0-23.0] | 60.0 / 60.0 | 0.64 | 11 vs venue-mild-k1-per-report | 1.30 (5) | - | 1.00 |
+| venue-mild-k4-fixed15 | P2 | 10 | 4.0 | 1.5 | 0 | 0 | 20.6 [18.2-23.0] | 60.0 / 60.0 | 0.64 | 11 vs venue-mild-k1-per-report | 1.47 (5) | - | 1.00 |
 | venue-growth-with-diversity-k1-per-report | P1 P2 | 10 | 2.0 | 2.4 | 0 | 0 | 20.5 [16.0-23.5] | 60.0 / 60.0 | 0.90 | - | 2.10 (14) | - | 1.00 |
 | venue-growth-with-diversity-k4-per-report | P1 P2 | 10 | 8.0 | 2.4 | 0 | 0 | 20.6 [18.1-23.0] | 60.0 / 60.0 | 0.90 | 16 vs venue-growth-with-diversity-k1-per-report | 2.12 (14) | - | 1.00 |
 | venue-growth-with-diversity-k4-fixed30 | P1 P2 | 10 | 2.0 | 2.5 | 0 | 0 | 20.5 [18.0-23.0] | 60.0 / 60.0 | 0.94 | 17 vs venue-growth-with-diversity-k1-per-report | 1.87 (15) | - | 1.00 |
-| venue-worsen-with-diversity-k1-per-report | refire | 10 | 2.0 | 2.0 | 0 | 0 | 12.2 [10.5-14.0] | 60.0 / 60.0 | 0.86 | - | 2.52 (10) | - | 1.00 |
-| venue-worsen-with-diversity-k4-per-report | refire | 10 | 8.0 | 2.0 | 0 | 0 | 12.4 [10.4-13.6] | 60.0 / 60.0 | 0.86 | 8 vs venue-worsen-with-diversity-k1-per-report | 2.83 (10) | - | 1.00 |
-| venue-worsen-with-diversity-k4-fixed30 | refire | 10 | 2.0 | 2.0 | 0 | 0 | 12.5 [10.5-13.5] | 60.0 / 60.0 | 0.86 | 4 vs venue-worsen-with-diversity-k1-per-report | 2.84 (10) | - | 1.00 |
-| venue-growth-diversity1-k1-per-report | P1 P2 | 10 | 2.0 | 3.0 | 0 | 0 | 20.5 [16.0-23.5] | 8.0 / 43.0 | 1.12 | - | 1.43 (20) | - | 1.00 |
-| venue-growth-diversity1-k4-per-report | P1 P2 | 10 | 8.0 | 3.0 | 0 | 0 | 20.6 [18.1-23.0] | 5.6 / 42.8 | 1.12 | 30 vs venue-growth-diversity1-k1-per-report | 1.62 (20) | - | 1.00 |
+| venue-worsen-with-diversity-k1-per-report | refire | 10 | 2.0 | 2.0 | 0 | 0 | 12.2 [10.5-14.0] | 60.0 / 60.0 | 0.86 | - | 1.48 (10) | - | 1.00 |
+| venue-worsen-with-diversity-k4-per-report | refire | 10 | 8.0 | 2.0 | 0 | 0 | 12.4 [10.4-13.6] | 60.0 / 60.0 | 0.86 | 8 vs venue-worsen-with-diversity-k1-per-report | 1.64 (10) | - | 1.00 |
+| venue-worsen-with-diversity-k4-fixed30 | refire | 10 | 2.0 | 2.0 | 0 | 0 | 12.5 [10.5-13.5] | 60.0 / 60.0 | 0.86 | 4 vs venue-worsen-with-diversity-k1-per-report | 1.64 (10) | - | 1.00 |
+| venue-growth-diversity1-k1-per-report | P1 P2 | 10 | 2.0 | 3.0 | 0 | 0 | 20.5 [16.0-23.5] | 8.0 / 43.0 | 1.12 | - | 1.42 (20) | - | 1.00 |
+| venue-growth-diversity1-k4-per-report | P1 P2 | 10 | 8.0 | 3.0 | 0 | 0 | 20.6 [18.1-23.0] | 5.6 / 42.8 | 1.12 | 30 vs venue-growth-diversity1-k1-per-report | 1.41 (20) | - | 1.00 |
 | venue-spread-diversity1-k1-per-report | refire | 10 | 2.0 | 2.6 | 0 | 0 | 13.8 [9.0-17.0] | 19.0 / 27.2 | 1.11 | - | 0.96 (16) | - | 1.00 |
 | venue-spread-diversity1-k4-per-report | refire | 10 | 8.0 | 2.5 | 0 | 0 | 13.8 [9.1-17.2] | 20.1 / 27.1 | 1.07 | 13 vs venue-spread-diversity1-k1-per-report | 1.06 (15) | - | 1.00 |
 | venue-persist-plateau-hist15 | P4 | 10 | 2.0 | 1.0 | 0 | 0 | 13.0 [12.0-13.5] | - | 0.75 | - | - (0) | - | 1.00 |

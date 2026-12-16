@@ -1,13 +1,13 @@
 # シナリオテストの結果の記録
 
-ブランチ feat/one-way-proposals-by-counterflow-and-release の時点で、単発シナリオと timeline の全シナリオを回した結果である。
+ブランチ feat/residual-without-flow-drain の時点で、単発シナリオと timeline の全シナリオを回した結果である。
 変更の前後を比べたり評価に使ったりするために置いている。
 各シナリオが何を確かめるかは `devtools/scenario_catalog.md` にある。
 
 | ファイル | 作ったコマンド | 内容 |
 | --- | --- | --- |
-| `single/index.json` | `uv run python -m devtools run-all --no-images --label one-way-single` | 単発シナリオ 41 件の数値の要約（判定、根拠、需要推定、迂回、最適化の結果） |
-| `timeline/summary.json`、`timeline/summary.md` | `uv run python -m devtools timeline run-all --label one-way-proposals` | timeline 74 件の指標（発火、誤発火、遅れ、再発火、重要度の揺れ、需要の揺れ、explained、採用した向きの変更） |
+| `single/index.json` | `uv run python -m devtools run-all --no-images --label residual-single` | 単発シナリオ 41 件の数値の要約（判定、根拠、需要推定、迂回、最適化の結果） |
+| `timeline/summary.json`、`timeline/summary.md` | `uv run python -m devtools timeline run-all --label residual-timeline` | timeline 74 件の指標（発火、誤発火、遅れ、再発火、重要度の揺れ、需要の揺れ、explained、採用した向きの変更） |
 
 ## 比べ方
 
