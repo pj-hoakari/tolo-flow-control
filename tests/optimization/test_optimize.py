@@ -417,7 +417,7 @@ def test_lightweight_zone_greedy_processes_trigger_zone(
     worked_example_detour,
     worked_example_history,
 ):
-    """トリガーがあればゾーンが構成され、候補はゾーン限定 LP で評価される。"""
+    """トリガーがあればゾーンが構成される。容量のヒントがなければ一方通行化の候補はない。"""
     from flow_control.domain import EdgeID
 
     result = optimize(
@@ -436,7 +436,7 @@ def test_lightweight_zone_greedy_processes_trigger_zone(
 
     assert result.optimization_result.solver_status == SolverStatus.LIGHTWEIGHT
     assert result.solver_stats.zones_processed == 1
-    assert result.solver_stats.greedy_iterations > 0
+    assert result.solver_stats.greedy_iterations == 0
     assert not result.solver_stats.localization_capped
     # 候補が採用されない場合はベースライン（近似残留 τ）に一致する
     assert result.optimization_result.objective_values.tau_star >= 0.0

@@ -354,6 +354,7 @@ _TRIGGER_EVIDENCE_SOURCE_TO_WIRE = {
     TriggerEvidenceSource.DANGER: pb.TRIGGER_EVIDENCE_SOURCE_DANGER,
     TriggerEvidenceSource.QUEUE_DIVERSITY: pb.TRIGGER_EVIDENCE_SOURCE_QUEUE_DIVERSITY,
     TriggerEvidenceSource.QUEUE_EXPIRED: pb.TRIGGER_EVIDENCE_SOURCE_QUEUE_EXPIRED,
+    TriggerEvidenceSource.ONE_WAY_REVIEW: pb.TRIGGER_EVIDENCE_SOURCE_ONE_WAY_REVIEW,
 }
 _TRIGGER_EVIDENCE_SOURCE_FROM_WIRE = {v: k for k, v in _TRIGGER_EVIDENCE_SOURCE_TO_WIRE.items()}
 _FALLBACK_KIND_TO_WIRE = {
@@ -1122,7 +1123,6 @@ def _encode_config(value: ResolvedConfig) -> pb.ResolvedConfig:
         ),
         ("local_radius_hops", value.local_radius_hops),
         ("max_trigger_zones", value.max_trigger_zones),
-        ("greedy_improve_margin", value.greedy_improve_margin),
         ("restriction_proposal_enabled", value.restriction_proposal_enabled),
         ("tau_danger_threshold", value.tau_danger_threshold),
         ("puncture_trigger_enabled", value.puncture_trigger_enabled),
@@ -1216,7 +1216,6 @@ def _decode_config(value: pb.ResolvedConfig) -> ResolvedConfig:
         ),
         local_radius_hops=_required_int(value, "local_radius_hops"),
         max_trigger_zones=_required_int(value, "max_trigger_zones"),
-        greedy_improve_margin=_required_float(value, "greedy_improve_margin"),
         restriction_proposal_enabled=_required_bool(value, "restriction_proposal_enabled"),
         tau_danger_threshold=_optional_float(value, "tau_danger_threshold"),
         puncture_trigger_enabled=_required_bool(value, "puncture_trigger_enabled"),

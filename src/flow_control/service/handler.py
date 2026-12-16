@@ -36,7 +36,13 @@ from ..forecasting.config import ResolvedConfig as ForecastConfig
 from ..optimization import optimize
 from ..optimization.config import OptimizationMode as ModuleOptimizationMode
 from ..optimization.config import ResolvedConfig as OptimizationConfig
-from ..optimization.results import LpFallback, OptimizationResult, OptimizeResult, SolverStatus
+from ..optimization.results import (
+    DirectionChangeType,
+    LpFallback,
+    OptimizationResult,
+    OptimizeResult,
+    SolverStatus,
+)
 from .config import OptimizationMode
 from .config import ResolvedConfig as ServiceConfig
 from .diagnostics import (
@@ -135,7 +141,8 @@ def handle_request(
     )
 
     early_verdict = _verdict_of(detection.verdict_hint)
-    if early_verdict is not None:
+    review_only = detection.review_state is not None
+    if early_verdict is not None and not review_only:
         return _response(
             req,
             early_verdict,
@@ -216,6 +223,7 @@ def handle_request(
         mode,
         triggered_edges=detection.triggered_edges,
         triggered_nodes=detection.triggered_nodes,
+        review_edges=detection.review_edges,
     )
     timed_out = optimize_result.optimization_result.solver_status is SolverStatus.TIMEOUT
     steps.append(
@@ -227,6 +235,28 @@ def handle_request(
     )
     if timed_out or time.monotonic() >= cycle_deadline:
         return _skipped_time_response(req, detection, diagnostics, steps, started, final_retry)
+
+    released = tuple(
+        proposal.edge_id.value
+        for proposal in optimize_result.optimization_result.direction_proposal
+        if proposal.change_type is DirectionChangeType.RELEASE_ONEWAY
+    )
+    if review_only and not released:
+        return _response(
+            req,
+            Verdict.SKIPPED_NO_TRIGGER,
+            detection.new_state,
+            started,
+            diagnostics=replace(diagnostics, steps_executed=tuple(steps)),
+        )
+    diagnostics = replace(
+        diagnostics,
+        trigger_evidences=diagnostics.trigger_evidences
+        + tuple(
+            TriggerEvidence(TriggerEvidenceSource.ONE_WAY_REVIEW, req.server_time, edge_id=edge_id)
+            for edge_id in released
+        ),
+    )
 
     feedback_started = time.monotonic()
     feedback = extract_feedback(
@@ -241,7 +271,11 @@ def handle_request(
         mode,
     )
     steps.append(_step(StepKind.FEEDBACK, feedback_started))
-    state = finalize_detection_state(detection, Verdict.OPTIMIZED, req)
+    state = (
+        replace(detection.review_state, consecutive_skip_count=0)
+        if detection.review_state is not None
+        else finalize_detection_state(detection, Verdict.OPTIMIZED, req)
+    )
     return _response(
         req,
         Verdict.OPTIMIZED,
@@ -311,6 +345,14 @@ def _skipped_time_response(
     started: float,
     final_retry: bool,
 ) -> Response:
+    if detection.review_state is not None:
+        return _response(
+            req,
+            Verdict.SKIPPED_NO_TRIGGER,
+            detection.new_state,
+            started,
+            diagnostics=replace(diagnostics, steps_executed=tuple(steps)),
+        )
     warnings = diagnostics.warnings
     if final_retry:
         warnings += (Warning(WarningCode.SOLVER_GIVEUP),)
@@ -522,7 +564,6 @@ def _validation_errors(req: Request) -> tuple[str, ...]:
         or cfg.k_shortest_paths < 1
         or cfg.local_radius_hops < 1
         or cfg.max_trigger_zones < 1
-        or cfg.greedy_improve_margin < 0
     ):
         errors.append("config range")
     return tuple(errors)
@@ -583,7 +624,6 @@ def _optimization_config(cfg: ServiceConfig) -> OptimizationConfig:
         optimization_mode=ModuleOptimizationMode(cfg.optimization_mode.value),
         local_radius_hops=cfg.local_radius_hops,
         max_trigger_zones=cfg.max_trigger_zones,
-        greedy_improve_margin=cfg.greedy_improve_margin,
         lightweight_opt_budget_sec=cfg.lightweight_opt_budget_sec,
         restriction_proposal_enabled=cfg.restriction_proposal_enabled,
         tau_danger_threshold=cfg.tau_danger_threshold,

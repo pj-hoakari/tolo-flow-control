@@ -18,7 +18,9 @@ from .triggers import (
     detect_manual_triggers,
     detect_metric_triggers,
     evaluate_cooldown,
+    fire_one_way_review,
     has_danger_event,
+    one_way_review_edges,
     update_retrigger_counts,
 )
 
@@ -38,6 +40,8 @@ class DetectionResult:
     warnings: tuple[PartialCombinedTrigger, ...] = ()
     skipped: tuple[SkippedJudgements, ...] = ()
     fired_triggers: tuple[FiredTrigger, ...] = ()
+    review_edges: tuple[EdgeID, ...] = ()
+    review_state: DetectionState | None = None
 
 
 def detect(
@@ -169,6 +173,17 @@ def detect(
     # 発火を起こすトリガーは常に当該リクエストのもの
     # その時点のスナップショットが「キュー最後の発火時点」に一致
     # 各キューエントリのsnapshot_ref には参照識別子を保持，過去スナップショットの参照に使用する
+    review_edges = (
+        one_way_review_edges(graph, metric_result.new_state, watched_edges, server_time)
+        if decision.verdict in (VerdictHint.TRIGGERED, VerdictHint.NO_TRIGGER)
+        else ()
+    )
+    review_state = (
+        fire_one_way_review(new_state, server_time, config)
+        if review_edges and decision.verdict == VerdictHint.NO_TRIGGER
+        else None
+    )
+
     return DetectionResult(
         verdict_hint=decision.verdict,
         triggered_edges=decision.triggered_edges,
@@ -180,4 +195,6 @@ def detect(
         warnings=metric_result.warnings,
         skipped=metric_result.skipped,
         fired_triggers=danger_triggers + metric_result.fired_triggers,
+        review_edges=review_edges,
+        review_state=review_state,
     )
