@@ -50,20 +50,19 @@ def _targets(arcs: tuple[DirectedArc, ...]) -> set[str]:
     return {arc.to_node.value for arc in arcs}
 
 
-def test_feasible_directions_prior_allows_both():
-    # PRIOR 系は最適化が方向を変更しうるため両方向可
+def test_feasible_directions_bidirectional_allows_both():
     for constraint in (
         DirectionConstraint.BIDIRECTIONAL_PRIOR,
-        DirectionConstraint.ONEWAY_A_TO_B_PRIOR,
-        DirectionConstraint.ONEWAY_B_TO_A_PRIOR,
         DirectionConstraint.LEGAL_FIXED_BIDIRECTIONAL,
     ):
         assert feasible_directions(constraint) == (True, True)
 
 
-def test_feasible_directions_legal_fixed_restricts():
+def test_feasible_directions_one_way_restricts():
     assert feasible_directions(DirectionConstraint.LEGAL_FIXED_A_TO_B) == (True, False)
     assert feasible_directions(DirectionConstraint.LEGAL_FIXED_B_TO_A) == (False, True)
+    assert feasible_directions(DirectionConstraint.ONEWAY_A_TO_B_PRIOR) == (True, False)
+    assert feasible_directions(DirectionConstraint.ONEWAY_B_TO_A_PRIOR) == (False, True)
 
 
 def test_build_adjacency_bidirectional_arcs():

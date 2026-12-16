@@ -32,7 +32,7 @@ def _node(nid, enabled=True):
     return Node(NodeID(nid), NodeKind.GOAL, enabled=enabled)
 
 
-def test_prior_allows_both_directions_no_legal_fix():
+def test_oneway_prior_forbids_reverse_without_legal_fix():
     n1, n2 = NodeID("n1"), NodeID("n2")
     graph = Graph(
         nodes=(_node("n1"), _node("n2")),
@@ -40,7 +40,7 @@ def test_prior_allows_both_directions_no_legal_fix():
     )
     arc_model = build_arc_model(graph)
     assert arc_model.alpha["e1|A_TO_B"] == 1
-    assert arc_model.alpha["e1|B_TO_A"] == 1
+    assert arc_model.alpha["e1|B_TO_A"] == 0
     assert arc_model.beta["e1|A_TO_B"] == 0
     assert arc_model.beta["e1|B_TO_A"] == 0
 

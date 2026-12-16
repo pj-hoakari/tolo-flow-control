@@ -6,7 +6,11 @@ from devtools import graph_builder
 from flow_control.domain import EdgeID
 from flow_control.domain.enums import CurrentDirection, DirectionConstraint, FlowDirection
 from flow_control.optimization.arcs import build_arc_model
-from flow_control.optimization.optimizer import _convert_candidates, _release_candidate
+from flow_control.optimization.optimizer import (
+    _convert_candidates,
+    _direction_candidates,
+    _release_candidate,
+)
 
 HALL = EdgeID("e_j1_hallA")
 
@@ -75,3 +79,21 @@ def test_release_skips_a_route_that_is_one_way_by_constraint() -> None:
     reverse = next(a.key for a in model.arcs_of_edge[HALL] if a.direction is FlowDirection.B_TO_A)
     current[reverse] = 0
     assert _release_candidate(model, HALL, current) is None
+
+
+def test_rescue_never_reverses_a_route_that_is_one_way_by_constraint() -> None:
+    graph = graph_builder.venue().graph
+    edges = tuple(
+        replace(
+            e,
+            direction_constraint=DirectionConstraint.ONEWAY_A_TO_B_PRIOR,
+            current_direction=CurrentDirection.A_TO_B,
+        )
+        if e.edge_id == HALL
+        else e
+        for e in graph.edges
+    )
+    model = build_arc_model(replace(graph, edges=edges))
+    current = {arc.key: model.alpha[arc.key] for arc in model.arcs}
+
+    assert _direction_candidates(model, HALL, current) == ()
