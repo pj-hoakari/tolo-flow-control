@@ -527,10 +527,9 @@ def _optimize_lightweight(
             else None
         )
         if relieved is not None:
-            relieved_inputs, relieved_flow = relieved
             relaxed = _optimize_lightweight(
                 arc_model,
-                relieved_inputs,
+                relieved,
                 commodities,
                 drainable,
                 graph,
@@ -552,9 +551,7 @@ def _optimize_lightweight(
                 review_edges=review_edges,
             )
             if relaxed.constraint_report.lp_fallback is None:
-                return _with_relaxed_hints(
-                    relaxed, arc_model, inputs, relieved_inputs, relieved_flow, config
-                )
+                return _with_relaxed_hints(relaxed, inputs, relieved)
         fallback_budget = optimization_deadline - time.monotonic()
         if fallback_budget <= 0.0:
             return _empty_result(
@@ -1100,26 +1097,17 @@ def _overload_limits(
     inputs: MilpInputs,
     flow: dict[str, float],
 ) -> tuple[RestrictionProposal, ...]:
-    """容量系上限を超過して流れたエッジへの流入制限（LIMIT）を組む
+    """危険容量を超過して流れたエッジへの流入制限（LIMIT）を組む
 
     スラック化 LP では需要が容量を構造的に超えるとき上限を超えて配分される。
-    超過エッジには持続可能レート（危険容量・容量ヒントの小さい方）を
-    limit_value とする LIMIT を提案する
+    超過エッジには危険容量を limit_value とする LIMIT を提案する
     """
     proposals: list[RestrictionProposal] = []
     for edge in arc_model.active_edges:
         eid = edge.edge_id
-        caps = [
-            c
-            for c in (
-                inputs.edge_danger_flow_capacity.get(eid),
-                inputs.capacity_hint.get(eid),
-            )
-            if c is not None
-        ]
-        if not caps:
+        cap = inputs.edge_danger_flow_capacity.get(eid)
+        if cap is None:
             continue
-        cap = min(caps)
         total = sum(flow.get(arc.key, 0.0) for arc in arc_model.arcs_of_edge.get(eid, ()))
         if total > cap + 1e-9:
             proposals.append(
@@ -1141,7 +1129,7 @@ def _relieve_capacity_hints(
     fixed_x: dict[str, int],
     deadline: float,
     seed: int,
-) -> tuple[MilpInputs, dict[str, float]] | None:
+) -> MilpInputs | None:
     remaining = deadline - time.monotonic()
     if remaining <= 0.0 or not inputs.capacity_hint:
         return None
@@ -1161,16 +1149,13 @@ def _relieve_capacity_hints(
             raised[eid] = needed + _HINT_TOLERANCE
     if not raised:
         return None
-    return replace(inputs, capacity_hint={**inputs.capacity_hint, **raised}), lp.solution.flow
+    return replace(inputs, capacity_hint={**inputs.capacity_hint, **raised})
 
 
 def _with_relaxed_hints(
     result: OptimizeResult,
-    arc_model: ArcModel,
     inputs: MilpInputs,
     relieved: MilpInputs,
-    relieved_flow: dict[str, float],
-    config: ResolvedConfig,
 ) -> OptimizeResult:
     relaxed = tuple(
         sorted(
@@ -1178,32 +1163,8 @@ def _with_relaxed_hints(
             key=lambda e: e.value,
         )
     )
-    report = replace(result.constraint_report, relaxed_capacity_hints=relaxed)
-    if not config.restriction_proposal_enabled:
-        return replace(result, constraint_report=report)
-    overloads = {p.edge_id: p for p in _overload_limits(arc_model, inputs, relieved_flow)}
-    kept = tuple(
-        p
-        for p in result.optimization_result.restriction_proposal
-        if p.edge_id not in overloads or _stricter_than(p, overloads[p.edge_id])
-    )
-    restricted = {p.edge_id for p in kept}
-    restrictions = kept + tuple(p for e, p in overloads.items() if e not in restricted)
     return replace(
-        result,
-        optimization_result=replace(result.optimization_result, restriction_proposal=restrictions),
-        constraint_report=report,
-    )
-
-
-def _stricter_than(proposal: RestrictionProposal, overload: RestrictionProposal) -> bool:
-    if proposal.action is RestrictionAction.CLOSE:
-        return True
-    return (
-        proposal.action is RestrictionAction.LIMIT
-        and proposal.limit_value is not None
-        and overload.limit_value is not None
-        and proposal.limit_value <= overload.limit_value
+        result, constraint_report=replace(result.constraint_report, relaxed_capacity_hints=relaxed)
     )
 
 
@@ -1256,11 +1217,11 @@ def _fallback(
         # 方向変更は提案しない。方向は current 固定のため、全エッジ KEEP の提案を
         # 明示出力し「提案なし」と「現状維持」を区別する
         direction = compute_direction_proposals(arc_model, lp.solution)
-        # 需要が容量を構造的に超過したエッジには、機能2 有効時に持続可能レートへの
+        # 需要が危険容量を構造的に超過したエッジには、機能2 有効時に危険容量への
         # 流入制限（LIMIT）を提案する（スラック使用＝過需要の能動的な抑制）
         restriction = (
             _overload_limits(arc_model, inputs, lp.solution.flow)
-            if config.restriction_proposal_enabled
+            if config.restriction_proposal_enabled and config.tau_danger_threshold is not None
             else ()
         )
         throughput = (

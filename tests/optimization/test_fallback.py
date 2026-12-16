@@ -198,6 +198,12 @@ def _graph_narrow_corridor(capacity: float) -> Graph:
     )
 
 
+def _danger_corridor(danger_flow_capacity: float) -> Graph:
+    corridor = _graph_narrow_corridor(capacity=100.0)
+    edge = replace(corridor.edges[0], danger_flag=True, danger_flow_capacity=danger_flow_capacity)
+    return replace(corridor, edges=(edge,))
+
+
 def _overflow_result(graph: Graph):
     return optimize(
         graph,
@@ -242,8 +248,12 @@ def test_danger_capacity_overflow_falls_back_with_slack_not_empty():
     assert any(ri.importance > 0.0 for ri in opt.route_importance)
 
 
-def test_capacity_overflow_proposes_overload_limit_when_enabled():
-    """機能2 有効時、容量を構造的に超過したエッジへ LIMIT（持続可能レート）を提案する。"""
+@pytest.mark.parametrize(
+    ("graph", "overload"),
+    [(_graph_narrow_corridor(capacity=5.0), False), (_danger_corridor(5.0), True)],
+    ids=["capacity-hint", "danger-flow-capacity"],
+)
+def test_only_danger_capacity_overflow_proposes_overload_limit(graph, overload):
     from flow_control.optimization import RestrictionAction, RestrictionReason
 
     obs = Observations(
@@ -252,7 +262,7 @@ def test_capacity_overflow_proposes_overload_limit_when_enabled():
         arc_stagnations=(ArcStagnation(_E1, 30.0),),
     )
     result = optimize(
-        _graph_narrow_corridor(capacity=5.0),
+        graph,
         obs,
         ForecastResult(
             od_matrix=(ODDemand(_N1, _N2, 50.0),),
@@ -262,19 +272,22 @@ def test_capacity_overflow_proposes_overload_limit_when_enabled():
         DetourResult(),
         _history(),
         previous_result=None,
-        config=ResolvedConfig(restriction_proposal_enabled=True),
+        config=ResolvedConfig(restriction_proposal_enabled=True, tau_danger_threshold=1.5),
         seed=1,
         time_limit=30.0,
         triggered_edges=(_E1,),
     )
     rp = result.optimization_result.restriction_proposal
-    assert any(
-        p.edge_id == _E1
-        and p.action == RestrictionAction.LIMIT
-        and p.reason == RestrictionReason.OVERLOAD
-        and p.limit_value == 5.0
-        and p.limit_ratio == 0.25
-        for p in rp
+    assert (
+        any(
+            p.edge_id == _E1
+            and p.action == RestrictionAction.LIMIT
+            and p.reason == RestrictionReason.OVERLOAD
+            and p.limit_value == 5.0
+            and p.limit_ratio == 0.25
+            for p in rp
+        )
+        == overload
     )
 
 
@@ -323,7 +336,7 @@ def test_capacity_slack_not_used_when_feasible():
     assert not result.constraint_report.fallback_to_previous
 
 
-def test_overload_limit_replaces_the_resume_of_a_relaxed_capacity_hint():
+def test_relaxed_capacity_hint_resumes_a_previous_overload_limit():
     from flow_control.optimization import (
         RestrictionAction,
         RestrictionProposal,
@@ -356,13 +369,11 @@ def test_overload_limit_replaces_the_resume_of_a_relaxed_capacity_hint():
     assert result.constraint_report.relaxed_capacity_hints == (_E1,)
     assert [
         (p.edge_id, p.action, p.reason) for p in result.optimization_result.restriction_proposal
-    ] == [(_E1, RestrictionAction.LIMIT, RestrictionReason.OVERLOAD)]
+    ] == [(_E1, RestrictionAction.RESUME, RestrictionReason.OVERLOAD)]
 
 
-@pytest.mark.parametrize(("demand", "limited"), [(50.0, False), (70.0, True)])
-def test_scalar_edge_raises_the_hint_past_the_puncture_and_limits_only_above_the_hint(
-    demand, limited
-):
+@pytest.mark.parametrize("demand", [50.0, 70.0])
+def test_scalar_edge_raises_the_hint_past_the_puncture_without_overload_limits(demand):
     from flow_control.domain import ArcScalarFlow
     from flow_control.optimization import RestrictionReason
 
@@ -383,7 +394,7 @@ def test_scalar_edge_raises_the_hint_past_the_puncture_and_limits_only_above_the
         DetourResult(),
         _history(),
         previous_result=None,
-        config=ResolvedConfig(restriction_proposal_enabled=True),
+        config=ResolvedConfig(restriction_proposal_enabled=True, tau_danger_threshold=100.0),
         seed=1,
         time_limit=30.0,
         triggered_edges=(_E1,),
@@ -396,4 +407,73 @@ def test_scalar_edge_raises_the_hint_past_the_puncture_and_limits_only_above_the
         for p in result.optimization_result.restriction_proposal
         if p.reason == RestrictionReason.OVERLOAD
     ]
-    assert overloads == ([60.0] if limited else [])
+    assert overloads == []
+
+
+@pytest.mark.parametrize(
+    "graph",
+    [_graph_narrow_corridor(capacity=5.0), _danger_corridor(5.0)],
+    ids=["relaxed-hint", "degraded"],
+)
+def test_overload_limit_is_not_proposed_without_the_danger_threshold(graph):
+    result = optimize(
+        graph,
+        Observations(
+            observed_at=_OBS_AT,
+            arc_flows=(ArcFlow(_E1, FlowDirection.A_TO_B, 20.0),),
+            arc_stagnations=(ArcStagnation(_E1, 30.0),),
+        ),
+        ForecastResult(
+            od_matrix=(ODDemand(_N1, _N2, 50.0),),
+            node_confidence=(NodeConfidence(_N1, 1.0), NodeConfidence(_N2, 1.0)),
+            arc_flow_sensitivity=(ArcFlowSensitivity(_E1, 0.5),),
+        ),
+        DetourResult(),
+        _history(),
+        previous_result=None,
+        config=ResolvedConfig(restriction_proposal_enabled=True),
+        seed=1,
+        time_limit=30.0,
+        triggered_edges=(_E1,),
+    )
+
+    assert result.optimization_result.restriction_proposal == ()
+
+
+def _two_way_result(graph: Graph):
+    return optimize(
+        graph,
+        Observations(observed_at=_OBS_AT, arc_stagnations=(ArcStagnation(_E1, 30.0),)),
+        ForecastResult(
+            od_matrix=(ODDemand(_N1, _N2, 3.0), ODDemand(_N2, _N1, 3.0)),
+            node_confidence=(NodeConfidence(_N1, 1.0), NodeConfidence(_N2, 1.0)),
+            arc_flow_sensitivity=(ArcFlowSensitivity(_E1, 0.5),),
+        ),
+        DetourResult(),
+        _history(),
+        previous_result=None,
+        config=ResolvedConfig(restriction_proposal_enabled=True, tau_danger_threshold=1.5),
+        seed=1,
+        time_limit=30.0,
+        triggered_edges=(_E1,),
+    )
+
+
+def test_danger_flow_capacity_bounds_the_sum_of_both_directions():
+    from flow_control.optimization import RestrictionAction, RestrictionReason
+
+    result = _two_way_result(_danger_corridor(5.0))
+
+    assert result.optimization_result.solver_status == SolverStatus.INFEASIBLE
+    assert result.constraint_report.degraded_mode
+    assert [
+        (p.edge_id, p.action, p.limit_value, p.reason)
+        for p in result.optimization_result.restriction_proposal
+    ] == [(_E1, RestrictionAction.LIMIT, 5.0, RestrictionReason.OVERLOAD)]
+
+
+def test_danger_flow_capacity_admits_both_directions_within_the_sum():
+    result = _two_way_result(_danger_corridor(6.0))
+
+    assert result.optimization_result.solver_status == SolverStatus.LIGHTWEIGHT
+    assert not result.constraint_report.degraded_mode

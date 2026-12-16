@@ -125,6 +125,22 @@ def test_edge_danger_flow_capacity_limits_flow():
     assert _arc(p1.solution, "e_d", "A_TO_B") == pytest.approx(3.0, abs=1e-6)
 
 
+def test_edge_danger_flow_capacity_bounds_the_sum_of_both_directions():
+    graph = _diamond(_mk("e_d", NodeID("n1"), NodeID("n2"), danger_flow_cap=4.0))
+    obs = Observations(observed_at=_OBS_AT, arc_stagnations=(ArcStagnation(EdgeID("e_d"), 100.0),))
+    history = HistoryDigest(arc_stats=(ArcHistoryStat(EdgeID("e_d"), baseline_stagnation=1.0),))
+    forecast = replace(
+        _demand_n1_n2(10.0),
+        od_matrix=(
+            ODDemand(NodeID("n1"), NodeID("n2"), 10.0),
+            ODDemand(NodeID("n2"), NodeID("n1"), 10.0),
+        ),
+    )
+    p1 = _solve(graph, obs, forecast, history, ResolvedConfig())
+    assert p1.status == SolverStatus.OPTIMAL
+    assert _edge_total(p1.solution, "e_d") == pytest.approx(4.0, abs=1e-6)
+
+
 def test_edge_danger_flow_capacity_is_ignored_once_the_flag_is_down():
     capped = _mk("e_d", NodeID("n1"), NodeID("n2"), danger_flow_cap=3.0)
     graph = _diamond(replace(capped, danger_flag=False))
