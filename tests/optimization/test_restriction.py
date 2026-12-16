@@ -32,11 +32,13 @@ def _inputs(
     s_bar: dict[EdgeID, float] | None = None,
     eta: dict[EdgeID, float] | None = None,
     v_obs: dict[EdgeID, float] | None = None,
+    free_flow_dwell: dict[EdgeID, float] | None = None,
 ) -> MilpInputs:
     return MilpInputs(
         s_obs=s_obs if s_obs is not None else {_E_HOT: 30.0, _E_D1: 10.0, _E_D2: 10.0},
         v_obs=v_obs if v_obs is not None else {},
         s_bar=s_bar if s_bar is not None else {_E_HOT: 10.0, _E_D1: 10.0, _E_D2: 10.0},
+        free_flow_dwell=free_flow_dwell if free_flow_dwell is not None else {},
         eta=eta if eta is not None else {_E_HOT: 0.5, _E_D1: 0.5, _E_D2: 0.5},
         c_e={},
         capacity_hint={_E_SCALAR: 50.0},
@@ -159,7 +161,7 @@ def test_gate_sufficient_when_detour_used_and_safe():
         _inputs(),
         detour_edges=frozenset({_E_D1, _E_D2}),
         k_effective=2,
-        # 残留停滞 10-0.5*18=1 → 正規化 0.1 で閾値以下
+        # 観測停滞 10 → 正規化 1.0 で閾値以下
         flow={"e_d1|A_TO_B": 18.0, "e_d2|A_TO_B": 18.0},
         arc_keys_of_edge=_ARC_KEYS,
         triggered_edges=frozenset(),
@@ -171,7 +173,7 @@ def test_gate_sufficient_when_detour_used_and_safe():
 
 
 def test_gate_endangered_when_detour_stagnates():
-    # 迂回路は使われているが残留停滞が閾値超（10-0.5*2=9 → 0.9 ... 閾値 0.5 で超過）
+    # 迂回路は使われているが観測停滞が閾値超（10 → 1.0 ... 閾値 0.5 で超過）
     got = evaluate_detour_gate(
         _inputs(),
         detour_edges=frozenset({_E_D1, _E_D2}),
@@ -185,6 +187,39 @@ def test_gate_endangered_when_detour_stagnates():
     assert got.insufficient
     assert got.detour_endangered
     assert set(got.endangered_edges) == {_E_D1, _E_D2}
+
+
+def test_gate_endangered_by_observed_stagnation_even_when_the_detour_carries_flow():
+    got = evaluate_detour_gate(
+        _inputs(s_obs={_E_HOT: 30.0, _E_D1: 30.0, _E_D2: 10.0}),
+        detour_edges=frozenset({_E_D1, _E_D2}),
+        k_effective=2,
+        flow={"e_d1|A_TO_B": 60.0, "e_d2|A_TO_B": 60.0},
+        arc_keys_of_edge=_ARC_KEYS,
+        triggered_edges=frozenset(),
+        watched_edges=frozenset(),
+        tau_danger_threshold=2.0,
+    )
+    assert got.detour_endangered
+    assert got.endangered_edges == (_E_D1,)
+
+
+def test_gate_ignores_people_the_detour_flow_explains():
+    got = evaluate_detour_gate(
+        _inputs(
+            s_obs={_E_HOT: 30.0, _E_D1: 30.0, _E_D2: 10.0},
+            v_obs={_E_D1: 60.0},
+            free_flow_dwell={_E_D1: 0.5},
+        ),
+        detour_edges=frozenset({_E_D1, _E_D2}),
+        k_effective=2,
+        flow={"e_d1|A_TO_B": 60.0, "e_d2|A_TO_B": 60.0},
+        arc_keys_of_edge=_ARC_KEYS,
+        triggered_edges=frozenset(),
+        watched_edges=frozenset(),
+        tau_danger_threshold=2.0,
+    )
+    assert not got.detour_endangered
 
 
 def test_gate_endangered_when_detour_is_triggered_or_watched():

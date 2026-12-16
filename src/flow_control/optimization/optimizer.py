@@ -49,6 +49,7 @@ from .restriction import (
     build_resume_proposals,
     evaluate_detour_gate,
     limit_ratio,
+    standing_stagnation,
 )
 from .results import (
     ConstraintReport,
@@ -834,7 +835,10 @@ def _compute_restrictions(
         zone_triggers = frozenset(zone.seed_edges) & zone_edges
         if not zone_triggers:
             continue
-        zone_tau = evaluate_residual_tau(arc_model, inputs, drainable & zone_edges, solution.flow)
+        zone_tau = max(
+            (standing_stagnation(inputs, e) for e in drainable & zone_edges if e in inputs.s_obs),
+            default=0.0,
+        )
         residual = assess_residual(
             inputs,
             zone_edges=zone_edges,
@@ -994,6 +998,7 @@ def _build_inputs(
     }
 
     s_bar: dict[EdgeID, float] = {}
+    free_flow_dwell: dict[EdgeID, float] = {}
     c_e: dict[EdgeID, float] = {}
     capacity_hint: dict[EdgeID, float] = {}
     edge_danger_flow_capacity: dict[EdgeID, float] = {}
@@ -1002,6 +1007,10 @@ def _build_inputs(
         if edge.edge_id in s_obs:
             baseline = history_digest.baseline_stagnation_of(edge.edge_id)
             s_bar[edge.edge_id] = s_obs[edge.edge_id] if baseline is None else baseline
+            stat = history_digest.stat_of(edge.edge_id)
+            dwell = stat.free_flow_dwell_min if stat is not None else None
+            if dwell is not None and dwell > 0.0:
+                free_flow_dwell[edge.edge_id] = dwell
 
         conf_a = conf.get(edge.endpoint_a, 1.0)
         conf_b = conf.get(edge.endpoint_b, 1.0)
@@ -1032,6 +1041,7 @@ def _build_inputs(
         s_obs=s_obs,
         v_obs=v_obs,
         s_bar=s_bar,
+        free_flow_dwell=free_flow_dwell,
         eta=eta,
         c_e=c_e,
         capacity_hint=capacity_hint,

@@ -5,7 +5,7 @@
 提案オブジェクトの組み立てと optimizer への統合は後段の責務とする。
 
 閾値 θ_danger は `config.tau_danger_threshold`（None なら機能2 無効）。
-判定は正規化停滞（τ と同じ量）で一本化する。
+判定は正規化停滞で一本化する。
 """
 
 from __future__ import annotations
@@ -39,7 +39,7 @@ class ResidualAssessment:
     """ゾーンの残留危険評価"""
 
     residual: bool
-    tau_exceeded: bool  # τ_z(best) > θ_danger
+    tau_exceeded: bool  # τ_z > θ_danger
     puncture_residual: bool  # スカラー型パンク制約が残留超過
     undrainable_present: bool  # 排出不能な停滞エッジがゾーンに存在
     tau_value: float
@@ -58,6 +58,18 @@ class DetourGate:
     k_effective: int
     used_ratio: float
     endangered_edges: tuple[EdgeID, ...] = ()
+
+
+def standing_stagnation(inputs: MilpInputs, edge_id: EdgeID) -> float:
+    s_obs = inputs.s_obs[edge_id]
+    dwell = inputs.free_flow_dwell.get(edge_id)
+    flow = inputs.v_obs.get(edge_id)
+    moving = dwell * flow if dwell is not None and flow is not None else 0.0
+    return (
+        inputs.c_e.get(edge_id, 1.0)
+        * max(0.0, s_obs - moving)
+        / (inputs.s_bar.get(edge_id, 0.0) + inputs.epsilon_0)
+    )
 
 
 def assess_residual(
@@ -147,14 +159,7 @@ def evaluate_detour_gate(
         if s_obs is None:
             # 停滞観測なし: 正規化停滞は評価しない
             continue
-        total = sum(flow.get(key, 0.0) for key in arc_keys_of_edge.get(edge_id, ()))
-        residual_stag = s_obs - inputs.eta.get(edge_id, 0.0) * total
-        normalized = (
-            inputs.c_e.get(edge_id, 1.0)
-            * residual_stag
-            / (inputs.s_bar.get(edge_id, 0.0) + inputs.epsilon_0)
-        )
-        if normalized > tau_danger_threshold:
+        if standing_stagnation(inputs, edge_id) > tau_danger_threshold:
             endangered.append(edge_id)
 
     detour_endangered = bool(endangered)
