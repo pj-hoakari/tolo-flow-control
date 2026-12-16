@@ -153,7 +153,7 @@ def run_pipeline(
     )
     timings["optimization"] = (time.perf_counter() - t0) * 1000.0
     released = any(
-        p.change_type is DirectionChangeType.RELEASE_ONEWAY
+        p.change_type is DirectionChangeType.RELEASE_ONEWAY and p.edge_id in detection.review_edges
         for p in opt.optimization_result.direction_proposal
     )
     review_state = detection.review_state

@@ -5,7 +5,8 @@ from types import SimpleNamespace
 import flow_control.service.handler as handler_module
 from devtools.scenarios import get_scenario
 from flow_control.detection.triggers import Event, EventKind
-from flow_control.optimization import SolverStatus
+from flow_control.domain.graph import EdgeID
+from flow_control.optimization import SolverStatus, optimize
 from flow_control.optimization.results import DirectionChangeType
 from flow_control.service import (
     EventContext,
@@ -98,4 +99,27 @@ def test_review_only_timeout_skips_without_requeue(monkeypatch) -> None:
 
     assert response.verdict is Verdict.SKIPPED_NO_TRIGGER
     assert response.updated_detection_state.trigger_queue == ()
+    assert response.updated_detection_state.cooldown_until is None
+
+
+def test_review_only_cycle_skips_a_release_outside_the_review_edges(monkeypatch) -> None:
+    real_optimize = optimize
+
+    def optimize_releasing_another_route(*args, **kwargs):
+        result = real_optimize(*args, **kwargs)
+        proposals = tuple(
+            replace(p, edge_id=EdgeID("e_hallB_j2"))
+            for p in result.optimization_result.direction_proposal
+        )
+        return replace(
+            result,
+            optimization_result=replace(result.optimization_result, direction_proposal=proposals),
+        )
+
+    monkeypatch.setattr(handler_module, "optimize", optimize_releasing_another_route)
+    request = _request("venue-hall-oneway-release")
+
+    response = handle_request(request)
+
+    assert response.verdict is Verdict.SKIPPED_NO_TRIGGER
     assert response.updated_detection_state.cooldown_until is None

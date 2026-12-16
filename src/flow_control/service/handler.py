@@ -240,6 +240,7 @@ def handle_request(
         proposal.edge_id.value
         for proposal in optimize_result.optimization_result.direction_proposal
         if proposal.change_type is DirectionChangeType.RELEASE_ONEWAY
+        and proposal.edge_id in detection.review_edges
     )
     if review_only and not released:
         return _response(
