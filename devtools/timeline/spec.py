@@ -103,6 +103,8 @@ class RunSpec:
     seed: int = 0
     config: Mapping[str, float | int | bool] = field(default_factory=dict)
     demand_probe: bool = False
+    capacities: Mapping[str, float] = field(default_factory=dict)
+    adopt_directions: bool = False
 
 
 @dataclass(frozen=True)
@@ -133,12 +135,14 @@ def build_truth(graph: Graph, spec: RunSpec) -> Truth:
     for demand in spec.demands:
         origin, destination = NodeID(demand.origin), NodeID(demand.destination)
         path = (
-            _shortest_directed_path(adjacency, origin, destination)
+            None
             if demand.path is None
             else _path_from_edge_ids(
                 graph, origin, destination, tuple(EdgeID(e) for e in demand.path)
             )
         )
+        if path is None and (demand.path is None or spec.adopt_directions):
+            path = _shortest_directed_path(adjacency, origin, destination)
         if path is None:
             raise ValueError(f"{spec.name}: no path {demand.origin}->{demand.destination}")
         paths.append(tuple((edge_id.value, direction) for edge_id, direction in path))

@@ -23,7 +23,7 @@ uv run python -m devtools timeline compare <base> <against>
 | `Standing` | 辺またはノードに立ち止まる人数と、その立ち上がり |
 | `Device` | 端末 ID、受け持つアンカー（`edge:<id>` または `node:<id>`）、報告の周期、オフセット、遅れの幅 |
 | `CyclePolicy` | `PER_REPORT`（報告ごとにサイクル、現在の Observation）または `FIXED_INTERVAL`（一定間隔） |
-| `RunSpec` | グラフのプリセット、上の各値、開始前の履歴の長さ、測る長さ、変化の始まり、揺れの有無と seed、設定の上書き |
+| `RunSpec` | グラフのプリセット、上の各値、開始前の履歴の長さ、測る長さ、変化の始まり、揺れの有無と seed、設定の上書き、辺の容量（`capacities`）、提案した向きを採用するか（`adopt_directions`） |
 
 通過は端末と無関係に、`Demand` ごとに人ごとの時刻として先に作る（揺れありは Poisson 過程、揺れなしは期待値の累積が整数をまたぐ時刻）。
 各人は経路のすべての辺を同じ時刻に通る。
@@ -36,6 +36,15 @@ uv run python -m devtools timeline compare <base> <against>
 4 時間の履歴は 241 分にする。
 オフセットをずらした端末では最初のサイクルに計測が入らない辺があり、240 分では t = 0 の時点で期間が 4 時間に届かない辺が出るためである。
 指標は t = 0 以降のサイクルだけで計算する。
+
+## 容量と向きの採用
+
+`capacities` に置いた辺は、容量ヒントをその値にして送る。
+その辺は 2 方向の通過を合わせて容量（人/分）を超えないように先着順で通し、超えた人は列に並ぶ。
+列に並んだ人数は、その辺の検知人数に立ち止まる人として足し、遅れた時刻をその辺とその先の辺の通過に使う。
+
+`adopt_directions` を付けたシナリオは、応答の方向の提案のうち KEEP でないものを、そのサイクルの時刻からすぐ採用する。
+採用したあとの通過は新しい向きで経路を選び直し（決めた経路が通れなければ向きに沿った最短の経路）、次のリクエストの辺の `current_direction` も新しい向きにする。
 
 ## Go から移した規則
 
@@ -74,14 +83,14 @@ uv run python -m devtools timeline compare <base> <against>
 - 報告は窓の終わりに届く。遅れは `Device.jitter_s` の一様乱数だけで、カタログではどれも 0 である。
 - `request_id` とスナップショットの ID は乱数でなく連番にする。
 - 一方通行の辺は移していない。どの辺も BIDIRECTIONAL_PRIOR で送る。venue と school には一方通行の辺がない。
-- 人は経路の辺を同じ時刻に通り、辺から辺への移動にかかる時間はない。
+- 人は経路の辺を同じ時刻に通り、辺から辺への移動にかかる時間はない。容量を置いた辺の列で遅れたときだけ、その先の辺を遅れた時刻に通る。容量を置く辺は経路ごとに 1 つまでとする。
 - 検知人数の真の値は帯にいる歩行者（通過数 ÷ 30 秒 × 5 m ÷ 1.2 m/s）と立ち止まる人の和である。ノードは `node_people` と立ち止まる人の和である。
 
 ## 指標
 
 | 指標 | 定義 |
 | --- | --- |
-| fires | t = 0 以降の OPTIMIZED の時刻 |
+| fires | t = 0 以降の OPTIMIZED の時刻。トリガーがなく、一方通行の見直し（ONE_WAY_REVIEW）だけで出た OPTIMIZED は数えない |
 | false fires | 変化のないシナリオでは発火すべてを、変化のあるシナリオでは始まりより前の発火を数える |
 | delay | 始まり以降の最初の発火 − 始まり。測る時間の中で発火しなければ miss。始まりの時点でクールタイム中なら masked |
 | refire | 続けて起きた発火の間隔 |
@@ -90,6 +99,7 @@ uv run python -m devtools timeline compare <base> <against>
 | RI L1 | 続けて起きた OPTIMIZED どうしの経路の重要度（辺と向きごと）の差の絶対値の和の平均。括弧は対の数 |
 | demand CV ratio | 変化のないシナリオで、サイクルごとの OD 需要の合計の変動係数 ÷ 観測した流量の合計の変動係数。丸括弧は run の数、角括弧は OD 需要の合計と流量の合計の平均（人/分） |
 | explained | 応答が理由を自分で示すサイクルの割合 |
+| direction events | `adopt_directions` のシナリオで採用した向きの変更の時刻と、辺と向き |
 
 OD 需要は応答には出ない。
 変化のないシナリオでは Forecasting が動かないので、`demand_probe` を付けたシナリオに限り、サイクルごとに同じリクエストで `forecast()` を別に呼んで求める。
@@ -103,7 +113,7 @@ explained は次のとおり判定する。
 - ただし、キューが空のままの SKIPPED_COOLDOWN は、抑えたトリガーがないので SKIPPED_NO_TRIGGER と同じく常に満たす。
 - エラー: 満たさない。
 
-指標のうち invariance mismatches、false fires、refire、explained には合否の基準（C1〜C4）がある。
+指標のうち invariance mismatches、false fires、refire、explained、direction events には合否の基準（C1〜C5）がある。
 基準の内容と既知の違反は `devtools/scenario_catalog.md` の「timeline の合否の基準」にあり、`uv run python -m devtools catalog --timeline <summary.json>` で結果を検査できる。
 
 ## カタログ

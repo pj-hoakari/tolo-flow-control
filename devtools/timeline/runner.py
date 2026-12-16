@@ -5,12 +5,14 @@ import heapq
 import math
 import random
 import time
-from dataclasses import dataclass, field
+from collections.abc import Mapping as Lookup
+from dataclasses import dataclass, field, replace
 from typing import Any
 
 from google.protobuf.timestamp_pb2 import Timestamp
 
-from flow_control.domain.enums import FlowDirection, Mode
+from flow_control.domain import Graph
+from flow_control.domain.enums import CurrentDirection, FlowDirection, Mode
 from flow_control.forecasting import forecast
 from flow_control.rpc.codec import decode_request, encode_response
 from flow_control.rpc.generated.tolo.flow.v1 import flow_pb2 as pb
@@ -85,6 +87,7 @@ def _measure(
     anchor: str,
     start_us: int,
     end_us: int,
+    queued: float = 0.0,
 ) -> Measurement:
     kind, target = anchor.split(":", 1)
     minute = (start_us + end_us) / 2 / MINUTE_US
@@ -99,7 +102,7 @@ def _measure(
     counts = [_count(crossings[(target, d)], start_us, end_us) for d in _DIRECTIONS]
     rates = [truth.rate(target, d, minute) for d in _DIRECTIONS]
     moving = sum(counts) / period_s * BAND_TRANSIT_S
-    standing = truth.edge_standing_at(target, minute)
+    standing = truth.edge_standing_at(target, minute) + queued
     if not spec.noise:
         return Measurement(point_id, start_us, end_us, counts[0], counts[1], standing + moving)
     flow_c = FLOW_C_30S[spec.noise]
@@ -210,11 +213,103 @@ def _probe(request: pb.OptimizeRequest) -> dict[str, float]:
     return {f"{od.origin.value}>{od.destination.value}": od.demand for od in result.od_matrix}
 
 
+class _Regimes:
+    def __init__(self, spec: RunSpec, graph: Graph) -> None:
+        self.spec = spec
+        self.graph = graph
+        self.starts: list[int] = [-(2**62)]
+        self.truths: list[Truth] = [build_truth(graph, spec)]
+        self.backlog: dict[str, tuple[list[int], list[int]]] = {}
+
+    def truth_at(self, at_us: float) -> Truth:
+        return self.truths[bisect.bisect_right(self.starts, at_us) - 1]
+
+    def switch(self, at_us: int, directions: dict[str, CurrentDirection]) -> None:
+        edges = tuple(
+            replace(
+                edge, current_direction=directions.get(edge.edge_id.value, edge.current_direction)
+            )
+            for edge in self.graph.edges
+        )
+        self.graph = replace(self.graph, edges=edges)
+        self.starts.append(at_us)
+        self.truths.append(build_truth(self.graph, self.spec))
+
+    def assign(
+        self,
+        crossings: dict[tuple[str, FlowDirection], list[int]],
+        streams: list[list[int]],
+    ) -> None:
+        bounds = [*self.starts[1:], 2**62]
+        parts = [
+            (path, stream[bisect.bisect_left(stream, start) : bisect.bisect_left(stream, end)])
+            for stream, index in zip(streams, range(len(streams)), strict=True)
+            for start, end, truth in zip(self.starts, bounds, self.truths, strict=True)
+            for path in (truth.paths[index],)
+        ]
+        delayed = [list(times) for _, times in parts]
+        self.backlog = {}
+        for edge_id, capacity in self.spec.capacities.items():
+            arrivals = sorted(
+                (at, number, offset)
+                for number, (path, _) in enumerate(parts)
+                if any(arc[0] == edge_id for arc in path)
+                for offset, at in enumerate(delayed[number])
+            )
+            gap = MINUTE_US / capacity
+            last = -math.inf
+            departures: list[int] = []
+            for at, number, offset in arrivals:
+                last = max(at, last + gap)
+                departures.append(round(last))
+                delayed[number][offset] = departures[-1]
+            self.backlog[edge_id] = ([at for at, _, _ in arrivals], sorted(departures))
+        for key in crossings:
+            crossings[key] = []
+        for number, (path, times) in enumerate(parts):
+            current = times
+            for arc in path:
+                if arc[0] in self.spec.capacities:
+                    current = delayed[number]
+                if arc in crossings:
+                    crossings[arc].extend(current)
+        for times in crossings.values():
+            times.sort()
+
+    def queued(self, edge_id: str, at_us: float) -> float:
+        if edge_id not in self.backlog:
+            return 0.0
+        arrivals, departures = self.backlog[edge_id]
+        return float(bisect.bisect_right(arrivals, at_us) - bisect.bisect_right(departures, at_us))
+
+
+def _with_capacities(graph: Graph, capacities: Lookup[str, float]) -> Graph:
+    return replace(
+        graph,
+        edges=tuple(
+            replace(edge, capacity_hint=capacities[edge.edge_id.value])
+            if edge.edge_id.value in capacities
+            else edge
+            for edge in graph.edges
+        ),
+    )
+
+
+def _direction_events(response: pb.OptimizeResponse) -> dict[str, CurrentDirection]:
+    return {
+        d.edge_id: CurrentDirection(
+            _name(pb.ProposedDirection, d.proposed_direction, "PROPOSED_DIRECTION_")
+        )
+        for d in response.optimization_result.direction_proposal
+        if d.change_type != pb.DIRECTION_CHANGE_TYPE_KEEP
+    }
+
+
 def simulate(spec: RunSpec) -> RunResult:
     started = time.perf_counter()
     built = graph_builder.get_preset(spec.preset)
-    graph = built.graph
-    truth = build_truth(graph, spec)
+    graph = _with_capacities(built.graph, spec.capacities)
+    regimes = _Regimes(spec, graph)
     graph_pb = _graph(graph)
     for edge in graph_pb.edges:
         edge.observation_type = pb.OBSERVATION_TYPE_VECTOR
@@ -230,11 +325,8 @@ def simulate(spec: RunSpec) -> RunResult:
         if anchor.startswith("edge:")
         for direction in _DIRECTIONS
     }
-    for index, demand in enumerate(spec.demands):
-        stream = _crossings(spec, index, demand)
-        for arc in truth.paths[index]:
-            if arc in crossings:
-                crossings[arc] = sorted(crossings[arc] + stream)
+    streams = [_crossings(spec, index, demand) for index, demand in enumerate(spec.demands)]
+    regimes.assign(crossings, streams)
     mappings = [
         Mapping(f"{device.device_id}/{anchor}", anchor)
         for device in spec.devices
@@ -256,16 +348,20 @@ def simulate(spec: RunSpec) -> RunResult:
     while events:
         now, _, window_end, device = heapq.heappop(events)
         if device is not None:
+            window_start = window_end - round(device.period_s * US)
             for anchor in device.anchors:
+                kind, target = anchor.split(":", 1)
+                mid = (window_start + window_end) / 2
                 store.record(
                     _measure(
                         spec,
-                        truth,
+                        regimes.truth_at(mid),
                         crossings,
                         f"{device.device_id}/{anchor}",
                         anchor,
-                        window_end - round(device.period_s * US),
+                        window_start,
                         window_end,
+                        regimes.queued(target, mid) if kind == "edge" else 0.0,
                     )
                 )
             if not per_report:
@@ -287,6 +383,16 @@ def simulate(spec: RunSpec) -> RunResult:
         )
         response = encode_response(handle_request(decode_request(request)))
         store.latest_outcome = outcome_of(now, response)
+        switched = _direction_events(response) if spec.adopt_directions else {}
+        if switched:
+            regimes.switch(now, switched)
+            regimes.assign(crossings, streams)
+            graph_pb = _graph(regimes.graph)
+            for edge, domain_edge in zip(graph_pb.edges, regimes.graph.edges, strict=True):
+                edge.observation_type = pb.OBSERVATION_TYPE_VECTOR
+                edge.current_direction = getattr(
+                    pb, f"CURRENT_DIRECTION_{domain_edge.current_direction.value}"
+                )
         if now < 0:
             if response.verdict == pb.VERDICT_OPTIMIZED:
                 result.pre_start_fires.append(now / MINUTE_US)
@@ -296,6 +402,9 @@ def simulate(spec: RunSpec) -> RunResult:
                 1 for stat in digest.arc_stats if stat.HasField("p90_stagnation")
             )
         result.records.append(_record(now, response))
+        result.records[-1]["direction_events"] = [
+            f"{edge_id}:{direction.value}" for edge_id, direction in sorted(switched.items())
+        ]
         if spec.demand_probe:
             result.probe_od.append(_probe(request))
             result.probe_flows.append(
