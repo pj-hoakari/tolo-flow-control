@@ -1,6 +1,6 @@
-# timeline run-all: develop-65bfe74
+# timeline run-all: one-way-proposals
 
-Measured on 2026-12-15T23:46:56+09:00. Wall time 1577 s with 10 workers. Definitions in `devtools/timeline/README.md`.
+Measured on 2026-12-16T12:09:21+09:00. Wall time 2123 s with 10 workers. Definitions in `devtools/timeline/README.md`.
 
 | scenario | prop | runs | cycles/min | fires/run | false fires | pre-start fires | delay min (median [p10-p90]) | refire min / median | proposals/h | invariance mismatches | RI L1 (n) | demand CV ratio (n) [OD / flow per min] | explained |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -44,8 +44,8 @@ Measured on 2026-12-15T23:46:56+09:00. Wall time 1577 s with 10 workers. Definit
 | venue-worsen-with-diversity-k4-fixed30 | refire | 10 | 2.0 | 2.0 | 0 | 0 | 12.5 [10.5-13.5] | 60.0 / 60.0 | 0.86 | 4 vs venue-worsen-with-diversity-k1-per-report | 2.84 (10) | - | 1.00 |
 | venue-growth-diversity1-k1-per-report | P1 P2 | 10 | 2.0 | 3.0 | 0 | 0 | 20.5 [16.0-23.5] | 8.0 / 43.0 | 1.12 | - | 1.43 (20) | - | 1.00 |
 | venue-growth-diversity1-k4-per-report | P1 P2 | 10 | 8.0 | 3.0 | 0 | 0 | 20.6 [18.1-23.0] | 5.6 / 42.8 | 1.12 | 30 vs venue-growth-diversity1-k1-per-report | 1.62 (20) | - | 1.00 |
-| venue-spread-diversity1-k1-per-report | refire | 10 | 2.0 | 2.6 | 0 | 0 | 13.8 [9.0-17.0] | 19.0 / 27.2 | 1.11 | - | 0.88 (16) | - | 1.00 |
-| venue-spread-diversity1-k4-per-report | refire | 10 | 8.0 | 2.5 | 0 | 0 | 13.8 [9.1-17.2] | 20.1 / 27.1 | 1.07 | 13 vs venue-spread-diversity1-k1-per-report | 1.02 (15) | - | 1.00 |
+| venue-spread-diversity1-k1-per-report | refire | 10 | 2.0 | 2.6 | 0 | 0 | 13.8 [9.0-17.0] | 19.0 / 27.2 | 1.11 | - | 0.96 (16) | - | 1.00 |
+| venue-spread-diversity1-k4-per-report | refire | 10 | 8.0 | 2.5 | 0 | 0 | 13.8 [9.1-17.2] | 20.1 / 27.1 | 1.07 | 13 vs venue-spread-diversity1-k1-per-report | 1.06 (15) | - | 1.00 |
 | venue-persist-plateau-hist15 | P4 | 10 | 2.0 | 1.0 | 0 | 0 | 13.0 [12.0-13.5] | - | 0.75 | - | - (0) | - | 1.00 |
 | venue-persist-plateau-hist0 | P4 | 10 | 2.0 | 1.0 | 0 | 0 | 11.8 [9.5-15.5] | - | 0.75 | - | - (0) | - | 1.00 |
 | venue-persist-plateau-cold5 | P4 | 10 | 2.0 | 1.0 | 0 | 0 | 6.5 [6.0-7.0] | - | 0.92 | - | - (0) | - | 1.00 |
@@ -74,6 +74,10 @@ Measured on 2026-12-15T23:46:56+09:00. Wall time 1577 s with 10 workers. Definit
 | ring-transfer | P3 | 5 | 2.0 | 0.0 | 0 | 0 | miss 5/5 | - | 0.00 | - | - (0) | 4.78 (5) [1.36 / 63.9] | 1.00 |
 | venue-fill-drain-clean | P3 | 1 | 2.0 | 0.0 | 0 | 0 | miss 1/1 | - | 0.00 | - | - (0) | 1.78 (1) [25.31 / 94.6] | 1.00 |
 | ring-transfer-clean | P3 | 1 | 2.0 | 0.0 | 0 | 0 | miss 1/1 | - | 0.00 | - | - (0) | 14.52 (1) [1.33 / 63.9] | 1.00 |
+| venue-counterflow-surge | R2 | 10 | 2.0 | 0.2 | 0 | 0 | 7.2 [6.0-6.0] miss 8/10 | - | 0.07 | - | - (0) | - | 1.00 |
+| venue-counterflow-sustained | R2 | 10 | 2.0 | 0.4 | 0 | 0 | 7.2 [6.0-6.0] miss 8/10 | 60.0 / 60.0 | 0.15 | - | 3.66 (2) | - | 1.00 |
+| venue-counterflow-steady | P2 R2 | 5 | 2.0 | 0.0 | 0 | 0 | - | - | 0.00 | - | - (0) | - | 1.00 |
+| venue-counterflow-steady-clean | P2 R2 | 1 | 2.0 | 0.0 | 0 | 0 | - | - | 0.00 | - | - (0) | - | 1.00 |
 
 ## Verdicts per scenario (all seeds), unexplained in brackets
 
@@ -147,6 +151,10 @@ Measured on 2026-12-15T23:46:56+09:00. Wall time 1577 s with 10 workers. Definit
 - ring-transfer: SKIPPED_NO_TRIGGER 905
 - venue-fill-drain-clean: SKIPPED_NO_TRIGGER 181
 - ring-transfer-clean: SKIPPED_NO_TRIGGER 181
+- venue-counterflow-surge: OPTIMIZED 4, QUEUED 11, SKIPPED_COOLDOWN 465, SKIPPED_NO_TRIGGER 2830
+- venue-counterflow-sustained: OPTIMIZED 5, QUEUED 11, SKIPPED_COOLDOWN 478, SKIPPED_NO_TRIGGER 2816
+- venue-counterflow-steady: SKIPPED_NO_TRIGGER 1655
+- venue-counterflow-steady-clean: SKIPPED_NO_TRIGGER 331
 
 ## Fire times per seed (minutes from t=0)
 
@@ -220,3 +228,12 @@ Measured on 2026-12-15T23:46:56+09:00. Wall time 1577 s with 10 workers. Definit
 - ring-transfer: s0: none; s1: none; s2: none; s3: none; s4: none
 - venue-fill-drain-clean: s0: none
 - ring-transfer-clean: s0: none
+- venue-counterflow-surge: s0: none; s1: none; s2: none; s3: 36.0; s4: none; s5: none; s6: 38.5; s7: none; s8: none; s9: none
+- venue-counterflow-sustained: s0: none; s1: none; s2: none; s3: 36.0, 96.0; s4: none; s5: none; s6: 38.5, 98.5; s7: none; s8: none; s9: none
+- venue-counterflow-steady: s0: none; s1: none; s2: none; s3: none; s4: none
+- venue-counterflow-steady-clean: s0: none
+
+## Adopted direction changes per seed (minutes from t=0)
+
+- venue-counterflow-surge: s0: none; s1: none; s2: none; s3: 36.0 e_j1_hallA:A_TO_B, 96.0 e_j1_hallA:BIDIRECTIONAL; s4: none; s5: none; s6: 38.5 e_j1_hallA:A_TO_B, 98.5 e_j1_hallA:BIDIRECTIONAL; s7: none; s8: none; s9: none
+- venue-counterflow-sustained: s0: none; s1: none; s2: none; s3: 36.0 e_j1_hallA:A_TO_B; s4: none; s5: none; s6: 38.5 e_j1_hallA:A_TO_B, 98.5 e_j1_j2:B_TO_A, 158.5 e_j1_j2:BIDIRECTIONAL; s7: none; s8: none; s9: none
