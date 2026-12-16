@@ -32,6 +32,10 @@ RouteDirectionSetByOperator（スタッフが採ったルートの向き）は�
 
 容量ヒント（`Edge.capacity_hint`）は、方向変更可のルートにだけ観測が入れる。値はグラフで入れた値、危険フラグを立てた時点の流量の最小、イベントで最初に得た流量の自己 P90 の 2 倍の順に観測が決める（ADR-0172）
 
+通行制限の提案（機能2）は、観測設定値で有効にしたイベントでだけ使う。観測は `config.restriction_proposal_enabled` を true、`config.tau_danger_threshold` を 1.5 とし、`history_digest.window_series` に `directional_flow_samples` を入れる（ADR-0173）
+
+RouteRestrictionSetByOperator（スタッフが閉じたルート）は観測の ManualInterventionService.SetRouteRestriction が受け付けて保存し、機能2 を有効にしたかどうかによらず `OptimizeRequest.graph` のエッジを `enabled = false` として渡す。Flow へ送る開閉が変わったときは、`events` に `DISABLE` か `ENABLE` を 1 回入れる（ADR-0173）
+
 ## 他コンテキストとの接点
 
 | 接点 | 対応 |

@@ -81,7 +81,7 @@ enum Verdict {
 | `history_digest` | 同一イベントの過去の観測値から事前に計算した統計と時系列 | 観測 |
 | `detection_state` | 前回の応答の `updated_detection_state` | 観測（構造は Flow が所有） |
 | `references` | 他テナント由来の参照値（コールドスタート用） | 観測（生成は参照値集約） |
-| `previous_result` | 前回の最適化結果 | 観測 |
+| `previous_result` | 直前の `OPTIMIZED` の判定の最適化結果。観測が渡さない条件は `design/flow_control/flow_control_external_integration_v0.md` §3.2.8 | 観測 |
 | `events` | 手動介入と予定（危険フラグの上げ下げ、予定された流入など） | 観測 |
 | `config` | 判定と最適化の設定値。外部でマージした最終値を受け取り、Flow はマージしない。求解モード（軽量／厳密）もここで指定する | 観測 |
 
