@@ -346,6 +346,34 @@ def _school_simultaneous_spread(name: str, devices: int) -> RunSpec:
     )
 
 
+COUNTERFLOW_ONSET = 30.0
+COUNTERFLOW_DECLINE = 75.0
+COUNTERFLOW_CAPACITY = {"e_j1_hallA": 25.0}
+COUNTERFLOW_SUSTAINED = Shape("step", 4.0, COUNTERFLOW_ONSET)
+COUNTERFLOW_SURGE = replace(
+    COUNTERFLOW_SUSTAINED, then=Shape("ramp", 1.0 / 4.0, COUNTERFLOW_DECLINE, 5.0)
+)
+
+
+def _venue_counterflow(
+    name: str, *, surge: Shape, noise: str | None, duration_min: float = COUNTERFLOW_DECLINE + 90.0
+) -> RunSpec:
+    spec = _venue(
+        name,
+        hot=surge,
+        duration_min=duration_min,
+        onset_min=COUNTERFLOW_ONSET if surge is not FLAT else None,
+        noise=noise,
+        scale=0.5,
+    )
+    return replace(
+        spec,
+        demands=(*spec.demands, Demand("hallA", "in", 4.0, ("e_j1_hallA", "e_in_j1"), surge)),
+        capacities=COUNTERFLOW_CAPACITY,
+        adopt_directions=True,
+    )
+
+
 def _scenarios() -> list[TimelineScenario]:
     out = [
         TimelineScenario(
@@ -705,6 +733,29 @@ def _scenarios() -> list[TimelineScenario]:
                 seeds,
             ),
         ]
+    out += [
+        TimelineScenario(
+            f"venue-counterflow-{suffix}",
+            "R2",
+            _venue_counterflow(
+                f"venue-counterflow-{suffix}", surge=shape, noise="p5", duration_min=duration
+            ),
+            SEEDS_PERSIST,
+        )
+        for suffix, shape, duration in (
+            ("surge", COUNTERFLOW_SURGE, COUNTERFLOW_DECLINE + 90.0),
+            ("sustained", COUNTERFLOW_SUSTAINED, COUNTERFLOW_ONSET + 375.0),
+        )
+    ]
+    out += [
+        TimelineScenario(
+            f"venue-counterflow-steady{suffix}",
+            "P2 R2",
+            _venue_counterflow(f"venue-counterflow-steady{suffix}", surge=FLAT, noise=noise),
+            seeds,
+        )
+        for noise, suffix, seeds in (("p5", "", SEEDS_STEADY), (None, "-clean", (0,)))
+    ]
     return out
 
 

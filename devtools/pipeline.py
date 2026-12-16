@@ -16,7 +16,7 @@ Detection → Forecasting → DetourRouting → Optimization を直列に呼び�
 from __future__ import annotations
 
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from flow_control.detection import DetectionResult, VerdictHint, detect
 from flow_control.detection.state import DetectionState
@@ -25,6 +25,7 @@ from flow_control.domain import Mode
 from flow_control.domain.element_state import assess_elements
 from flow_control.forecasting import ForecastResult, forecast
 from flow_control.optimization import OptimizeResult, optimize
+from flow_control.optimization.results import DirectionChangeType
 
 from .scenario_base import Scenario
 
@@ -80,8 +81,9 @@ def run_pipeline(
     triggered = detection.verdict_hint == VerdictHint.TRIGGERED
     committed_state = detection.new_state if triggered else detection.abort_state
 
-    run_downstream = triggered or force
-    if not triggered:
+    review_only = detection.review_state is not None
+    run_downstream = triggered or force or review_only
+    if not triggered and not review_only:
         # notes はサマリ画像にも描画するため ASCII で記す（matplotlib 既定フォント対策）
         notes.append(
             f"verdict={detection.verdict_hint.value}: "
@@ -147,8 +149,27 @@ def run_pipeline(
         mode=mode,
         triggered_edges=triggered_edges,
         triggered_nodes=detection.triggered_nodes,
+        review_edges=detection.review_edges,
     )
     timings["optimization"] = (time.perf_counter() - t0) * 1000.0
+    released = any(
+        p.change_type is DirectionChangeType.RELEASE_ONEWAY and p.edge_id in detection.review_edges
+        for p in opt.optimization_result.direction_proposal
+    )
+    review_state = detection.review_state
+    if released and review_state is not None:
+        detection = replace(detection, verdict_hint=VerdictHint.TRIGGERED)
+        committed_state = review_state
+    elif review_only and not force:
+        return PipelineRun(
+            scenario_name=scenario.name,
+            mode=mode,
+            detection=detection,
+            committed_state=committed_state,
+            downstream_ran=False,
+            timings_ms=timings,
+            notes=[*notes, "one-way review: release not adopted"],
+        )
 
     return PipelineRun(
         scenario_name=scenario.name,

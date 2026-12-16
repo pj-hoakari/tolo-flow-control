@@ -58,7 +58,6 @@ class ResolvedConfig:
     optimization_mode: OptimizationMode = OptimizationMode.LIGHTWEIGHT
     local_radius_hops: int = 2  # L7 局所化半径（基本モード）
     max_trigger_zones: int = 4  # 散在トリガー時のゾーン上限
-    greedy_improve_margin: float = 0.05  # 方向反転採用の正規化 τ 改善しきい値
 
     # ── 機能2（通行制限/通行止め） ──
     restriction_proposal_enabled: bool = False  # しきい値調整・シャドウ検証後に有効化

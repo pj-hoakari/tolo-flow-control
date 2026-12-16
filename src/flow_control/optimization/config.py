@@ -17,7 +17,6 @@ class ResolvedConfig:
     optimization_mode: OptimizationMode = OptimizationMode.LIGHTWEIGHT
     local_radius_hops: int = 2
     max_trigger_zones: int = 4
-    greedy_improve_margin: float = 0.05
     lightweight_opt_budget_sec: float = 120.0
     # 配分 LP の混雑逓増（段ごとの単価増分）。>0 で等コストの並列ルートへ配分が
     # 分散する。0 で無効（単純な最短路シード配分）

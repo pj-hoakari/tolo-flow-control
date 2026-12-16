@@ -41,6 +41,7 @@ class TriggerEvidenceSource(str, Enum):
     DANGER = "DANGER"
     QUEUE_DIVERSITY = "QUEUE_DIVERSITY"
     QUEUE_EXPIRED = "QUEUE_EXPIRED"
+    ONE_WAY_REVIEW = "ONE_WAY_REVIEW"
 
 
 @dataclass(frozen=True)

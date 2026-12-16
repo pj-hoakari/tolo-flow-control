@@ -416,7 +416,6 @@ def default_flow_config() -> pb.ResolvedConfig:
         optimization_mode=pb.OPTIMIZATION_MODE_LIGHTWEIGHT,
         local_radius_hops=2,
         max_trigger_zones=4,
-        greedy_improve_margin=0.05,
         restriction_proposal_enabled=False,
         puncture_trigger_enabled=False,
         forecasting_budget_sec=30,

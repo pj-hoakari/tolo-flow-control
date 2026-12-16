@@ -290,7 +290,8 @@ message ResolvedConfig {
   optional OptimizationMode optimization_mode = 14;
   optional int32 local_radius_hops = 15;
   optional int32 max_trigger_zones = 16;
-  optional double greedy_improve_margin = 17;
+  reserved 17;
+  reserved "greedy_improve_margin";
   optional bool restriction_proposal_enabled = 18;
   optional double tau_danger_threshold = 19;
   optional bool puncture_trigger_enabled = 20;
@@ -765,6 +766,7 @@ enum TriggerEvidenceSource {
   reserved "TRIGGER_EVIDENCE_SOURCE_QUEUE_SCORE";
   TRIGGER_EVIDENCE_SOURCE_QUEUE_DIVERSITY = 6;
   TRIGGER_EVIDENCE_SOURCE_QUEUE_EXPIRED = 7;
+  TRIGGER_EVIDENCE_SOURCE_ONE_WAY_REVIEW = 8;
 }
 
 enum FallbackKind {

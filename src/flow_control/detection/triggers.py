@@ -8,12 +8,14 @@ from typing import Protocol
 
 from ..domain import EdgeID, Graph, NodeID
 from ..domain.element_state import (
+    ElementState,
     ElementStates,
     Judgement,
     PunctureBasis,
     Series,
     StagnationBasis,
 )
+from ..domain.enums import CurrentDirection, DirectionConstraint
 from ..domain.observations import Observations
 from .config import ResolvedConfig
 from .diagnostics import (
@@ -525,6 +527,39 @@ def evaluate_cooldown(
     return CooldownDecision(
         VerdictHint.NO_TRIGGER, (), (), previous_state, abort_state=previous_state
     )
+
+
+def one_way_review_edges(
+    graph: Graph,
+    element_states: ElementStates,
+    state: DetectionState,
+    watched_edges: frozenset[EdgeID],
+    server_time: datetime,
+) -> tuple[EdgeID, ...]:
+    if state.cooldown_until is not None and server_time < state.cooldown_until:
+        return ()
+    return tuple(
+        edge.edge_id
+        for edge in graph.enabled_edges()
+        if edge.direction_constraint is DirectionConstraint.BIDIRECTIONAL_PRIOR
+        and edge.current_direction is not CurrentDirection.BIDIRECTIONAL
+        and edge.capacity_hint is not None
+        and edge.edge_id not in watched_edges
+        and not state.is_in_warmup(f"edge:{edge.edge_id.value}", server_time)
+        and _fits_both_ways(element_states[edge.edge_id], edge.capacity_hint)
+    )
+
+
+def _fits_both_ways(state: ElementState, capacity: float) -> bool:
+    line = state.surge_line()
+    return line is not None and 2.0 * statistics.mean(v for _, v in line) <= capacity
+
+
+def fire_one_way_review(
+    state: DetectionState, server_time: datetime, config: ResolvedConfig
+) -> DetectionState:
+    cooldown_until = server_time + timedelta(minutes=config.cooldown_duration_min)
+    return replace(state, cooldown_until=cooldown_until, trigger_queue=())
 
 
 def _fire(

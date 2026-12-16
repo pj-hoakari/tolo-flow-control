@@ -13,7 +13,7 @@ from datetime import datetime
 
 # DetourResult / ForecastResult は型注釈のみで取り込む
 from ..detour_routing import DetourResult
-from ..domain.enums import Mode, ObservationType
+from ..domain.enums import DirectionConstraint, FlowDirection, Mode, ObservationType
 from ..domain.graph import EdgeID, Graph, NodeID
 from ..domain.history import HistoryDigest
 from ..domain.observations import ConfidenceFlag, Observations
@@ -82,6 +82,7 @@ def optimize(
     *,
     triggered_edges: tuple[EdgeID, ...] = (),
     triggered_nodes: tuple[NodeID, ...] = (),
+    review_edges: tuple[EdgeID, ...] = (),
 ) -> OptimizeResult:
     optimization_deadline = time.monotonic() + max(time_limit, 0.0)
     is_open = (mode == Mode.OPEN) if mode is not None else (len(graph.boundary_nodes()) > 0)
@@ -133,6 +134,8 @@ def optimize(
                 drain.undrainable,
                 observed_edge_flow,
                 deadline=optimization_deadline,
+                observed_arc_flow=_observed_arc_flows(observations, active_edge_ids),
+                review_edges=review_edges,
             ),
             od_pairs_input,
             commodities_used,
@@ -320,6 +323,8 @@ def _optimize_lightweight(
     observed_edge_flow: dict[EdgeID, float],
     *,
     deadline: float | None = None,
+    observed_arc_flow: dict[tuple[EdgeID, FlowDirection], float] | None = None,
+    review_edges: tuple[EdgeID, ...] = (),
 ) -> OptimizeResult:
     """基本モードの局所化つき配分。
 
@@ -327,8 +332,8 @@ def _optimize_lightweight(
     1 回解き、全有効エッジの重要度と近似残留 τ の基準を得る。
     (ii) トリガー近傍のゾーンごとに、方向候補をゾーン限定 LP で再評価する。
     ゾーン外の方向・フローは current・ベースライン値に固定し、ゾーン横断アークの
-    固定フローを純供給へ畳み込んで所与の流入出条件とする。ゾーン τ の改善が
-    マージン超の候補だけを採用する。重要度は (i) の全体配分から、方向提案・
+    固定フローを純供給へ畳み込んで所与の流入出条件とする。ゾーン LP が解け、
+    境界の到達性を保つ候補を採用する。重要度は (i) の全体配分から、方向提案・
     残留 τ は採用後の合成解から出す。
     ベースラインが不可解の場合はゾーン純供給を構成できないため、全体 LP で
     候補を評価する縮退経路で解の救済を試みる（例: 逆向き固定レーンの解除）。
@@ -343,9 +348,15 @@ def _optimize_lightweight(
     fixed_x: dict[str, int] = {}
     for edge in arc_model.active_edges:
         fixed_x.update(fixed_directions(edge))
+    greedy_iterations = 0
+    build_sec = 0.0
+    for edge_id in sorted(review_edges, key=lambda e: e.value):
+        candidate_x = _release_candidate(arc_model, edge_id, fixed_x)
+        if candidate_x is not None:
+            fixed_x = candidate_x
     t0 = time.perf_counter()
     built = build_assignment_lp(arc_model, inputs, commodities, fixed_x=fixed_x)
-    build_sec = time.perf_counter() - t0
+    build_sec += time.perf_counter() - t0
     baseline_budget = max(0.0, optimization_deadline - time.monotonic())
     if baseline_budget <= 0.0:
         return _empty_result(SolverStatus.TIMEOUT, solved_at, seed, int(build_sec * 1000))
@@ -376,7 +387,6 @@ def _optimize_lightweight(
     )
 
     solution = baseline
-    greedy_iterations = 0
     greedy_truncated = False
     zones_processed = 0
     greedy_started = time.perf_counter()
@@ -388,10 +398,9 @@ def _optimize_lightweight(
             key=lambda e: e.value,
         )
         for edge_id in candidate_ids:
-            if greedy_truncated:
+            if greedy_truncated or solution is not None:
                 break
-            current_direction = solution.direction if solution is not None else fixed_x
-            for candidate_x in _direction_candidates(arc_model, edge_id, current_direction):
+            for candidate_x in _direction_candidates(arc_model, edge_id, fixed_x):
                 remaining = optimization_deadline - time.monotonic()
                 if remaining <= 0.0:
                     greedy_truncated = True
@@ -420,11 +429,13 @@ def _optimize_lightweight(
                     continue
                 if is_open and not _boundary_reachability_ok(arc_model, candidate.solution):
                     continue
-                candidate_tau = evaluate_residual_tau(
-                    arc_model, inputs, drainable, candidate.solution.flow
+                solution = replace(
+                    candidate.solution,
+                    tau=evaluate_residual_tau(
+                        arc_model, inputs, drainable, candidate.solution.flow
+                    ),
                 )
-                if solution is None or candidate_tau <= solution.tau - config.greedy_improve_margin:
-                    solution = replace(candidate.solution, tau=candidate_tau)
+                break
     else:
         # ゾーン別貪欲: 各ゾーンをゾーン限定 LP で独立に評価する
         adopted_x = dict(fixed_x)
@@ -435,11 +446,9 @@ def _optimize_lightweight(
             zones_processed += 1
             zone_edge_set = frozenset(zone.edges)
             zone_node_set = frozenset(zone.nodes)
-            zone_drainable = drainable & zone_edge_set
             net_supply = _zone_net_supply(
                 arc_model, commodities, zone_edge_set, zone_node_set, composed_flow
             )
-            zone_tau = evaluate_residual_tau(arc_model, inputs, zone_drainable, composed_flow)
             candidates = sorted(
                 (e for e in zone.seed_edges if e in arc_model.arcs_of_edge),
                 key=lambda e: (-severity.get(e, 0.0), e.value),
@@ -447,7 +456,13 @@ def _optimize_lightweight(
             for edge_id in candidates:
                 if greedy_truncated:
                     break
-                for candidate_x in _direction_candidates(arc_model, edge_id, adopted_x):
+                for candidate_x in _convert_candidates(
+                    arc_model,
+                    edge_id,
+                    adopted_x,
+                    observed_arc_flow or {},
+                    inputs.capacity_hint.get(edge_id),
+                ):
                     remaining = optimization_deadline - time.monotonic()
                     if remaining <= 0.0:
                         greedy_truncated = True
@@ -486,11 +501,8 @@ def _optimize_lightweight(
                     for eid in zone_edge_set:
                         for arc in arc_model.arcs_of_edge.get(eid, ()):
                             cand_flow[arc.key] = zone_flows.get(arc.key, 0.0)
-                    cand_tau = evaluate_residual_tau(arc_model, inputs, zone_drainable, cand_flow)
-                    if cand_tau <= zone_tau - config.greedy_improve_margin:
-                        adopted_x = candidate_x
-                        composed_flow = cand_flow
-                        zone_tau = cand_tau
+                    adopted_x = candidate_x
+                    composed_flow = cand_flow
         solution = ArcSolution(
             flow=composed_flow,
             direction=adopted_x,
@@ -535,6 +547,8 @@ def _optimize_lightweight(
                 undrainable,
                 observed_edge_flow,
                 deadline=optimization_deadline,
+                observed_arc_flow=observed_arc_flow,
+                review_edges=review_edges,
             )
             if relaxed.constraint_report.lp_fallback is None:
                 return _with_relaxed_hints(
@@ -687,6 +701,55 @@ def _optimize_lightweight(
         fallback_to_previous=False,
     )
     return OptimizeResult(opt_result, stats, report, detour_paths_used)
+
+
+def _release_candidate(
+    arc_model: ArcModel,
+    edge_id: EdgeID,
+    current: dict[str, int],
+) -> dict[str, int] | None:
+    edge = next((e for e in arc_model.active_edges if e.edge_id == edge_id), None)
+    if edge is None or edge.direction_constraint is not DirectionConstraint.BIDIRECTIONAL_PRIOR:
+        return None
+    arcs = arc_model.arcs_of_edge[edge_id]
+    if sum(current[arc.key] for arc in arcs) != 1:
+        return None
+    return {**current, **{arc.key: 1 for arc in arcs}}
+
+
+def _convert_candidates(
+    arc_model: ArcModel,
+    edge_id: EdgeID,
+    current: dict[str, int],
+    observed_arc_flow: dict[tuple[EdgeID, FlowDirection], float],
+    capacity: float | None,
+) -> tuple[dict[str, int], ...]:
+    edge = next(e for e in arc_model.active_edges if e.edge_id == edge_id)
+    if capacity is None or edge.direction_constraint is not DirectionConstraint.BIDIRECTIONAL_PRIOR:
+        return ()
+    arcs = arc_model.arcs_of_edge[edge_id]
+    if any(current[arc.key] == 0 for arc in arcs):
+        return ()
+    major, minor = sorted(
+        arcs, key=lambda arc: observed_arc_flow.get((edge_id, arc.direction), 0.0), reverse=True
+    )
+    major_flow = observed_arc_flow.get((edge_id, major.direction), 0.0)
+    minor_flow = observed_arc_flow.get((edge_id, minor.direction), 0.0)
+    if not 0.0 < minor_flow < major_flow:
+        return ()
+    return ({**current, minor.key: 0},)
+
+
+def _observed_arc_flows(
+    observations: Observations, active_edge_ids: set[EdgeID]
+) -> dict[tuple[EdgeID, FlowDirection], float]:
+    flows: dict[tuple[EdgeID, FlowDirection], float] = {}
+    for af in observations.arc_flows:
+        if af.confidence_flag == ConfidenceFlag.INVALID or af.edge_id not in active_edge_ids:
+            continue
+        key = (af.edge_id, af.direction)
+        flows[key] = flows.get(key, 0.0) + af.flow_rate
+    return flows
 
 
 def _direction_candidates(

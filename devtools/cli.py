@@ -323,7 +323,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_catalog.add_argument(
         "--timeline",
         metavar="SUMMARY_JSON",
-        help="timeline run-all の summary.json を合否の基準 C1〜C4 で検査し、既知でない違反があれば 1 を返す",
+        help="timeline run-all の summary.json を合否の基準 C1〜C5 で検査し、既知でない違反があれば 1 を返す",
     )
     p_catalog.set_defaults(func=cmd_catalog)
 

@@ -62,6 +62,7 @@ from flow_control.service import (
 )
 from flow_control.service import ObjectiveValues as FeedbackObjectiveValues
 from flow_control.service import RestrictionReason as FeedbackRestrictionReason
+from flow_control.service.diagnostics import TriggerEvidenceSource
 
 
 def test_graph_round_trip_preserves_optional_values() -> None:
@@ -552,3 +553,7 @@ def test_unknown_binary_field_survives_decode_but_protojson_rejects_it() -> None
     lenient = pb.OptimizeResponse()
     _ = json_format.Parse(payload, lenient, ignore_unknown_fields=True)
     assert lenient.request_id == "r1"
+
+
+def test_every_trigger_evidence_source_has_a_wire_value() -> None:
+    assert set(codec._TRIGGER_EVIDENCE_SOURCE_TO_WIRE) == set(TriggerEvidenceSource)

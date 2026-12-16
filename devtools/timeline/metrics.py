@@ -24,6 +24,12 @@ def explains_itself(record: dict[str, Any]) -> bool:
     return False
 
 
+def _review_only(record: dict[str, Any]) -> bool:
+    return not record["fired_edges"] and any(
+        evidence["source"] == "ONE_WAY_REVIEW" for evidence in record["evidences"]
+    )
+
+
 def _cv(values: list[float]) -> float | None:
     mean = statistics.fmean(values)
     if len(values) < 2 or mean <= 1e-6:
@@ -38,7 +44,7 @@ def _l1(a: dict[str, float], b: dict[str, float]) -> float:
 def run_metrics(result: RunResult) -> dict[str, Any]:
     spec = result.spec
     records = result.records
-    fired = [r for r in records if r["verdict"] == "OPTIMIZED"]
+    fired = [r for r in records if r["verdict"] == "OPTIMIZED" and not _review_only(r)]
     fires = [r["t_min"] for r in fired]
     onset = spec.onset_min
     delay = masked = None
@@ -80,6 +86,9 @@ def run_metrics(result: RunResult) -> dict[str, Any]:
         "verdicts": dict(sorted(verdicts.items())),
         "unexplained": dict(sorted(unexplained.items())),
         "first_cycle_p90_edges": result.first_cycle_p90_edges,
+        "direction_events": [
+            f"{r['t_min']:.1f} {event}" for r in records for event in r.get("direction_events", ())
+        ],
         "wall_s": result.wall_s,
     }
 
@@ -150,6 +159,7 @@ def aggregate(
             "verdicts": dict(sorted(verdicts.items())),
             "unexplained": dict(sorted(unexplained.items())),
             "first_cycle_p90_edges": [m["first_cycle_p90_edges"] for m in items],
+            "direction_events": [m["direction_events"] for m in items],
             "wall_s": sum(m["wall_s"] for m in items),
             "invariance_mismatches": None,
             "invariance": {},
@@ -274,6 +284,19 @@ def markdown(summary: dict[str, Any]) -> str:
             f" (vs {reference}: {per_seed})" for reference, per_seed in row["invariance"].items()
         )
         lines.append(f"- {name}{extra}: {times}")
+    directed = {
+        name: row["direction_events"]
+        for name, row in rows.items()
+        if any(row.get("direction_events", ()))
+    }
+    if directed:
+        lines += ["", "## Adopted direction changes per seed (minutes from t=0)", ""]
+        for name, per_seed in directed.items():
+            cells = "; ".join(
+                f"s{seed}: " + (", ".join(events) or "none")
+                for seed, events in zip(rows[name]["seeds"], per_seed, strict=True)
+            )
+            lines.append(f"- {name}: {cells}")
     return "\n".join(lines) + "\n"
 
 

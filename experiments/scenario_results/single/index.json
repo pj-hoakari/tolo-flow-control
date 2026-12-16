@@ -1,7 +1,7 @@
 {
-  "label": "develop-65bfe74",
-  "created_at": "2026-12-15T23:21:51+09:00",
-  "count": 38,
+  "label": "one-way-single",
+  "created_at": "2026-12-16T12:15:14+09:00",
+  "count": 41,
   "runs": [
     {
       "scenario": "closed-mode",
@@ -17,10 +17,10 @@
         "SurgeEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.28,
-        "forecasting": 0.33,
-        "detour": 0.8,
-        "optimization": 382.23
+        "detection": 0.16,
+        "forecasting": 0.18,
+        "detour": 0.31,
+        "optimization": 187.18
       },
       "notes": [],
       "invariants": [],
@@ -67,17 +67,17 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 381
+          "ms": 186
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 74,
-          "build_ms": 307,
-          "greedy_ms": 54,
-          "greedy_iterations": 2,
+          "assign_lp_ms": 23,
+          "build_ms": 163,
+          "greedy_ms": 0,
+          "greedy_iterations": 0,
           "greedy_truncated": false,
           "zones_processed": 1,
           "localization_capped": false,
@@ -157,7 +157,7 @@
         "SurgeEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.39
+        "detection": 0.18
       },
       "notes": [
         "verdict=QUEUED: downstream skipped"
@@ -173,7 +173,7 @@
       "triggered_nodes": [],
       "evidence_kinds": {},
       "timings_ms": {
-        "detection": 0.36
+        "detection": 0.12
       },
       "notes": [
         "verdict=SKIPPED_COOLDOWN: downstream skipped"
@@ -194,10 +194,10 @@
         "SurgeEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.38,
-        "forecasting": 0.28,
-        "detour": 0.34,
-        "optimization": 225.97
+        "detection": 0.14,
+        "forecasting": 0.13,
+        "detour": 0.17,
+        "optimization": 61.66
       },
       "notes": [],
       "invariants": [],
@@ -239,17 +239,17 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 224
+          "ms": 61
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 77,
-          "build_ms": 147,
-          "greedy_ms": 86,
-          "greedy_iterations": 2,
+          "assign_lp_ms": 17,
+          "build_ms": 44,
+          "greedy_ms": 0,
+          "greedy_iterations": 0,
           "greedy_truncated": false,
           "zones_processed": 1,
           "localization_capped": false,
@@ -321,10 +321,10 @@
         "SurgeEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.36,
-        "forecasting": 0.25,
-        "detour": 0.17,
-        "optimization": 213.92
+        "detection": 0.17,
+        "forecasting": 0.11,
+        "detour": 0.1,
+        "optimization": 62.38
       },
       "notes": [],
       "invariants": [],
@@ -364,17 +364,17 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 213
+          "ms": 62
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 75,
-          "build_ms": 138,
-          "greedy_ms": 72,
-          "greedy_iterations": 2,
+          "assign_lp_ms": 17,
+          "build_ms": 45,
+          "greedy_ms": 0,
+          "greedy_iterations": 0,
           "greedy_truncated": false,
           "zones_processed": 1,
           "localization_capped": false,
@@ -437,10 +437,10 @@
         "DangerEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.36,
-        "forecasting": 0.27,
-        "detour": 0.39,
-        "optimization": 327.04
+        "detection": 0.17,
+        "forecasting": 0.13,
+        "detour": 0.16,
+        "optimization": 83.15
       },
       "notes": [],
       "invariants": [],
@@ -487,17 +487,17 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 325
+          "ms": 82
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 109,
-          "build_ms": 216,
-          "greedy_ms": 126,
-          "greedy_iterations": 2,
+          "assign_lp_ms": 24,
+          "build_ms": 58,
+          "greedy_ms": 0,
+          "greedy_iterations": 0,
           "greedy_truncated": false,
           "zones_processed": 1,
           "localization_capped": false,
@@ -568,10 +568,10 @@
         "DangerEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.27,
-        "forecasting": 0.21,
+        "detection": 0.19,
+        "forecasting": 0.13,
         "detour": 0.0,
-        "optimization": 219.59
+        "optimization": 86.81
       },
       "notes": [],
       "invariants": [],
@@ -608,15 +608,15 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 218
+          "ms": 86
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 77,
-          "build_ms": 141,
+          "assign_lp_ms": 25,
+          "build_ms": 61,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
@@ -677,10 +677,10 @@
         "SurgeEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.43,
-        "forecasting": 0.29,
-        "detour": 0.43,
-        "optimization": 453.27
+        "detection": 0.21,
+        "forecasting": 0.14,
+        "detour": 0.2,
+        "optimization": 83.55
       },
       "notes": [],
       "invariants": [],
@@ -735,17 +735,17 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 451
+          "ms": 82
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 159,
-          "build_ms": 292,
-          "greedy_ms": 260,
-          "greedy_iterations": 4,
+          "assign_lp_ms": 24,
+          "build_ms": 58,
+          "greedy_ms": 0,
+          "greedy_iterations": 0,
           "greedy_truncated": false,
           "zones_processed": 1,
           "localization_capped": false,
@@ -832,10 +832,10 @@
         "DangerEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.32,
-        "forecasting": 0.25,
+        "detection": 0.2,
+        "forecasting": 0.15,
         "detour": 0.0,
-        "optimization": 200.28
+        "optimization": 85.12
       },
       "notes": [],
       "invariants": [],
@@ -874,15 +874,15 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 199
+          "ms": 84
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 68,
-          "build_ms": 131,
+          "assign_lp_ms": 24,
+          "build_ms": 60,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
@@ -951,10 +951,10 @@
         "DangerEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.41,
-        "forecasting": 0.31,
-        "detour": 0.14,
-        "optimization": 300.27
+        "detection": 0.22,
+        "forecasting": 0.16,
+        "detour": 0.06,
+        "optimization": 82.54
       },
       "notes": [],
       "invariants": [],
@@ -999,17 +999,17 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 299
+          "ms": 81
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 110,
-          "build_ms": 189,
-          "greedy_ms": 109,
-          "greedy_iterations": 2,
+          "assign_lp_ms": 24,
+          "build_ms": 57,
+          "greedy_ms": 0,
+          "greedy_iterations": 0,
           "greedy_truncated": false,
           "zones_processed": 1,
           "localization_capped": false,
@@ -1082,10 +1082,10 @@
         "SurgeEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.44,
-        "forecasting": 0.29,
-        "detour": 0.11,
-        "optimization": 257.08
+        "detection": 0.21,
+        "forecasting": 0.14,
+        "detour": 0.05,
+        "optimization": 74.44
       },
       "notes": [],
       "invariants": [],
@@ -1131,17 +1131,17 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 256
+          "ms": 73
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 89,
-          "build_ms": 167,
-          "greedy_ms": 95,
-          "greedy_iterations": 2,
+          "assign_lp_ms": 20,
+          "build_ms": 53,
+          "greedy_ms": 0,
+          "greedy_iterations": 0,
           "greedy_truncated": false,
           "zones_processed": 1,
           "localization_capped": false,
@@ -1210,10 +1210,10 @@
         "SurgeEvidence": 2
       },
       "timings_ms": {
-        "detection": 0.36,
-        "forecasting": 0.49,
-        "detour": 0.51,
-        "optimization": 383.24
+        "detection": 0.24,
+        "forecasting": 0.3,
+        "detour": 0.3,
+        "optimization": 73.5
       },
       "notes": [],
       "invariants": [],
@@ -1268,17 +1268,17 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 381
+          "ms": 72
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 138,
-          "build_ms": 243,
-          "greedy_ms": 212,
-          "greedy_iterations": 4,
+          "assign_lp_ms": 20,
+          "build_ms": 52,
+          "greedy_ms": 0,
+          "greedy_iterations": 0,
           "greedy_truncated": false,
           "zones_processed": 1,
           "localization_capped": false,
@@ -1366,10 +1366,10 @@
         "SurgeEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.35,
-        "forecasting": 0.5,
-        "detour": 0.09,
-        "optimization": 278.79
+        "detection": 0.22,
+        "forecasting": 0.3,
+        "detour": 0.05,
+        "optimization": 73.87
       },
       "notes": [],
       "invariants": [],
@@ -1418,17 +1418,17 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 277
+          "ms": 72
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 99,
-          "build_ms": 178,
-          "greedy_ms": 92,
-          "greedy_iterations": 2,
+          "assign_lp_ms": 20,
+          "build_ms": 52,
+          "greedy_ms": 0,
+          "greedy_iterations": 0,
           "greedy_truncated": false,
           "zones_processed": 1,
           "localization_capped": false,
@@ -1496,10 +1496,10 @@
         "SurgeEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.36,
-        "forecasting": 0.26,
-        "detour": 0.28,
-        "optimization": 266.97
+        "detection": 0.21,
+        "forecasting": 0.15,
+        "detour": 0.17,
+        "optimization": 73.64
       },
       "notes": [],
       "invariants": [],
@@ -1551,17 +1551,17 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 265
+          "ms": 72
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 93,
-          "build_ms": 172,
-          "greedy_ms": 110,
-          "greedy_iterations": 2,
+          "assign_lp_ms": 20,
+          "build_ms": 52,
+          "greedy_ms": 0,
+          "greedy_iterations": 0,
           "greedy_truncated": false,
           "zones_processed": 1,
           "localization_capped": false,
@@ -1649,10 +1649,10 @@
         "SurgeEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.31,
-        "forecasting": 0.2,
-        "detour": 0.08,
-        "optimization": 441.49
+        "detection": 0.18,
+        "forecasting": 0.11,
+        "detour": 0.04,
+        "optimization": 144.81
       },
       "notes": [],
       "invariants": [],
@@ -1691,17 +1691,17 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 239
+          "ms": 60
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 86,
-          "build_ms": 153,
-          "greedy_ms": 93,
-          "greedy_iterations": 2,
+          "assign_lp_ms": 16,
+          "build_ms": 44,
+          "greedy_ms": 0,
+          "greedy_iterations": 0,
           "greedy_truncated": false,
           "zones_processed": 1,
           "localization_capped": false,
@@ -1754,6 +1754,186 @@
       }
     },
     {
+      "scenario": "grid-gate-entry-surge",
+      "mode": "OPEN",
+      "verdict": "TRIGGERED",
+      "downstream_ran": true,
+      "triggered_edges": [
+        "e0"
+      ],
+      "triggered_nodes": [],
+      "evidence_kinds": {
+        "HighStagnationEvidence": 1,
+        "SurgeEvidence": 1
+      },
+      "timings_ms": {
+        "detection": 0.36,
+        "forecasting": 0.49,
+        "detour": 0.29,
+        "optimization": 48.7
+      },
+      "notes": [],
+      "invariants": [],
+      "forecast": {
+        "od_pairs": 9,
+        "reproduction_error": 1.498105387939942e-08,
+        "node_confidence_min": 0.4999999925094731,
+        "node_confidence_max": 0.9999999970210927,
+        "resolution_modes": [
+          "DOUBLY_CONSTRAINED"
+        ],
+        "resolution_reasons": {
+          "DETERMINED": 2,
+          "SPARSE_OBSERVATION": 10
+        },
+        "imputed_arcs": [
+          "e11",
+          "e3",
+          "e5",
+          "e7"
+        ],
+        "fallback_default_edges": [],
+        "staying_nodes": [
+          "n0_0",
+          "n0_3",
+          "n2_0",
+          "n2_3"
+        ]
+      },
+      "detour": {
+        "trigger_sets": 1,
+        "k_effective": {
+          "e0": 3
+        },
+        "path_counts": {
+          "e0": 4
+        },
+        "trigger_edge_union": [
+          "e0",
+          "e1",
+          "e10",
+          "e14",
+          "e2",
+          "e3",
+          "e5",
+          "e7",
+          "e8",
+          "e9"
+        ]
+      },
+      "optimization": {
+        "solver_status": "LIGHTWEIGHT",
+        "phase1": {
+          "status": "LIGHTWEIGHT",
+          "ms": 47
+        },
+        "phase2": {
+          "status": "LIGHTWEIGHT",
+          "ms": 0
+        },
+        "lightweight": {
+          "assign_lp_ms": 12,
+          "build_ms": 35,
+          "greedy_ms": 0,
+          "greedy_iterations": 0,
+          "greedy_truncated": false,
+          "zones_processed": 1,
+          "localization_capped": false,
+          "tau_residual": 3.0386988087090145
+        },
+        "tau_star": 3.0386988087090145,
+        "throughput": 70.71203277067866,
+        "fallback_to_previous": false,
+        "degraded_mode": false,
+        "od_pairs_input": 9,
+        "commodities_used": 2,
+        "demand_all_cut": false,
+        "local_reachability": true,
+        "boundary_reachability": true,
+        "legal_fixed_violations": [],
+        "route_importance_nonzero": [
+          [
+            "e0",
+            "A_TO_B",
+            0.7298
+          ],
+          [
+            "e1",
+            "A_TO_B",
+            0.9908
+          ],
+          [
+            "e2",
+            "A_TO_B",
+            0.7298
+          ],
+          [
+            "e2",
+            "B_TO_A",
+            0.2702
+          ],
+          [
+            "e3",
+            "B_TO_A",
+            0.7206
+          ],
+          [
+            "e4",
+            "A_TO_B",
+            0.7298
+          ],
+          [
+            "e5",
+            "B_TO_A",
+            0.2702
+          ],
+          [
+            "e6",
+            "A_TO_B",
+            0.4115
+          ],
+          [
+            "e7",
+            "A_TO_B",
+            0.7206
+          ],
+          [
+            "e8",
+            "A_TO_B",
+            0.2702
+          ],
+          [
+            "e9",
+            "A_TO_B",
+            0.2702
+          ],
+          [
+            "e10",
+            "B_TO_A",
+            0.2702
+          ],
+          [
+            "e13",
+            "A_TO_B",
+            0.4115
+          ],
+          [
+            "e14",
+            "A_TO_B",
+            0.2702
+          ]
+        ],
+        "direction_proposals": {
+          "BIDIRECTIONAL": 17
+        },
+        "direction_change_types": {
+          "KEEP": 17
+        },
+        "restriction_proposals": [],
+        "boundary_controls": []
+      }
+    },
+    {
       "scenario": "high-stagnation",
       "mode": "OPEN",
       "verdict": "NO_TRIGGER",
@@ -1762,7 +1942,7 @@
       "triggered_nodes": [],
       "evidence_kinds": {},
       "timings_ms": {
-        "detection": 0.36
+        "detection": 0.16
       },
       "notes": [
         "verdict=NO_TRIGGER: downstream skipped"
@@ -1782,10 +1962,10 @@
         "DangerEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.15,
-        "forecasting": 0.14,
-        "detour": 0.03,
-        "optimization": 124.76
+        "detection": 0.08,
+        "forecasting": 0.09,
+        "detour": 0.02,
+        "optimization": 28.41
       },
       "notes": [],
       "invariants": [],
@@ -1822,15 +2002,15 @@
         "solver_status": "INFEASIBLE",
         "phase1": {
           "status": "INFEASIBLE",
-          "ms": 123
+          "ms": 26
         },
         "phase2": {
           "status": "SKIPPED",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 19,
-          "build_ms": 17,
+          "assign_lp_ms": 3,
+          "build_ms": 9,
           "greedy_ms": 0,
           "greedy_iterations": 0,
           "greedy_truncated": false,
@@ -1886,10 +2066,10 @@
         "SurgeEvidence": 2
       },
       "timings_ms": {
-        "detection": 0.39,
-        "forecasting": 0.27,
-        "detour": 0.42,
-        "optimization": 369.78
+        "detection": 0.2,
+        "forecasting": 0.14,
+        "detour": 0.2,
+        "optimization": 73.17
       },
       "notes": [],
       "invariants": [],
@@ -1939,17 +2119,17 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 368
+          "ms": 72
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 116,
-          "build_ms": 252,
-          "greedy_ms": 193,
-          "greedy_iterations": 4,
+          "assign_lp_ms": 20,
+          "build_ms": 52,
+          "greedy_ms": 0,
+          "greedy_iterations": 0,
           "greedy_truncated": false,
           "zones_processed": 1,
           "localization_capped": false,
@@ -2021,10 +2201,10 @@
         "SurgeEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.26,
-        "forecasting": 0.2,
-        "detour": 0.06,
-        "optimization": 212.47
+        "detection": 0.18,
+        "forecasting": 0.12,
+        "detour": 0.04,
+        "optimization": 60.86
       },
       "notes": [],
       "invariants": [],
@@ -2063,17 +2243,17 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 211
+          "ms": 60
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 75,
-          "build_ms": 136,
-          "greedy_ms": 69,
-          "greedy_iterations": 2,
+          "assign_lp_ms": 16,
+          "build_ms": 44,
+          "greedy_ms": 0,
+          "greedy_iterations": 0,
           "greedy_truncated": false,
           "zones_processed": 1,
           "localization_capped": false,
@@ -2129,7 +2309,7 @@
       "triggered_nodes": [],
       "evidence_kinds": {},
       "timings_ms": {
-        "detection": 0.29
+        "detection": 0.19
       },
       "notes": [
         "verdict=NO_TRIGGER: downstream skipped"
@@ -2145,7 +2325,7 @@
       "triggered_nodes": [],
       "evidence_kinds": {},
       "timings_ms": {
-        "detection": 0.1
+        "detection": 0.06
       },
       "notes": [
         "verdict=NO_TRIGGER: downstream skipped"
@@ -2166,10 +2346,10 @@
         "SurgeEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.35,
-        "forecasting": 0.24,
-        "detour": 0.27,
-        "optimization": 452.54
+        "detection": 0.23,
+        "forecasting": 0.15,
+        "detour": 0.16,
+        "optimization": 143.75
       },
       "notes": [],
       "invariants": [],
@@ -2223,17 +2403,17 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 257
+          "ms": 59
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 103,
-          "build_ms": 154,
-          "greedy_ms": 91,
-          "greedy_iterations": 2,
+          "assign_lp_ms": 16,
+          "build_ms": 43,
+          "greedy_ms": 0,
+          "greedy_iterations": 0,
           "greedy_truncated": false,
           "zones_processed": 1,
           "localization_capped": false,
@@ -2310,10 +2490,10 @@
         "SurgeEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.35,
-        "forecasting": 0.25,
-        "detour": 0.12,
-        "optimization": 185.43
+        "detection": 0.15,
+        "forecasting": 0.11,
+        "detour": 0.06,
+        "optimization": 49.28
       },
       "notes": [],
       "invariants": [],
@@ -2350,17 +2530,17 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 184
+          "ms": 48
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 57,
-          "build_ms": 127,
-          "greedy_ms": 46,
-          "greedy_iterations": 2,
+          "assign_lp_ms": 12,
+          "build_ms": 36,
+          "greedy_ms": 0,
+          "greedy_iterations": 0,
           "greedy_truncated": false,
           "zones_processed": 1,
           "localization_capped": false,
@@ -2421,10 +2601,10 @@
         "PunctureEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.49,
-        "forecasting": 0.3,
-        "detour": 0.32,
-        "optimization": 269.32
+        "detection": 0.2,
+        "forecasting": 0.14,
+        "detour": 0.15,
+        "optimization": 67.12
       },
       "notes": [],
       "invariants": [],
@@ -2471,17 +2651,17 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 267
+          "ms": 66
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 85,
-          "build_ms": 182,
-          "greedy_ms": 110,
-          "greedy_iterations": 2,
+          "assign_lp_ms": 18,
+          "build_ms": 48,
+          "greedy_ms": 0,
+          "greedy_iterations": 0,
           "greedy_truncated": false,
           "zones_processed": 1,
           "localization_capped": false,
@@ -2558,10 +2738,10 @@
         "SurgeEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.46,
-        "forecasting": 0.3,
-        "detour": 1.01,
-        "optimization": 597.74
+        "detection": 0.21,
+        "forecasting": 0.13,
+        "detour": 0.44,
+        "optimization": 75.38
       },
       "notes": [],
       "invariants": [],
@@ -2615,17 +2795,17 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 595
+          "ms": 74
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 209,
-          "build_ms": 386,
-          "greedy_ms": 440,
-          "greedy_iterations": 8,
+          "assign_lp_ms": 21,
+          "build_ms": 53,
+          "greedy_ms": 0,
+          "greedy_iterations": 0,
           "greedy_truncated": false,
           "zones_processed": 1,
           "localization_capped": false,
@@ -2682,10 +2862,10 @@
         "SurgeEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.29,
-        "forecasting": 0.17,
-        "detour": 0.05,
-        "optimization": 211.51
+        "detection": 0.14,
+        "forecasting": 0.09,
+        "detour": 0.03,
+        "optimization": 60.44
       },
       "notes": [],
       "invariants": [],
@@ -2723,17 +2903,17 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 210
+          "ms": 59
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 74,
-          "build_ms": 136,
-          "greedy_ms": 63,
-          "greedy_iterations": 2,
+          "assign_lp_ms": 16,
+          "build_ms": 43,
+          "greedy_ms": 0,
+          "greedy_iterations": 0,
           "greedy_truncated": false,
           "zones_processed": 1,
           "localization_capped": false,
@@ -2786,22 +2966,6 @@
       }
     },
     {
-      "scenario": "reversible-corridor-flip",
-      "mode": "OPEN",
-      "verdict": "NO_TRIGGER",
-      "downstream_ran": false,
-      "triggered_edges": [],
-      "triggered_nodes": [],
-      "evidence_kinds": {},
-      "timings_ms": {
-        "detection": 0.18
-      },
-      "notes": [
-        "verdict=NO_TRIGGER: downstream skipped"
-      ],
-      "invariants": []
-    },
-    {
       "scenario": "school-north-stair-maintenance",
       "mode": "OPEN",
       "verdict": "TRIGGERED",
@@ -2814,10 +2978,10 @@
         "DangerEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.66,
-        "forecasting": 0.86,
-        "detour": 0.9,
-        "optimization": 243.85
+        "detection": 0.4,
+        "forecasting": 0.43,
+        "detour": 0.74,
+        "optimization": 64.98
       },
       "notes": [],
       "invariants": [],
@@ -2889,17 +3053,17 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 241
+          "ms": 64
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 94,
-          "build_ms": 147,
-          "greedy_ms": 112,
-          "greedy_iterations": 2,
+          "assign_lp_ms": 19,
+          "build_ms": 45,
+          "greedy_ms": 0,
+          "greedy_iterations": 0,
           "greedy_truncated": false,
           "zones_processed": 1,
           "localization_capped": false,
@@ -3006,10 +3170,10 @@
         "SurgeEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.67,
-        "forecasting": 3.15,
-        "detour": 1.26,
-        "optimization": 215.8
+        "detection": 0.4,
+        "forecasting": 0.43,
+        "detour": 0.53,
+        "optimization": 56.14
       },
       "notes": [],
       "invariants": [],
@@ -3081,17 +3245,17 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 213
+          "ms": 54
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 73,
-          "build_ms": 140,
-          "greedy_ms": 77,
-          "greedy_iterations": 2,
+          "assign_lp_ms": 14,
+          "build_ms": 40,
+          "greedy_ms": 0,
+          "greedy_iterations": 0,
           "greedy_truncated": false,
           "zones_processed": 1,
           "localization_capped": false,
@@ -3198,10 +3362,10 @@
         "SurgeEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.93,
-        "forecasting": 0.77,
-        "detour": 0.75,
-        "optimization": 204.57
+        "detection": 0.41,
+        "forecasting": 0.43,
+        "detour": 0.43,
+        "optimization": 56.79
       },
       "notes": [],
       "invariants": [],
@@ -3273,17 +3437,17 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 202
+          "ms": 55
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 61,
-          "build_ms": 141,
-          "greedy_ms": 66,
-          "greedy_iterations": 2,
+          "assign_lp_ms": 15,
+          "build_ms": 40,
+          "greedy_ms": 0,
+          "greedy_iterations": 0,
           "greedy_truncated": false,
           "zones_processed": 1,
           "localization_capped": false,
@@ -3390,10 +3554,10 @@
         "SurgeEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.44,
-        "forecasting": 0.22,
-        "detour": 0.08,
-        "optimization": 271.48
+        "detection": 0.19,
+        "forecasting": 0.13,
+        "detour": 0.05,
+        "optimization": 72.89
       },
       "notes": [],
       "invariants": [],
@@ -3436,17 +3600,17 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 270
+          "ms": 72
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 88,
-          "build_ms": 182,
-          "greedy_ms": 102,
-          "greedy_iterations": 2,
+          "assign_lp_ms": 20,
+          "build_ms": 52,
+          "greedy_ms": 0,
+          "greedy_iterations": 0,
           "greedy_truncated": false,
           "zones_processed": 1,
           "localization_capped": false,
@@ -3490,22 +3654,6 @@
       }
     },
     {
-      "scenario": "stadium-egress-concourse",
-      "mode": "OPEN",
-      "verdict": "NO_TRIGGER",
-      "downstream_ran": false,
-      "triggered_edges": [],
-      "triggered_nodes": [],
-      "evidence_kinds": {},
-      "timings_ms": {
-        "detection": 0.33
-      },
-      "notes": [
-        "verdict=NO_TRIGGER: downstream skipped"
-      ],
-      "invariants": []
-    },
-    {
       "scenario": "station-platform-closure",
       "mode": "OPEN",
       "verdict": "TRIGGERED",
@@ -3518,10 +3666,10 @@
         "DangerEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.25,
-        "forecasting": 0.19,
-        "detour": 0.18,
-        "optimization": 222.61
+        "detection": 0.17,
+        "forecasting": 0.12,
+        "detour": 0.14,
+        "optimization": 58.14
       },
       "notes": [],
       "invariants": [],
@@ -3565,17 +3713,17 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 221
+          "ms": 57
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 74,
-          "build_ms": 147,
-          "greedy_ms": 76,
-          "greedy_iterations": 2,
+          "assign_lp_ms": 16,
+          "build_ms": 41,
+          "greedy_ms": 0,
+          "greedy_iterations": 0,
           "greedy_truncated": false,
           "zones_processed": 1,
           "localization_capped": false,
@@ -3647,10 +3795,10 @@
         "SurgeEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.32,
-        "forecasting": 0.25,
-        "detour": 0.17,
-        "optimization": 212.98
+        "detection": 0.21,
+        "forecasting": 0.16,
+        "detour": 0.12,
+        "optimization": 61.91
       },
       "notes": [],
       "invariants": [],
@@ -3693,17 +3841,17 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 211
+          "ms": 60
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 70,
-          "build_ms": 141,
-          "greedy_ms": 75,
-          "greedy_iterations": 2,
+          "assign_lp_ms": 16,
+          "build_ms": 44,
+          "greedy_ms": 0,
+          "greedy_iterations": 0,
           "greedy_truncated": false,
           "zones_processed": 1,
           "localization_capped": false,
@@ -3772,10 +3920,10 @@
         "SurgeEvidence": 3
       },
       "timings_ms": {
-        "detection": 7.22,
-        "forecasting": 1.77,
-        "detour": 7.07,
-        "optimization": 272.17
+        "detection": 2.54,
+        "forecasting": 0.66,
+        "detour": 2.1,
+        "optimization": 54.13
       },
       "notes": [],
       "invariants": [],
@@ -3830,17 +3978,17 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 263
+          "ms": 51
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 107,
-          "build_ms": 156,
-          "greedy_ms": 160,
-          "greedy_iterations": 6,
+          "assign_lp_ms": 14,
+          "build_ms": 37,
+          "greedy_ms": 0,
+          "greedy_iterations": 0,
           "greedy_truncated": false,
           "zones_processed": 1,
           "localization_capped": false,
@@ -3917,7 +4065,7 @@
       "triggered_nodes": [],
       "evidence_kinds": {},
       "timings_ms": {
-        "detection": 0.46
+        "detection": 0.21
       },
       "notes": [
         "verdict=NO_TRIGGER: downstream skipped"
@@ -3938,10 +4086,10 @@
         "SurgeEvidence": 1
       },
       "timings_ms": {
-        "detection": 0.46,
-        "forecasting": 0.26,
-        "detour": 0.11,
-        "optimization": 252.47
+        "detection": 0.18,
+        "forecasting": 0.12,
+        "detour": 0.05,
+        "optimization": 73.91
       },
       "notes": [],
       "invariants": [],
@@ -3984,17 +4132,17 @@
         "solver_status": "LIGHTWEIGHT",
         "phase1": {
           "status": "LIGHTWEIGHT",
-          "ms": 251
+          "ms": 73
         },
         "phase2": {
           "status": "LIGHTWEIGHT",
           "ms": 0
         },
         "lightweight": {
-          "assign_lp_ms": 84,
-          "build_ms": 167,
-          "greedy_ms": 104,
-          "greedy_iterations": 2,
+          "assign_lp_ms": 20,
+          "build_ms": 53,
+          "greedy_ms": 0,
+          "greedy_iterations": 0,
           "greedy_truncated": false,
           "zones_processed": 1,
           "localization_capped": false,
@@ -4033,6 +4181,388 @@
       }
     },
     {
+      "scenario": "venue-egress-hall-surge",
+      "mode": "OPEN",
+      "verdict": "TRIGGERED",
+      "downstream_ran": true,
+      "triggered_edges": [
+        "e_hallA_j2"
+      ],
+      "triggered_nodes": [],
+      "evidence_kinds": {
+        "HighStagnationEvidence": 1,
+        "SurgeEvidence": 1
+      },
+      "timings_ms": {
+        "detection": 0.23,
+        "forecasting": 0.17,
+        "detour": 0.16,
+        "optimization": 74.02
+      },
+      "notes": [],
+      "invariants": [],
+      "forecast": {
+        "od_pairs": 2,
+        "reproduction_error": 0.0,
+        "node_confidence_min": 0.5,
+        "node_confidence_max": 1.0,
+        "resolution_modes": [
+          "DOUBLY_CONSTRAINED"
+        ],
+        "resolution_reasons": {
+          "DETERMINED": 2,
+          "SPARSE_OBSERVATION": 4
+        },
+        "imputed_arcs": [
+          "e_in_j1",
+          "e_j1_hallA",
+          "e_j1_hallB"
+        ],
+        "fallback_default_edges": [],
+        "staying_nodes": [
+          "out"
+        ]
+      },
+      "detour": {
+        "trigger_sets": 1,
+        "k_effective": {
+          "e_hallA_j2": 2
+        },
+        "path_counts": {
+          "e_hallA_j2": 3
+        },
+        "trigger_edge_union": [
+          "e_hallA_j2",
+          "e_hallB_j2",
+          "e_j1_hallA",
+          "e_j1_hallB",
+          "e_j1_j2"
+        ]
+      },
+      "optimization": {
+        "solver_status": "LIGHTWEIGHT",
+        "phase1": {
+          "status": "LIGHTWEIGHT",
+          "ms": 73
+        },
+        "phase2": {
+          "status": "LIGHTWEIGHT",
+          "ms": 0
+        },
+        "lightweight": {
+          "assign_lp_ms": 21,
+          "build_ms": 52,
+          "greedy_ms": 0,
+          "greedy_iterations": 0,
+          "greedy_truncated": false,
+          "zones_processed": 1,
+          "localization_capped": false,
+          "tau_residual": 2.774999075000308
+        },
+        "tau_star": 2.774999075000308,
+        "throughput": 38.0,
+        "fallback_to_previous": false,
+        "degraded_mode": false,
+        "od_pairs_input": 2,
+        "commodities_used": 2,
+        "demand_all_cut": false,
+        "local_reachability": true,
+        "boundary_reachability": true,
+        "legal_fixed_violations": [],
+        "route_importance_nonzero": [
+          [
+            "e_j1_hallA",
+            "B_TO_A",
+            0.7895
+          ],
+          [
+            "e_j1_hallB",
+            "A_TO_B",
+            0.3158
+          ],
+          [
+            "e_hallA_j2",
+            "A_TO_B",
+            0.7895
+          ],
+          [
+            "e_hallB_j2",
+            "A_TO_B",
+            0.5263
+          ],
+          [
+            "e_j1_j2",
+            "A_TO_B",
+            0.4737
+          ],
+          [
+            "e_j2_out",
+            "A_TO_B",
+            1.0
+          ]
+        ],
+        "direction_proposals": {
+          "BIDIRECTIONAL": 7
+        },
+        "direction_change_types": {
+          "KEEP": 7
+        },
+        "restriction_proposals": [],
+        "boundary_controls": []
+      }
+    },
+    {
+      "scenario": "venue-hall-counterflow-convert",
+      "mode": "OPEN",
+      "verdict": "TRIGGERED",
+      "downstream_ran": true,
+      "triggered_edges": [
+        "e_j1_hallA"
+      ],
+      "triggered_nodes": [],
+      "evidence_kinds": {
+        "HighStagnationEvidence": 1,
+        "SurgeEvidence": 1
+      },
+      "timings_ms": {
+        "detection": 0.18,
+        "forecasting": 0.2,
+        "detour": 0.16,
+        "optimization": 94.55
+      },
+      "notes": [],
+      "invariants": [],
+      "forecast": {
+        "od_pairs": 1,
+        "reproduction_error": 0.500000006059731,
+        "node_confidence_min": 0.24999999697013447,
+        "node_confidence_max": 0.5000000072393487,
+        "resolution_modes": [
+          "DOUBLY_CONSTRAINED"
+        ],
+        "resolution_reasons": {
+          "DETERMINED": 1,
+          "SPARSE_OBSERVATION": 5
+        },
+        "imputed_arcs": [
+          "e_hallA_j2",
+          "e_hallB_j2",
+          "e_j1_hallB",
+          "e_j2_out"
+        ],
+        "fallback_default_edges": [],
+        "staying_nodes": [
+          "in",
+          "hallA"
+        ]
+      },
+      "detour": {
+        "trigger_sets": 1,
+        "k_effective": {
+          "e_j1_hallA": 2
+        },
+        "path_counts": {
+          "e_j1_hallA": 3
+        },
+        "trigger_edge_union": [
+          "e_hallA_j2",
+          "e_hallB_j2",
+          "e_j1_hallA",
+          "e_j1_hallB",
+          "e_j1_j2"
+        ]
+      },
+      "optimization": {
+        "solver_status": "LIGHTWEIGHT",
+        "phase1": {
+          "status": "LIGHTWEIGHT",
+          "ms": 93
+        },
+        "phase2": {
+          "status": "LIGHTWEIGHT",
+          "ms": 0
+        },
+        "lightweight": {
+          "assign_lp_ms": 27,
+          "build_ms": 66,
+          "greedy_ms": 20,
+          "greedy_iterations": 1,
+          "greedy_truncated": false,
+          "zones_processed": 1,
+          "localization_capped": false,
+          "tau_residual": 1.9249993583335472
+        },
+        "tau_star": 1.9249993583335472,
+        "throughput": 15.0,
+        "fallback_to_previous": false,
+        "degraded_mode": false,
+        "od_pairs_input": 1,
+        "commodities_used": 1,
+        "demand_all_cut": false,
+        "local_reachability": true,
+        "boundary_reachability": true,
+        "legal_fixed_violations": [],
+        "route_importance_nonzero": [
+          [
+            "e_in_j1",
+            "A_TO_B",
+            0.3333
+          ],
+          [
+            "e_j1_hallA",
+            "A_TO_B",
+            0.3333
+          ],
+          [
+            "e_j1_hallB",
+            "A_TO_B",
+            0.4
+          ],
+          [
+            "e_hallA_j2",
+            "B_TO_A",
+            1.0
+          ],
+          [
+            "e_hallB_j2",
+            "A_TO_B",
+            0.4
+          ],
+          [
+            "e_j1_j2",
+            "A_TO_B",
+            0.6
+          ]
+        ],
+        "direction_proposals": {
+          "A_TO_B": 1,
+          "BIDIRECTIONAL": 6
+        },
+        "direction_change_types": {
+          "CONVERT_ONEWAY": 1,
+          "KEEP": 6
+        },
+        "restriction_proposals": [],
+        "boundary_controls": []
+      }
+    },
+    {
+      "scenario": "venue-hall-oneway-release",
+      "mode": "OPEN",
+      "verdict": "TRIGGERED",
+      "downstream_ran": true,
+      "triggered_edges": [],
+      "triggered_nodes": [],
+      "evidence_kinds": {},
+      "timings_ms": {
+        "detection": 0.18,
+        "forecasting": 0.23,
+        "detour": 0.0,
+        "optimization": 67.68
+      },
+      "notes": [],
+      "invariants": [],
+      "forecast": {
+        "od_pairs": 1,
+        "reproduction_error": 0.5000000397687888,
+        "node_confidence_min": 0.2499999801156056,
+        "node_confidence_max": 0.5000000217180453,
+        "resolution_modes": [
+          "DOUBLY_CONSTRAINED"
+        ],
+        "resolution_reasons": {
+          "DETERMINED": 3,
+          "MERGE_SPLIT_AMBIGUOUS": 1,
+          "SPARSE_OBSERVATION": 2
+        },
+        "imputed_arcs": [
+          "e_j2_out"
+        ],
+        "fallback_default_edges": [],
+        "staying_nodes": [
+          "in",
+          "hallA"
+        ]
+      },
+      "detour": {
+        "trigger_sets": 0,
+        "k_effective": {},
+        "path_counts": {},
+        "trigger_edge_union": []
+      },
+      "optimization": {
+        "solver_status": "LIGHTWEIGHT",
+        "phase1": {
+          "status": "LIGHTWEIGHT",
+          "ms": 66
+        },
+        "phase2": {
+          "status": "LIGHTWEIGHT",
+          "ms": 0
+        },
+        "lightweight": {
+          "assign_lp_ms": 18,
+          "build_ms": 48,
+          "greedy_ms": 0,
+          "greedy_iterations": 0,
+          "greedy_truncated": false,
+          "zones_processed": 0,
+          "localization_capped": false,
+          "tau_residual": 0.33333322222225925
+        },
+        "tau_star": 0.33333322222225925,
+        "throughput": null,
+        "fallback_to_previous": false,
+        "degraded_mode": false,
+        "od_pairs_input": 1,
+        "commodities_used": 1,
+        "demand_all_cut": false,
+        "local_reachability": true,
+        "boundary_reachability": true,
+        "legal_fixed_violations": [],
+        "route_importance_nonzero": [
+          [
+            "e_in_j1",
+            "A_TO_B",
+            1.0
+          ],
+          [
+            "e_j1_hallA",
+            "A_TO_B",
+            1.0
+          ]
+        ],
+        "direction_proposals": {
+          "BIDIRECTIONAL": 7
+        },
+        "direction_change_types": {
+          "KEEP": 6,
+          "RELEASE_ONEWAY": 1
+        },
+        "restriction_proposals": [],
+        "boundary_controls": []
+      }
+    },
+    {
+      "scenario": "venue-hall-oneway-keep",
+      "mode": "OPEN",
+      "verdict": "NO_TRIGGER",
+      "downstream_ran": false,
+      "triggered_edges": [],
+      "triggered_nodes": [],
+      "evidence_kinds": {},
+      "timings_ms": {
+        "detection": 0.18,
+        "forecasting": 0.24,
+        "detour": 0.0,
+        "optimization": 66.86
+      },
+      "notes": [
+        "one-way review: release not adopted"
+      ],
+      "invariants": []
+    },
+    {
       "scenario": "warmup-skip",
       "mode": "OPEN",
       "verdict": "SKIPPED_WARMUP",
@@ -4041,7 +4571,7 @@
       "triggered_nodes": [],
       "evidence_kinds": {},
       "timings_ms": {
-        "detection": 0.14
+        "detection": 0.09
       },
       "notes": [
         "verdict=SKIPPED_WARMUP: downstream skipped"
