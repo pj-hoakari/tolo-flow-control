@@ -46,7 +46,7 @@
 | 最適化スキップされた | OptimizationSkipped |
 | フィードバック値出力された | FeedbackEmitted |
 
-スタッフ→システム接点（現場誘導）：DangerFlagToggledByOperator／ScheduleEventRegistered／CongestionManuallyReported／RouteDirectionSetByOperator
+スタッフ→システム接点（現場誘導）：DangerFlagToggledByOperator／ScheduleEventRegistered／CongestionManuallyReported／RouteDirectionSetByOperator／RouteRestrictionSetByOperator
 
 ## 不変条件
 
