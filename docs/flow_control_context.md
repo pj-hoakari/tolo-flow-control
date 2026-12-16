@@ -14,7 +14,7 @@
 | WatchStateEntered | `updated_detection_state.arc_watch_states` |
 | TriggerEnqueued | `updated_detection_state.trigger_queue` への追加（`VERDICT_QUEUED`） |
 | QueueMergedFired／QueueDiscarded | `updated_detection_state.trigger_queue` からの除去。統合の根拠は `diagnostics.trigger_evidences`（`QUEUE_DIVERSITY` と、キューのエントリごとの積んだトリガーの種類。エントリの `queued` は true）。破棄は `QUEUE_EXPIRED` |
-| Optimized | `VERDICT_OPTIMIZED` |
+| Optimized | `VERDICT_OPTIMIZED`。トリガーのないサイクルで一方通行の見直しが解除を採ったときも含み、解除したルートごとに `diagnostics.trigger_evidences` へ `TRIGGER_EVIDENCE_SOURCE_ONE_WAY_REVIEW` を記録する（ADR-0170） |
 | WeightedRoutesComputed | `optimization_result.route_importance` |
 | DirectionProposed | `optimization_result.direction_proposal` |
 | BoundaryControlProposed | `optimization_result.boundary_control` |
@@ -27,6 +27,8 @@
 ## スタッフ→システム接点（現場誘導）
 
 DangerFlagToggledByOperator／ScheduleEventRegistered／CongestionManuallyReported は観測の ManualInterventionService が受け付け、`OptimizeRequest.events` に変換して同梱される。混雑の手動報告に対応する `events` の種類は未確定であり実装フェーズで確定する（観測コンテキスト）
+
+RouteDirectionSetByOperator（スタッフが採ったルートの向き）は観測の ManualInterventionService.SetRouteDirection が受け付けて保存し、`events` ではなく、`OptimizeRequest.graph` のエッジの現在の向き（`current_direction`）として渡す（ADR-0170）
 
 ## 他コンテキストとの接点
 
