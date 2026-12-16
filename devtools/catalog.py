@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import math
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 from typing import Any
@@ -57,13 +58,8 @@ NO_STRICT = (
     "対象外。厳密モードは使わない（数理 v0 §11.1.6、tolo-observation は LIGHTWEIGHT を固定で送る）"
 )
 NO_REVERSIBLE = (
-    "対象外。製品の入力に可変通路の状態がない（tolo-observation は両通行のルートを今も両通行として送り、"
-    "グラフ作成とイベント中の操作に向きを切り替える手段がない）"
-)
-
-CONVERT_ONLY_DANGER = (
-    "未カバー。一方通行化（CONVERT_ONEWAY）は危険フラグでの発火のときだけ採用され、"
-    "停滞と急増による発火では採用されない。製品は危険フラグを送らない"
+    "対象外。方向の変更は両通行のルートの一方通行化と解除だけで、向きを反転する可変通路は扱わない"
+    "（ADR-0170）"
 )
 
 BEHAVIOR_ELSEWHERE: dict[str, str] = {
@@ -80,7 +76,6 @@ BEHAVIOR_ELSEWHERE: dict[str, str] = {
 }
 
 BEHAVIOR_GAPS: dict[str, str] = {
-    "R2": CONVERT_ONLY_DANGER,
     "P6": "未カバー。提案どうしの矛盾を調べるシナリオと指標がない",
 }
 
@@ -190,12 +185,10 @@ OUTPUTS: dict[str, tuple[str, tuple[str, ...]]] = {
 OUTPUT_ELSEWHERE: dict[tuple[str, str], str] = {
     ("solver", "OPTIMAL"): f"{NO_STRICT}。単体テスト tests/optimization/test_optimize.py",
     ("solver", "FEASIBLE"): f"{NO_STRICT}。単体テスト tests/optimization/test_optimize.py",
-    ("direction_change", "RELEASE_ONEWAY"): NO_REVERSIBLE,
     ("solver", "TIMEOUT"): "単体テスト tests/optimization/test_optimize.py",
-    ("direction_change", "CONVERT_ONEWAY"): CONVERT_ONLY_DANGER,
     ("direction_change", "FLIP_ONEWAY"): (
-        "対象外。製品の入力では一方通行のルートは逆向きを禁じ（ONEWAY_A_TO_B_PRIOR）、"
-        "両通行のルートは今も両通行なので、反転する対象がない"
+        "対象外。軽量分解は向きの反転を提案しない（ADR-0170）。"
+        "製品の入力では一方通行のルートは逆向きを禁じる（ONEWAY_A_TO_B_PRIOR）"
     ),
     ("boundary", "PAUSE_EGRESS"): "単体テスト tests/optimization/test_boundary.py",
     ("restriction", "CLOSE"): "単体テスト tests/optimization/test_restriction.py",
@@ -217,6 +210,13 @@ TIMELINE_CRITERIA: dict[str, tuple[str, str]] = {
         f"多様性による再発火を止めたシナリオは、再発火の間隔がクールダウン以上（refire_min_min が {COOLDOWN_MIN:.0f} 分以上）",
     ),
     "C4": ("P5", "すべての判定に理由が付いている（explained_share が 1）"),
+    "C5": (
+        "R2",
+        (
+            "提案した向きを採用するシナリオで、向きの変更が一方通行化と解除の交互になり、"
+            "間隔がクールダウン以上で、変化の始まりがなければ変更しない（direction_violations が 0）"
+        ),
+    ),
 }
 
 LOW_FLOW_FALSE_FIRE = (
@@ -554,6 +554,27 @@ ENTRIES: dict[str, Entry] = {
             mode="OPEN",
             uses={"e_j1_hallA", "e_j1_j2"},
         ),
+    ),
+    "venue-hall-counterflow-convert": Entry(
+        "R2",
+        "容量ヒントのある両通行のルートが、すれ違う流れで混んで発火すると、少ない側を迂回させて一方通行にする",
+        "entry_peak",
+        ("parallel", "branch"),
+        _e(verdict="TRIGGERED", triggered={"e_j1_hallA"}, direction_change={"CONVERT_ONEWAY"}),
+    ),
+    "venue-hall-oneway-release": Entry(
+        "R2",
+        "一方通行にしたルートの流れが容量ヒントの半分以下に下がると、クールタイムの明けた平常のサイクルで両通行に戻す",
+        "recovery",
+        ("parallel", "oneway"),
+        _e(verdict="TRIGGERED", direction_change={"RELEASE_ONEWAY"}),
+    ),
+    "venue-hall-oneway-keep": Entry(
+        "R2",
+        "一方通行にしたルートの流れが容量ヒントの半分を超えている間は、平常のサイクルでも両通行に戻さない",
+        "recovery",
+        ("parallel", "oneway"),
+        _e(verdict="NO_TRIGGER"),
     ),
     "expo-gate-overcrowded": Entry(
         "R3",
@@ -898,7 +919,24 @@ def timeline_applies(criterion: str, scenario: TimelineScenario) -> bool:
         return spec.onset_min is None
     if criterion == "C3":
         return spec.config.get("queue_diversity_threshold") == NO_DIVERSITY
+    if criterion == "C5":
+        return spec.adopt_directions
     return True
+
+
+def direction_violations(per_seed: list[list[str]], steady: bool) -> int:
+    count = 0
+    for events in per_seed:
+        last: dict[str, tuple[float, bool]] = {}
+        for event in events:
+            at, change = event.split(" ", 1)
+            edge, direction = change.split(":", 1)
+            one_way = direction != "BIDIRECTIONAL"
+            previous = last.get(edge, (-math.inf, False))
+            if steady or one_way == previous[1] or float(at) - previous[0] < COOLDOWN_MIN:
+                count += 1
+            last[edge] = (float(at), one_way)
+    return count
 
 
 def timeline_judged(behavior: str, scenario: TimelineScenario) -> bool:
@@ -919,12 +957,16 @@ def timeline_failures(summary: dict[str, Any]) -> dict[tuple[str, str], Any]:
             "C2": m["false_fires"],
             "C3": m["refire_min_min"],
             "C4": m["explained_share"],
+            "C5": direction_violations(
+                m.get("direction_events", []), scenario.spec.onset_min is None
+            ),
         }
         passed = {
             "C1": observed["C1"] == 0,
             "C2": observed["C2"] == 0,
             "C3": observed["C3"] is None or observed["C3"] >= COOLDOWN_MIN,
             "C4": observed["C4"] == 1.0,
+            "C5": observed["C5"] == 0,
         }
         for criterion in TIMELINE_CRITERIA:
             if timeline_applies(criterion, scenario) and not passed[criterion]:
