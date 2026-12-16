@@ -26,9 +26,11 @@
 
 ## スタッフ→システム接点（現場誘導）
 
-DangerFlagToggledByOperator／ScheduleEventRegistered／CongestionManuallyReported は観測の ManualInterventionService が受け付け、`OptimizeRequest.events` に変換して同梱される。混雑の手動報告に対応する `events` の種類は未確定であり実装フェーズで確定する（観測コンテキスト）
+DangerFlagToggledByOperator／ScheduleEventRegistered／CongestionManuallyReported は観測の ManualInterventionService が受け付け、`OptimizeRequest.events` に変換して同梱される。危険フラグは立っている間、`OptimizeRequest.graph` のエッジとノードの `danger_flag` と容量の上限としても渡す。混雑の手動報告に対応する `events` の種類は未確定であり実装フェーズで確定する（観測コンテキスト）
 
 RouteDirectionSetByOperator（スタッフが採ったルートの向き）は観測の ManualInterventionService.SetRouteDirection が受け付けて保存し、`events` ではなく、`OptimizeRequest.graph` のエッジの現在の向き（`current_direction`）として渡す（ADR-0170）
+
+容量ヒント（`Edge.capacity_hint`）は、方向変更可のルートにだけ観測が入れる。値はグラフで入れた値、危険フラグを立てた時点の流量の最小、イベントで最初に得た流量の自己 P90 の 2 倍の順に観測が決める（ADR-0172）
 
 ## 他コンテキストとの接点
 
