@@ -39,7 +39,7 @@ class ResidualAssessment:
     """ゾーンの残留危険評価"""
 
     residual: bool
-    tau_exceeded: bool  # τ_z > θ_danger
+    tau_exceeded: bool  # ξ_z > θ_danger
     puncture_residual: bool  # スカラー型パンク制約が残留超過
     undrainable_present: bool  # 排出不能な停滞エッジがゾーンに存在
     tau_value: float
@@ -84,7 +84,7 @@ def assess_residual(
 ) -> ResidualAssessment:
     """ゾーンの残留危険を評価する
 
-    residual = (τ_z > θ_danger) ∨ puncture_residual ∨ undrainable_present。
+    residual = (ξ_z > θ_danger) ∨ puncture_residual ∨ undrainable_present。
     puncture_residual はスカラー型エッジで配分後もパンク上限
     ``max(0, C_e - σ_e)`` を超えている（＝制約が実質守れていない）状態を指す。
     """
