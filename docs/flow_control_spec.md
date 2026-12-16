@@ -117,7 +117,7 @@ enum Verdict {
 - 応答の `feedback_values` は、判定が `optimized` のときだけ設定する。ほかの判定では設定しない（ADR-0156）
 - 目的の優先順（1. 最大停滞量の近似最小化、2. 優劣つかない範囲でのスループット最大化）と安全要件の非緩和は実装制約である。応答の `optimization_result.objective_values` は両目的の値を返す
 - 改善データは同一テナント内または匿名化済み参照値のみ（`references` にテナント識別子は含まれない）
-- 提案の宛先はスタッフのみ（Operation の配送で開＝Realtime／閉＝Notification）。ゲストへ直接配信されない
+- 提案の宛先はスタッフのみ（Operation の配送で開＝Realtime／閉＝Notification。観測の `GetEventOverview` でも参照できる）。ゲストへ直接配信されない
 - 本サービスの型は観測の外へ出ない。提案とフィードバック値は観測が Operation の型へ、参照値は観測が Reference Aggregation の型から本サービスの型へ変換する（Observation）
 - 危険度（Risk Level）は内部概念のため応答に含めない
 - 入出力の型は原本の proto が定め、本仕様は最上位の構造と判定の意味を定める。数理定式化は実装フェーズで確定する
