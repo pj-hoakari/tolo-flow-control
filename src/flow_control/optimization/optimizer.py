@@ -1179,7 +1179,7 @@ def _with_relaxed_hints(
         )
     )
     report = replace(result.constraint_report, relaxed_capacity_hints=relaxed)
-    if not config.restriction_proposal_enabled:
+    if not config.restriction_proposal_enabled or config.tau_danger_threshold is None:
         return replace(result, constraint_report=report)
     overloads = {p.edge_id: p for p in _overload_limits(arc_model, inputs, relieved_flow)}
     kept = tuple(
@@ -1260,7 +1260,7 @@ def _fallback(
         # 流入制限（LIMIT）を提案する（スラック使用＝過需要の能動的な抑制）
         restriction = (
             _overload_limits(arc_model, inputs, lp.solution.flow)
-            if config.restriction_proposal_enabled
+            if config.restriction_proposal_enabled and config.tau_danger_threshold is not None
             else ()
         )
         throughput = (

@@ -262,7 +262,7 @@ def test_capacity_overflow_proposes_overload_limit_when_enabled():
         DetourResult(),
         _history(),
         previous_result=None,
-        config=ResolvedConfig(restriction_proposal_enabled=True),
+        config=ResolvedConfig(restriction_proposal_enabled=True, tau_danger_threshold=1.5),
         seed=1,
         time_limit=30.0,
         triggered_edges=(_E1,),
@@ -383,7 +383,7 @@ def test_scalar_edge_raises_the_hint_past_the_puncture_and_limits_only_above_the
         DetourResult(),
         _history(),
         previous_result=None,
-        config=ResolvedConfig(restriction_proposal_enabled=True),
+        config=ResolvedConfig(restriction_proposal_enabled=True, tau_danger_threshold=100.0),
         seed=1,
         time_limit=30.0,
         triggered_edges=(_E1,),
@@ -403,6 +403,36 @@ def _danger_corridor(danger_flow_capacity: float) -> Graph:
     corridor = _graph_narrow_corridor(capacity=100.0)
     edge = replace(corridor.edges[0], danger_flag=True, danger_flow_capacity=danger_flow_capacity)
     return replace(corridor, edges=(edge,))
+
+
+@pytest.mark.parametrize(
+    "graph",
+    [_graph_narrow_corridor(capacity=5.0), _danger_corridor(5.0)],
+    ids=["relaxed-hint", "degraded"],
+)
+def test_overload_limit_is_not_proposed_without_the_danger_threshold(graph):
+    result = optimize(
+        graph,
+        Observations(
+            observed_at=_OBS_AT,
+            arc_flows=(ArcFlow(_E1, FlowDirection.A_TO_B, 20.0),),
+            arc_stagnations=(ArcStagnation(_E1, 30.0),),
+        ),
+        ForecastResult(
+            od_matrix=(ODDemand(_N1, _N2, 50.0),),
+            node_confidence=(NodeConfidence(_N1, 1.0), NodeConfidence(_N2, 1.0)),
+            arc_flow_sensitivity=(ArcFlowSensitivity(_E1, 0.5),),
+        ),
+        DetourResult(),
+        _history(),
+        previous_result=None,
+        config=ResolvedConfig(restriction_proposal_enabled=True),
+        seed=1,
+        time_limit=30.0,
+        triggered_edges=(_E1,),
+    )
+
+    assert result.optimization_result.restriction_proposal == ()
 
 
 def _two_way_result(graph: Graph):
