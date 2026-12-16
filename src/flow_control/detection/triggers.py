@@ -8,6 +8,7 @@ from typing import Protocol
 
 from ..domain import EdgeID, Graph, NodeID
 from ..domain.element_state import (
+    ElementState,
     ElementStates,
     Judgement,
     PunctureBasis,
@@ -530,6 +531,7 @@ def evaluate_cooldown(
 
 def one_way_review_edges(
     graph: Graph,
+    element_states: ElementStates,
     state: DetectionState,
     watched_edges: frozenset[EdgeID],
     server_time: datetime,
@@ -544,7 +546,13 @@ def one_way_review_edges(
         and edge.capacity_hint is not None
         and edge.edge_id not in watched_edges
         and not state.is_in_warmup(f"edge:{edge.edge_id.value}", server_time)
+        and _fits_both_ways(element_states[edge.edge_id], edge.capacity_hint)
     )
+
+
+def _fits_both_ways(state: ElementState, capacity: float) -> bool:
+    line = state.surge_line()
+    return line is not None and 2.0 * statistics.mean(v for _, v in line) <= capacity
 
 
 def fire_one_way_review(

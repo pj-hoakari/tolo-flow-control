@@ -174,7 +174,9 @@ def detect(
     # その時点のスナップショットが「キュー最後の発火時点」に一致
     # 各キューエントリのsnapshot_ref には参照識別子を保持，過去スナップショットの参照に使用する
     review_edges = (
-        one_way_review_edges(graph, metric_result.new_state, watched_edges, server_time)
+        one_way_review_edges(
+            graph, element_states, metric_result.new_state, watched_edges, server_time
+        )
         if decision.verdict in (VerdictHint.TRIGGERED, VerdictHint.NO_TRIGGER)
         else ()
     )

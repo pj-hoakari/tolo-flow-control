@@ -351,13 +351,7 @@ def _optimize_lightweight(
     greedy_iterations = 0
     build_sec = 0.0
     for edge_id in sorted(review_edges, key=lambda e: e.value):
-        candidate_x = _release_candidate(
-            arc_model,
-            edge_id,
-            fixed_x,
-            observed_arc_flow or {},
-            inputs.capacity_hint.get(edge_id),
-        )
+        candidate_x = _release_candidate(arc_model, edge_id, fixed_x)
         if candidate_x is not None:
             fixed_x = candidate_x
     t0 = time.perf_counter()
@@ -714,22 +708,12 @@ def _release_candidate(
     arc_model: ArcModel,
     edge_id: EdgeID,
     current: dict[str, int],
-    observed_arc_flow: dict[tuple[EdgeID, FlowDirection], float],
-    capacity: float | None,
 ) -> dict[str, int] | None:
     edge = next((e for e in arc_model.active_edges if e.edge_id == edge_id), None)
-    if (
-        edge is None
-        or capacity is None
-        or edge.direction_constraint is not DirectionConstraint.BIDIRECTIONAL_PRIOR
-    ):
+    if edge is None or edge.direction_constraint is not DirectionConstraint.BIDIRECTIONAL_PRIOR:
         return None
     arcs = arc_model.arcs_of_edge[edge_id]
-    open_arcs = [arc for arc in arcs if current[arc.key] == 1]
-    if len(open_arcs) != 1:
-        return None
-    flow = observed_arc_flow.get((edge_id, open_arcs[0].direction))
-    if flow is None or 2.0 * flow > capacity:
+    if sum(current[arc.key] for arc in arcs) != 1:
         return None
     return {**current, **{arc.key: 1 for arc in arcs}}
 
