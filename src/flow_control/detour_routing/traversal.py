@@ -16,11 +16,15 @@ class DirectedArc:
 
 def feasible_directions(constraint: DirectionConstraint) -> tuple[bool, bool]:
     # (A→B 可, B→A 可) を返す（α_a 相当）
-    # LEGAL_FIXED_* のみ当該方向に限定
-    # PRIOR 系は最適化が方向を変えうるため両方向可
-    if constraint == DirectionConstraint.LEGAL_FIXED_A_TO_B:
+    if constraint in (
+        DirectionConstraint.LEGAL_FIXED_A_TO_B,
+        DirectionConstraint.ONEWAY_A_TO_B_PRIOR,
+    ):
         return (True, False)
-    if constraint == DirectionConstraint.LEGAL_FIXED_B_TO_A:
+    if constraint in (
+        DirectionConstraint.LEGAL_FIXED_B_TO_A,
+        DirectionConstraint.ONEWAY_B_TO_A_PRIOR,
+    ):
         return (False, True)
     return (True, True)
 
