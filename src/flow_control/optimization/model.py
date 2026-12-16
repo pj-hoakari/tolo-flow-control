@@ -65,7 +65,7 @@ class MilpInputs:
     capacity_hint: dict[EdgeID, float]  # 容量ヒント（設定済みのみ）
     sigma: dict[EdgeID, float]  # スカラー観測人数
     scalar_edges: frozenset[EdgeID]
-    edge_danger_flow_capacity: dict[EdgeID, float]  # 危険フラグ由来のアーク容量上限
+    edge_danger_flow_capacity: dict[EdgeID, float]  # 危険フラグ由来のエッジ総フロー上限
     node_danger_capacity: dict[NodeID, float]  # 危険フラグ由来のノード通過量上限
     big_m: float
     epsilon: float
@@ -235,15 +235,14 @@ def build_model(
                 continue
             model.add_constraints(lhs == rhs)
 
-    # 容量上限（危険フラグ由来のアーク容量）
+    # 容量上限（危険フラグ由来のエッジ総フロー上限）
     for edge in arc_model.active_edges:
         cap = inputs.edge_danger_flow_capacity.get(edge.edge_id)
         if cap is None:
             continue
-        for arc in arc_model.arcs_of_edge.get(edge.edge_id, ()):
-            expr = _vsum(_arc_flow_terms(built, arc))
-            if expr is not None:
-                model.add_constraints(expr <= cap)
+        expr = _vsum(_edge_flow_terms(built, edge.edge_id))
+        if expr is not None:
+            model.add_constraints(expr <= cap)
 
     # 容量ヒント上限・スカラー型パンク制約（エッジ総フロー）
     for edge in arc_model.active_edges:
@@ -390,27 +389,6 @@ def build_assignment_lp(
     # エッジ・ノード系制約はアーク総フロー（コモディティ合算）に対して張る
     edge_flow = f.sum("k")
 
-    # 容量上限（危険フラグ由来のアーク容量）
-    danger_keys: list[str] = []
-    danger_caps: list[float] = []
-    for edge in arc_model.active_edges:
-        cap = inputs.edge_danger_flow_capacity.get(edge.edge_id)
-        if cap is None:
-            continue
-        for arc in arc_model.arcs_of_edge.get(edge.edge_id, ()):
-            if arc.key in arc_pos:
-                danger_keys.append(arc.key)
-                danger_caps.append(cap)
-    if danger_keys:
-        danger_idx = pd.Index(danger_keys, name="arc")
-        cap_da = xr.DataArray(np.asarray(danger_caps), coords=[danger_idx])
-        lhs = edge_flow.sel(arc=danger_keys)
-        if allow_capacity_slack:
-            sl = model.add_variables(lower=0.0, coords=[danger_idx], name="sl_danger")
-            slacks.append(sl)
-            lhs = lhs - sl
-        model.add_constraints(lhs <= cap_da)
-
     def edge_total(edge_ids: list[EdgeID]):
         # エッジ集合ごとの総フロー Σ_a f_a
         eidx = pd.Index([e.value for e in edge_ids], name="edge")
@@ -421,6 +399,26 @@ def build_assignment_lp(
                 if j is not None:
                     mem[i, j] = 1.0
         return (xr.DataArray(mem, coords=[eidx, arc_idx]) * edge_flow).sum("arc")
+
+    # 容量上限（危険フラグ由来のエッジ総フロー上限）
+    danger_edges = [
+        edge.edge_id
+        for edge in arc_model.active_edges
+        if edge.edge_id in inputs.edge_danger_flow_capacity
+        and any(a.key in arc_pos for a in arc_model.arcs_of_edge.get(edge.edge_id, ()))
+    ]
+    if danger_edges:
+        danger_idx = pd.Index([e.value for e in danger_edges], name="edge")
+        cap_da = xr.DataArray(
+            np.asarray([inputs.edge_danger_flow_capacity[e] for e in danger_edges]),
+            coords=[danger_idx],
+        )
+        lhs = edge_total(danger_edges)
+        if allow_capacity_slack:
+            sl = model.add_variables(lower=0.0, coords=[danger_idx], name="sl_danger")
+            slacks.append(sl)
+            lhs = lhs - sl
+        model.add_constraints(lhs <= cap_da)
 
     # 容量ヒント上限・スカラー型パンク制約（エッジ総フロー）
     hint_edges = [
@@ -578,20 +576,6 @@ def build_zone_lp(
 
     zone_edge_list = sorted(zone_edges, key=lambda e: e.value)
 
-    danger_keys: list[str] = []
-    danger_caps: list[float] = []
-    for eid in zone_edge_list:
-        cap = inputs.edge_danger_flow_capacity.get(eid)
-        if cap is None:
-            continue
-        for arc in arc_model.arcs_of_edge.get(eid, ()):
-            if arc.key in arc_pos:
-                danger_keys.append(arc.key)
-                danger_caps.append(cap)
-    if danger_keys:
-        cap_da = xr.DataArray(np.asarray(danger_caps), coords=[pd.Index(danger_keys, name="arc")])
-        model.add_constraints(f.sel(arc=danger_keys) <= cap_da)
-
     def edge_total(edge_ids: list[EdgeID]):
         eidx = pd.Index([e.value for e in edge_ids], name="edge")
         mem = np.zeros((len(edge_ids), len(enabled)))
@@ -601,6 +585,19 @@ def build_zone_lp(
                 if j is not None:
                     mem[i, j] = 1.0
         return (xr.DataArray(mem, coords=[eidx, arc_idx]) * f).sum("arc")
+
+    danger_edges = [
+        eid
+        for eid in zone_edge_list
+        if eid in inputs.edge_danger_flow_capacity
+        and any(a.key in arc_pos for a in arc_model.arcs_of_edge.get(eid, ()))
+    ]
+    if danger_edges:
+        cap_da = xr.DataArray(
+            np.asarray([inputs.edge_danger_flow_capacity[e] for e in danger_edges]),
+            coords=[pd.Index([e.value for e in danger_edges], name="edge")],
+        )
+        model.add_constraints(edge_total(danger_edges) <= cap_da)
 
     hint_edges = [
         eid

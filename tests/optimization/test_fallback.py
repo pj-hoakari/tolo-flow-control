@@ -397,3 +397,48 @@ def test_scalar_edge_raises_the_hint_past_the_puncture_and_limits_only_above_the
         if p.reason == RestrictionReason.OVERLOAD
     ]
     assert overloads == ([60.0] if limited else [])
+
+
+def _danger_corridor(danger_flow_capacity: float) -> Graph:
+    corridor = _graph_narrow_corridor(capacity=100.0)
+    edge = replace(corridor.edges[0], danger_flag=True, danger_flow_capacity=danger_flow_capacity)
+    return replace(corridor, edges=(edge,))
+
+
+def _two_way_result(graph: Graph):
+    return optimize(
+        graph,
+        Observations(observed_at=_OBS_AT, arc_stagnations=(ArcStagnation(_E1, 30.0),)),
+        ForecastResult(
+            od_matrix=(ODDemand(_N1, _N2, 3.0), ODDemand(_N2, _N1, 3.0)),
+            node_confidence=(NodeConfidence(_N1, 1.0), NodeConfidence(_N2, 1.0)),
+            arc_flow_sensitivity=(ArcFlowSensitivity(_E1, 0.5),),
+        ),
+        DetourResult(),
+        _history(),
+        previous_result=None,
+        config=ResolvedConfig(restriction_proposal_enabled=True, tau_danger_threshold=1.5),
+        seed=1,
+        time_limit=30.0,
+        triggered_edges=(_E1,),
+    )
+
+
+def test_danger_flow_capacity_bounds_the_sum_of_both_directions():
+    from flow_control.optimization import RestrictionAction, RestrictionReason
+
+    result = _two_way_result(_danger_corridor(5.0))
+
+    assert result.optimization_result.solver_status == SolverStatus.INFEASIBLE
+    assert result.constraint_report.degraded_mode
+    assert [
+        (p.edge_id, p.action, p.limit_value, p.reason)
+        for p in result.optimization_result.restriction_proposal
+    ] == [(_E1, RestrictionAction.LIMIT, 5.0, RestrictionReason.OVERLOAD)]
+
+
+def test_danger_flow_capacity_admits_both_directions_within_the_sum():
+    result = _two_way_result(_danger_corridor(6.0))
+
+    assert result.optimization_result.solver_status == SolverStatus.LIGHTWEIGHT
+    assert not result.constraint_report.degraded_mode
