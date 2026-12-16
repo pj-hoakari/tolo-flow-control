@@ -6935,19 +6935,19 @@
     [],
     [
      "36.0 e_j1_hallA:A_TO_B",
-     "96.0 e_j1_hallA:BIDIRECTIONAL"
+     "103.5 e_j1_hallA:BIDIRECTIONAL"
     ],
     [],
     [],
     [
      "38.5 e_j1_hallA:A_TO_B",
-     "98.5 e_j1_hallA:BIDIRECTIONAL"
+     "102.5 e_j1_hallA:BIDIRECTIONAL"
     ],
     [],
     [],
     []
    ],
-   "wall_s": 77.30536962416954,
+   "wall_s": 36.49004866788164,
    "invariance_mismatches": null,
    "invariance": {}
   },
@@ -6966,7 +6966,7 @@
     8,
     9
    ],
-   "cycles_per_min": 2.006060606060606,
+   "cycles_per_min": 2.0024691358024693,
    "fires_per_run": 0.4,
    "fire_times": [
     [],
@@ -6995,7 +6995,7 @@
    "masked_by_cooldown": 0,
    "refire_min_min": 60.0,
    "refire_median_min": 60.0,
-   "proposals_per_hour": 0.14545454545454545,
+   "proposals_per_hour": 0.059259259259259255,
    "route_importance_l1": 3.657501298299855,
    "route_importance_l1_n": 2,
    "demand_cv_ratio": null,
@@ -7006,8 +7006,8 @@
    "verdicts": {
     "OPTIMIZED": 5,
     "QUEUED": 11,
-    "SKIPPED_COOLDOWN": 478,
-    "SKIPPED_NO_TRIGGER": 2816
+    "SKIPPED_COOLDOWN": 584,
+    "SKIPPED_NO_TRIGGER": 7510
    },
    "unexplained": {},
    "first_cycle_p90_edges": [
@@ -7040,7 +7040,7 @@
     [],
     []
    ],
-   "wall_s": 82.22740062465891,
+   "wall_s": 61.64235245855525,
    "invariance_mismatches": null,
    "invariance": {}
   },
@@ -7098,7 +7098,7 @@
     [],
     []
    ],
-   "wall_s": 32.19270237511955,
+   "wall_s": 13.391435960307717,
    "invariance_mismatches": null,
    "invariance": {}
   },
@@ -7140,7 +7140,7 @@
    "direction_events": [
     []
    ],
-   "wall_s": 4.563669249881059,
+   "wall_s": 1.6093285838142037,
    "invariance_mismatches": null,
    "invariance": {}
   }

@@ -75,7 +75,7 @@ Measured on 2026-12-16T12:09:21+09:00. Wall time 2123 s with 10 workers. Definit
 | venue-fill-drain-clean | P3 | 1 | 2.0 | 0.0 | 0 | 0 | miss 1/1 | - | 0.00 | - | - (0) | 1.78 (1) [25.31 / 94.6] | 1.00 |
 | ring-transfer-clean | P3 | 1 | 2.0 | 0.0 | 0 | 0 | miss 1/1 | - | 0.00 | - | - (0) | 14.52 (1) [1.33 / 63.9] | 1.00 |
 | venue-counterflow-surge | R2 | 10 | 2.0 | 0.2 | 0 | 0 | 7.2 [6.0-6.0] miss 8/10 | - | 0.07 | - | - (0) | - | 1.00 |
-| venue-counterflow-sustained | R2 | 10 | 2.0 | 0.4 | 0 | 0 | 7.2 [6.0-6.0] miss 8/10 | 60.0 / 60.0 | 0.15 | - | 3.66 (2) | - | 1.00 |
+| venue-counterflow-sustained | R2 | 10 | 2.0 | 0.4 | 0 | 0 | 7.2 [6.0-6.0] miss 8/10 | 60.0 / 60.0 | 0.06 | - | 3.66 (2) | - | 1.00 |
 | venue-counterflow-steady | P2 R2 | 5 | 2.0 | 0.0 | 0 | 0 | - | - | 0.00 | - | - (0) | - | 1.00 |
 | venue-counterflow-steady-clean | P2 R2 | 1 | 2.0 | 0.0 | 0 | 0 | - | - | 0.00 | - | - (0) | - | 1.00 |
 
@@ -152,7 +152,7 @@ Measured on 2026-12-16T12:09:21+09:00. Wall time 2123 s with 10 workers. Definit
 - venue-fill-drain-clean: SKIPPED_NO_TRIGGER 181
 - ring-transfer-clean: SKIPPED_NO_TRIGGER 181
 - venue-counterflow-surge: OPTIMIZED 4, QUEUED 11, SKIPPED_COOLDOWN 465, SKIPPED_NO_TRIGGER 2830
-- venue-counterflow-sustained: OPTIMIZED 5, QUEUED 11, SKIPPED_COOLDOWN 478, SKIPPED_NO_TRIGGER 2816
+- venue-counterflow-sustained: OPTIMIZED 5, QUEUED 11, SKIPPED_COOLDOWN 584, SKIPPED_NO_TRIGGER 7510
 - venue-counterflow-steady: SKIPPED_NO_TRIGGER 1655
 - venue-counterflow-steady-clean: SKIPPED_NO_TRIGGER 331
 
@@ -235,5 +235,5 @@ Measured on 2026-12-16T12:09:21+09:00. Wall time 2123 s with 10 workers. Definit
 
 ## Adopted direction changes per seed (minutes from t=0)
 
-- venue-counterflow-surge: s0: none; s1: none; s2: none; s3: 36.0 e_j1_hallA:A_TO_B, 96.0 e_j1_hallA:BIDIRECTIONAL; s4: none; s5: none; s6: 38.5 e_j1_hallA:A_TO_B, 98.5 e_j1_hallA:BIDIRECTIONAL; s7: none; s8: none; s9: none
+- venue-counterflow-surge: s0: none; s1: none; s2: none; s3: 36.0 e_j1_hallA:A_TO_B, 103.5 e_j1_hallA:BIDIRECTIONAL; s4: none; s5: none; s6: 38.5 e_j1_hallA:A_TO_B, 102.5 e_j1_hallA:BIDIRECTIONAL; s7: none; s8: none; s9: none
 - venue-counterflow-sustained: s0: none; s1: none; s2: none; s3: 36.0 e_j1_hallA:A_TO_B; s4: none; s5: none; s6: 38.5 e_j1_hallA:A_TO_B, 98.5 e_j1_j2:B_TO_A, 158.5 e_j1_j2:BIDIRECTIONAL; s7: none; s8: none; s9: none

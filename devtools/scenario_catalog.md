@@ -300,7 +300,7 @@ timeline（合否の基準で検査、3 件）: `venue-persist-k4-per-report-cle
 
 timeline（計測のみ、21 件）: `venue-persist-k4-per-report`、`venue-persist-k4-aligned-per-report`、`venue-persist-k4-fixed30`、`venue-persist-k1-per-report-clean`、`venue-persist-k1-fixed30-clean`、`venue-growth-k1-per-report`、`venue-growth-k4-per-report`、`venue-growth-k4-aligned-per-report`、`venue-growth-k4-fixed30`、`venue-growth-k4-fixed15`、`venue-growth-with-diversity-k1-per-report`、`venue-growth-with-diversity-k4-per-report`、`venue-growth-with-diversity-k4-fixed30`、`venue-growth-diversity1-k1-per-report`、`venue-growth-diversity1-k4-per-report`、`venue-standing-j1j2-steady-low-p10-k4`、`venue-standing-j1j2-steady-low-p10-k4-aligned`、`venue-persist-plateau-k4`、`venue-persist-plateau-k4-aligned`、`school-relay-k1-per-report`、`school-relay-k4-per-report`
 
-P2: 平常時は提案を出さず、条件が続いてもクールタイムを破らない
+P2: 平常時は一方通行の解除のほかに提案を出さず、条件が続いてもクールタイムを破らない（ADR-0170）
 
 timeline（合否の基準で検査、19 件）: `venue-steady-noise`、`venue-mild-k1-per-report`、`venue-mild-k4-per-report`、`venue-mild-k4-aligned-per-report`、`venue-mild-k4-fixed30`、`venue-mild-k4-fixed15`、`venue-standing-steady-flow`、`venue-steady-low-p10`、`venue-standing-steady-low-p10`、`venue-standing-j1j2-steady-low-p10`、`venue-standing-j1j2-steady-low-p10-k4`、`venue-standing-j1j2-steady-low-p10-k4-aligned`、`venue-steady-cold`、`venue-steady-dip`、`venue-steady-bursts`、`venue-steady-bursts-hist15`、`school-steady-noise`、`venue-counterflow-steady`、`venue-counterflow-steady-clean`
 

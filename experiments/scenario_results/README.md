@@ -1,6 +1,6 @@
 # シナリオテストの結果の記録
 
-ブランチ feat/one-way-proposals-by-capacity-and-release のコミット 7be65b3 の時点で、単発シナリオと timeline の全シナリオを回した結果である。
+ブランチ feat/one-way-proposals-by-counterflow-and-release の時点で、単発シナリオと timeline の全シナリオを回した結果である。
 変更の前後を比べたり評価に使ったりするために置いている。
 各シナリオが何を確かめるかは `devtools/scenario_catalog.md` にある。
 
