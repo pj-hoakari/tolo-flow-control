@@ -45,9 +45,6 @@ _COST_SEGMENTS = 3
 
 _TIE_BREAK_STEP = 1e-6
 
-# 既定値用の空集合（パラメータ既定式での関数呼び出しを避ける）
-_NO_EDGES: frozenset[EdgeID] = frozenset()
-
 
 @dataclass(frozen=True)
 class Commodity:
@@ -319,8 +316,6 @@ def build_assignment_lp(
     allow_capacity_slack: bool = False,
     relax_capacity_hint: bool = False,
     congestion_increment: float = 0.0,
-    tau_cap: float | None = None,
-    drainable: frozenset[EdgeID] = _NO_EDGES,
 ) -> _BuiltAssignment:
     """基本モードの配分 LP（バイナリゼロ・方向 fixed_x 固定）を構築する
 
@@ -336,8 +331,7 @@ def build_assignment_lp(
 
     ``congestion_increment>0`` では輸送コストをアーク総フローの区分線形凸関数に
     する（混雑逓増）。等コストの並列ルートへ配分を分散させるための機構で、
-    詳細は目的関数の構築箇所を参照。``tau_cap`` を与えると近似残留 τ を
-    その値以下に保つ制約を張る（分散が停滞抑制を悪化させないための上限）。
+    詳細は目的関数の構築箇所を参照。
 
     変数・制約は linopy の配列 API で一括生成する（スカラー逐次追加は xarray の
     オーバーヘッドが支配的で構築が律速になるため）。並びはアーク定義順・
@@ -485,41 +479,6 @@ def build_assignment_lp(
             slacks.append(sl)
             lhs = lhs - sl
         model.add_constraints(lhs <= cap_da)
-
-    # τ 維持制約: c_e(s_obs_e − η_e f_e)/(s̄_e + ε0) <= tau_cap の線形同値変形。
-    # 分散段でフローを散らしても停滞抑制が悪化しないための上限として使う
-    if tau_cap is not None:
-        bound_edges: list[EdgeID] = []
-        bounds: list[float] = []
-        for edge in arc_model.active_edges:
-            eid = edge.edge_id
-            eta_e = inputs.eta.get(eid, 0.0)
-            c_e = inputs.c_e.get(eid, 1.0)
-            if eid not in drainable or eid not in inputs.s_obs:
-                continue
-            if eta_e <= 0.0 or c_e <= 0.0:
-                continue
-            if not any(a.key in arc_pos for a in arc_model.arcs_of_edge.get(eid, ())):
-                continue
-            rhs = (
-                inputs.s_obs[eid] - tau_cap * (inputs.s_bar.get(eid, 0.0) + inputs.epsilon_0) / c_e
-            )
-            if rhs <= 0.0:
-                continue  # 制約が自明に成立
-            bound_edges.append(eid)
-            bounds.append(rhs)
-        if bound_edges:
-            bidx = pd.Index([e.value for e in bound_edges], name="edge")
-            mem = np.zeros((len(bound_edges), len(enabled)))
-            for i, eid in enumerate(bound_edges):
-                for arc in arc_model.arcs_of_edge.get(eid, ()):
-                    j = arc_pos.get(arc.key)
-                    if j is not None:
-                        mem[i, j] = inputs.eta.get(eid, 0.0)
-            model.add_constraints(
-                (xr.DataArray(mem, coords=[bidx, arc_idx]) * edge_flow).sum("arc")
-                >= xr.DataArray(np.asarray(bounds), coords=[bidx])
-            )
 
     # 最短路シードの透過配分: ホップ数重みの総フロー最小化。
     # 混雑逓増が有効なら、アーク総フローを等幅セグメントへ分割し後段ほど単価を

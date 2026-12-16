@@ -576,8 +576,7 @@ def _optimize_lightweight(
             deadline=optimization_deadline,
         )
 
-    # 分散段: τ を保ったまま等コストの並列ルートへ配分を散らす（混雑逓増）。
-    # τ 最小化が第一目的なので、τ 維持制約を課したうえで事後検査して採用する
+    # 分散段: 等コストの並列ルートへ配分を散らす（混雑逓増）
     spread_solution: ArcSolution | None = None
     if config.congestion_increment > 0.0 and optimization_deadline > time.monotonic():
         t0 = time.perf_counter()
@@ -587,8 +586,6 @@ def _optimize_lightweight(
             commodities,
             fixed_x=solution.direction,
             congestion_increment=config.congestion_increment,
-            tau_cap=best_tau + config.epsilon,
-            drainable=drainable,
         )
         build_sec += time.perf_counter() - t0
         remaining = optimization_deadline - time.monotonic()
@@ -598,13 +595,9 @@ def _optimize_lightweight(
             assign_sec += time.perf_counter() - t0
             assign_lp_ms = int(assign_sec * 1000)
             if spread.solution is not None and spread.status != SolverStatus.INFEASIBLE:
-                spread_tau = evaluate_residual_tau(
-                    arc_model, inputs, drainable, spread.solution.flow
-                )
-                if spread_tau <= best_tau + config.epsilon:
-                    spread_solution = replace(spread.solution, tau=spread_tau)
-                    solution = spread_solution
-                    best_tau = min(best_tau, spread_tau)
+                best_tau = evaluate_residual_tau(arc_model, inputs, drainable, spread.solution.flow)
+                spread_solution = replace(spread.solution, tau=best_tau)
+                solution = spread_solution
 
     # 重要度は配分結果から出す。分散段が成立していればその解（並列路の利用が
     # 反映される）、なければ全体ベースライン配分（(i)）。救済時のみ救済解。
