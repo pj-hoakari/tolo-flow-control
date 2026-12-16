@@ -398,10 +398,9 @@ def _optimize_lightweight(
             key=lambda e: e.value,
         )
         for edge_id in candidate_ids:
-            if greedy_truncated:
+            if greedy_truncated or solution is not None:
                 break
-            current_direction = solution.direction if solution is not None else fixed_x
-            for candidate_x in _direction_candidates(arc_model, edge_id, current_direction):
+            for candidate_x in _direction_candidates(arc_model, edge_id, fixed_x):
                 remaining = optimization_deadline - time.monotonic()
                 if remaining <= 0.0:
                     greedy_truncated = True
@@ -430,13 +429,13 @@ def _optimize_lightweight(
                     continue
                 if is_open and not _boundary_reachability_ok(arc_model, candidate.solution):
                     continue
-                if solution is None:
-                    solution = replace(
-                        candidate.solution,
-                        tau=evaluate_residual_tau(
-                            arc_model, inputs, drainable, candidate.solution.flow
-                        ),
-                    )
+                solution = replace(
+                    candidate.solution,
+                    tau=evaluate_residual_tau(
+                        arc_model, inputs, drainable, candidate.solution.flow
+                    ),
+                )
+                break
     else:
         # ゾーン別貪欲: 各ゾーンをゾーン限定 LP で独立に評価する
         adopted_x = dict(fixed_x)
