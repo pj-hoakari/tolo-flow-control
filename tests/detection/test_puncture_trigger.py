@@ -74,7 +74,7 @@ def _skipped(result) -> set[Judgement]:
     return {j for item in result.skipped for j in item.judgements}
 
 
-@pytest.mark.parametrize("gain", [0.5, 1.0, 2.0])
+@pytest.mark.parametrize("gain", [1e-9, 0.5, 1.0, 2.0])
 def test_fires_when_flow_reaches_its_p90_and_dwell_stretches_at_any_common_gain(
     base_time: datetime, basic_graph: Graph, edge_id: EdgeID, gain: float
 ):
