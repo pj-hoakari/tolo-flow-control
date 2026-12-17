@@ -143,6 +143,7 @@ def test_stale_overrides_hold_but_not_invalid():
         (None, 1, HistoryTier.NONE, BaselineSource.NONE),
         (None, 2, HistoryTier.WINDOW_ONLY, BaselineSource.WINDOW),
         (ArcHistoryStat(E1, available_span_hours=2.0), 3, HistoryTier.SHORT, BaselineSource.WINDOW),
+        (ArcHistoryStat(E1, available_span_hours=2.0), 1, HistoryTier.SHORT, BaselineSource.NONE),
         (
             replace(ESTABLISHED, available_span_hours=3.9),
             3,
@@ -163,6 +164,7 @@ def test_stale_overrides_hold_but_not_invalid():
         "one-window-sample",
         "window-only",
         "p90-null",
+        "p90-null-one-window-sample",
         "span-under-4h",
         "span-4h",
         "window-empty",

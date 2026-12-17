@@ -207,7 +207,7 @@ def make_history():
       （``None`` なら系列を生成せず、(a).2 は直近平均の代わりに baseline を使う）
     - ``baseline_stagnation`` は (a).2 の相対分母 s̄_e（``ArcHistoryStat`` に格納。``None`` なら窓の平均）
 
-    (a).2 は ``(s - recent_ma) / (baseline + eps) >= beta`` の相対判定であり、
+    (a).2 は ``(s - recent_ma) / baseline >= beta`` の相対判定であり、
     recent_ma と baseline は別の役割を持つため個別に与える。
 
     ライン流量は ``flow={edge_id: samples}`` で任意に付与する（急増 (b).1 の入力）。
@@ -227,8 +227,11 @@ def make_history():
                     baseline_stagnation=baseline,
                 )
             )
+            # 窓の平均を基準停滞量に使えるよう 2 点にする（1 点では基準にしない。ADR-0168）
             stagnation_samples = (
-                ((_STAGNATION_SAMPLE_TS, recent_ma),) if recent_ma is not None else ()
+                tuple((_STAGNATION_SAMPLE_TS + timedelta(minutes=i), recent_ma) for i in range(2))
+                if recent_ma is not None
+                else ()
             )
             flow_samples = flow.get(eid, ()) if flow is not None else ()
             windows.append(

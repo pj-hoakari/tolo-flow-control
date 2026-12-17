@@ -115,6 +115,41 @@ def test_surge_with_established_stagnation_fires(
     assert surge_evidences[0].rate_percent_per_min > 10.0
 
 
+@pytest.mark.parametrize("gain", [1e-9, 1.0, 1e3])
+def test_surge_is_judged_the_same_at_any_common_gain(
+    gain: float,
+    base_time: datetime,
+    basic_graph: Graph,
+    edge_id: EdgeID,
+    surge_config: ResolvedConfig,
+    make_history,
+    make_line_samples,
+    make_established_watch,
+):
+    # 流量と停滞を同じ倍率で変えても急増の判定は変わらない
+    # 流量の平均が 0 より大きければ、どれほど小さくても急増なしとしない（ADR-0168）
+    line = make_line_samples(base_time, sample_count=11, start_value=0.0, slope_per_min=10.0 * gain)
+    history = make_history((edge_id, 5.0 * gain, 5.0 * gain, 5.0 * gain), flow={edge_id: line})
+    observations = Observations(
+        observed_at=base_time,
+        arc_stagnations=(ArcStagnation(edge_id=edge_id, stagnation=15.0 * gain),),
+    )
+    previous = DetectionState(arc_watch_states=(make_established_watch(edge_id, base_time),))
+
+    result = _run(
+        graph=basic_graph,
+        history=history,
+        observations=observations,
+        previous_state=previous,
+        server_time=base_time,
+        config=surge_config,
+    )
+
+    assert result.triggered_edges == (edge_id,)
+    (surge,) = [e for e in result.evidences if isinstance(e, SurgeEvidence)]
+    assert surge.rate_percent_per_min == pytest.approx(20.0)
+
+
 def test_established_stagnation_without_surge_does_not_fire(
     base_time: datetime,
     basic_graph: Graph,

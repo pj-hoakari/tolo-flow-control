@@ -39,7 +39,11 @@ from .state import (
     WarmupState,
 )
 
-EPSILON_FLOW = 1e-6
+# 急増とパンクで流量の平均を比べる下限。絶対値の下限を持たず、流量がすべて 0 のときだけ
+# 急増なし・パンクでないとする（hoakari-root ADR-0168）
+EPSILON_FLOW = 0.0
+# 急増の傾きで、点の時刻がすべて同じとみなす時刻の分散（分²）。流量の単位とは無関係
+_EPSILON_TIME_VARIANCE = 1e-6
 
 _TARGET_PREFIX_EDGE = "edge:"
 _TARGET_PREFIX_NODE = "node:"
@@ -128,6 +132,9 @@ def detect_metric_triggers(
         surge_breached = surge_rate is not None and surge_rate > surge_threshold
 
         basis = state.stagnation_basis()
+        if basis is not None and basis.baseline <= 0.0:
+            # 基準停滞量 0 では (a).2 の比が定まらないため判定不能（ADR-0168）
+            basis = None
         carried = _unexpired_watch(
             previous_state.watch_state_of(edge.edge_id),
             server_time,
@@ -145,7 +152,6 @@ def detect_metric_triggers(
                 ),
                 config.high_stagnation_duration_min,
                 server_time,
-                config.epsilon_0,
             )
         elif carried is not None and not state.out_of_scope:
             stag = _StagnationEval(
@@ -265,7 +271,7 @@ def _slope_percent_per_min(series: Series) -> float | None:
     y_mean = statistics.mean(ys)
     num = sum((x - x_mean) * (y - y_mean) for (x, y) in zip(xs, ys, strict=True))
     den = sum((x - x_mean) ** 2 for x in xs)
-    if den < EPSILON_FLOW:
+    if den < _EPSILON_TIME_VARIANCE:
         return None
     return (num / den / y_mean) * 100.0
 
@@ -276,13 +282,13 @@ def _evaluate_stagnation(
     resumed_watch_since: datetime | None,
     high_stagnation_duration_min: float,
     server_time: datetime,
-    epsilon_0: float,
 ) -> _StagnationEval:
     stagnation = basis.current
     # (a).1: 観測停滞量が p90 以上（p90 欠損時は縮退で省略）
     percentile_breached = basis.p90 is not None and stagnation >= basis.p90
-    # (a).2: 相対増分が基準停滞量比で beta 以上
-    delta_breached = (stagnation - basis.recent) / (basis.baseline + epsilon_0) >= beta
+    # (a).2: 相対増分が基準停滞量比で beta 以上。分母に epsilon_0 を足さない（ADR-0168）
+    # 基準停滞量 0 は呼び出し側で判定不能として除いている
+    delta_breached = (stagnation - basis.recent) / basis.baseline >= beta
 
     condition_now = (
         (percentile_breached and delta_breached) if basis.p90 is not None else delta_breached
