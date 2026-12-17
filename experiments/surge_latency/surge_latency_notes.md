@@ -177,6 +177,53 @@ P2 を満たすには誤った発火を 0 にする必要がある。
 このため、急増の定式は変えず、下限を入れるかどうかと、入れるならどの形と強さにするかをユーザーの判断に残す。
 判断の材料は上の表である。たとえば `poisson-floor` を入れると、`e_j1_j2` の誤った発火の回は 7/20 から 3/20 になり、立ち止まりのある場面の最初の発火は約 1 分遅れ、3 倍の段差の見逃しは 7/20 から 11/20 に増える。
 
+## 観測分解能だけ前の窓で確かめる（2026-12-17）
+
+develop 786972b（ADR-0168 の修正を含む）で timeline の 74 件・588 回を回し直した。
+C1 3/3、C2 13/15、C3 15/15、C4 74/74、C5 4/4 で、2026-12-16 の記録（c2b48bd）と誤発火、遅れ、見逃し、再発火の間隔、判定の理由の割合がすべて一致した。
+C2 の違反は同じ 2 件で、`venue-standing-j1j2-steady-low-p10` の seed 2（36.0 分）と、その `-k4-aligned` の seed 2（36.0 分と 96.0 分）である。
+
+`venue-standing-j1j2-steady-low-p10` の seed 2 では、立ち止まりが 31 分に始まり、停滞警戒は 36.0 分に成立した。
+`e_j1_j2` の急増の値は 35.0 分に 3.79%/分、35.5 分に 5.94%/分、36.0 分に 5.28%/分で、閾値 5%/分を 2 サイクルだけ超えた瞬間に停滞警戒の成立と重なった。
+揺れだけで急増が成り立つ区間は 1〜5 サイクルの短いものが多い（seed 0〜4 で長さ 1 が 3 回、2 が 4 回、3〜5 が各 1 回、14 が 1 回）。
+
+そこで、急増の値を観測分解能 r だけ前の窓でも確かめる案（`surge-confirm-r`）を試した。
+
+$$
+r_e = \min\bigl(s(\text{直近 } 30 + r \text{ 分}),\ s(t_\text{now} - r \text{ までの点})\bigr)
+$$
+
+- $s$ は現行の傾き ÷ 平均（数理 v0 §9.1）である。今の窓は $30 + r$ 分なので、$r$ 分前までの点はちょうど 30 分の窓になる。
+- $r$ は辺の観測分解能（`time_resolution_s`、venue では 1 分）で、新しい設定値はない。前のサイクルの値を持ち越さないので、状態（`ArcWatchState`）も変わらない。
+- 実験では $r$ を 1 分に固定した。
+
+あわせて、この案と `residual-floor-resolution` を重ねた案（`surge-confirm-r+residual-floor-resolution`）も試した。
+
+各 20 回（端末 4 台は各 10 回。`results/confirm.md`、`results/confirm-combo.md`、`results/confirm-k4.md`）。遅れは発火した回の中央値（分）。
+
+| 場面 | `base` | `surge-confirm-r` | `residual-floor-resolution` | 両方を重ねた案 |
+| --- | --- | --- | --- | --- |
+| 誤った発火：`e_j1_j2` に立ち止まり、端末 1 台 | 7/20（8 回） | 4/20（5 回） | 2/20（2 回） | 1/20（1 回） |
+| 同、4 台がそろって報告（10 回） | 2/10（3 回） | 1/10（1 回） | - | - |
+| 同、4 台がずらして報告（10 回） | 0/10 | 0/10 | - | - |
+| 立ち止まりあり、履歴 4 時間：遅れ | 12.2 | 13.0 | 15.0 | 16.0（見逃し 1） |
+| 立ち止まりあり、履歴 0 分：遅れ | 11.8 | 12.2 | 14.5（見逃し 3） | 15.2（見逃し 4） |
+| 立ち止まりあり、4 台がずらして報告：遅れ | 12.4 | 13.1 | - | - |
+| 流量だけ 4 倍：遅れ | 13.8 | 14.0 | 15.2 | 15.5 |
+| 流量だけ 3 倍の段差：見逃し | 7/20 | 7/20 | 17/20 | 17/20 |
+
+- `surge-confirm-r` は見逃しを増やさず、立ち止まりのある場面の遅れを中央値で 0.4〜0.8 分増やした。同じ seed どうしで比べると中央値 0.5 分、最大 1.5 分遅い。
+- `surge-confirm-r` でも C2 の対象の seed 0〜4 では `-k4-aligned` の seed 2 が 36.5 分に誤って発火するので、C2 は 14/15 にとどまる。
+- 変化のないほかの場面（`venue-standing-steady-low-p10`、`venue-steady-*`、`venue-standing-steady-flow`）では、どの案でも誤った発火はなかった。
+
+### 決められないこと（続き）
+
+設定値を足さない形は、これで 3 つ（標準誤差 1 つ分の下限、r 分前の窓での確認、その両方）を試した。
+どれも人の少ない流れでの誤った発火を減らしたが 0 にはせず、減らすほど急増の成立が遅れた。
+0 にするには、急増を判定する流量の下限か、下限の係数のような新しい設定値が要ると考えられる（P7）。
+`surge-confirm-r` を入れるかどうかと、P7 を緩めて新しい設定値を足すかどうかは、ユーザーの判断に残す。
+入れるなら要件 v0 §4.1 (b).1 と数理 v0 §9.1 の急増の定義が変わるので、新しい ADR を起こす。
+
 ## 前提と限界
 
 - 停滞プロキシは帯の中の歩行者（30 秒の通過数 × 5 m ÷ 1.2 m/s）と、シナリオで与えた立ち止まりの和である。ランナーには容量がなく、混雑から立ち止まりが生まれる因果はない。流量だけの場面では停滞警戒が流量の検出をもう 1 つ重ねただけになるので、立ち止まりのある場面と分けて読む。
@@ -194,6 +241,9 @@ uv run python experiments/surge_latency/selfcheck.py
 uv run python experiments/surge_latency/study.py --out experiments/surge_latency/results/study
 uv run python experiments/surge_latency/study.py --clean --out experiments/surge_latency/results/clean
 uv run python experiments/surge_latency/study.py --variants base,poisson-floor,poisson-floor-2se,residual-floor --out experiments/surge_latency/results/noise-floor
+uv run python experiments/surge_latency/study.py --variants base,surge-confirm-r --out experiments/surge_latency/results/confirm
+uv run python experiments/surge_latency/study.py --variants base,residual-floor-resolution,surge-confirm-r,surge-confirm-r+residual-floor-resolution --scenarios venue-standing-j1j2-steady-low-p10,venue-persist-plateau,venue-persist-plateau-hist0,venue-surge-ramp4,venue-surge-step3,venue-steady-low-p10,venue-standing-steady-low-p10 --out experiments/surge_latency/results/confirm-combo
+uv run python experiments/surge_latency/study.py --variants base,surge-confirm-r --scenarios venue-standing-j1j2-steady-low-p10-k4,venue-standing-j1j2-steady-low-p10-k4-aligned,venue-persist-plateau-k4,venue-persist-plateau-k4-aligned --seeds 10 --out experiments/surge_latency/results/confirm-k4
 uv run python experiments/surge_latency/study.py --variants base,poisson-floor,residual-floor-resolution --scenarios venue-standing-j1j2-steady-low-p10,venue-standing-j1j2-steady-low-p10-k4,venue-standing-j1j2-steady-low-p10-k4-aligned,venue-persist-plateau,venue-persist-plateau-k4,venue-persist-plateau-k4-aligned,venue-surge-step3,venue-surge-ramp4,venue-persist-plateau-hist0,venue-standing-steady-low-p10 --out experiments/surge_latency/results/noise-floor-k4
 ```
 

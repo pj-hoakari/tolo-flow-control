@@ -81,8 +81,8 @@ def _hold_pause() -> None:
         carried[0] = watch
         return resumed(watch, server_time, within, interval)
 
-    def paused(basis, beta, since, hold_min, server_time, epsilon_0):
-        out = evaluate(basis, beta, since, hold_min, server_time, epsilon_0)
+    def paused(basis, beta, since, hold_min, server_time):
+        out = evaluate(basis, beta, since, hold_min, server_time)
         watch = carried[0]
         if out.watch_since is not None or watch is None or watch.stagnation_last_held_at is None:
             return out
@@ -124,8 +124,8 @@ def _segments() -> None:
             )
         return states
 
-    def at_once(basis, beta, since, hold_min, server_time, epsilon_0):
-        return evaluate(basis, beta, since, 0.0, server_time, epsilon_0)
+    def at_once(basis, beta, since, hold_min, server_time):
+        return evaluate(basis, beta, since, 0.0, server_time)
 
     triggers._slope_percent_per_min = recent_over_older_rate
     handler.assess_elements = segmented
@@ -153,7 +153,43 @@ def _residual_floor_resolution() -> None:
     triggers._slope_percent_per_min = lambda series: residual_floor_rate(series, 1.0)
 
 
+RESOLUTION = timedelta(minutes=1.0)
+
+
+def confirmed_rate(series: Series) -> float | None:
+    # 急増の値を、観測分解能 r だけ前の時点の窓でも確かめる。両方の小さいほうを返す
+    rate = _slope(series)
+    if rate is None:
+        return None
+    earlier = tuple(p for p in series if p[0] <= series[-1][0] - RESOLUTION)
+    if len(earlier) < 2 or statistics.mean(v for _, v in earlier) <= triggers.EPSILON_FLOW:
+        return None
+    before = _slope(earlier)
+    return None if before is None else min(rate, before)
+
+
+def _surge_confirm() -> None:
+    triggers._slope_percent_per_min = confirmed_rate
+
+
+def confirmed_residual_rate(series: Series) -> float | None:
+    rate = residual_floor_rate(series, 1.0)
+    if rate is None:
+        return None
+    earlier = tuple(p for p in series if p[0] <= series[-1][0] - RESOLUTION)
+    if len(earlier) < 2 or statistics.mean(v for _, v in earlier) <= triggers.EPSILON_FLOW:
+        return None
+    before = residual_floor_rate(earlier, 1.0)
+    return None if before is None else min(rate, before)
+
+
+def _confirm_residual() -> None:
+    triggers._slope_percent_per_min = confirmed_residual_rate
+
+
 VARIANTS: dict[str, Callable[[], None]] = {
+    "surge-confirm-r+residual-floor-resolution": _confirm_residual,
+    "surge-confirm-r": _surge_confirm,
     "base": _base,
     "surge-recent": _surge_recent,
     "hold-pause": _hold_pause,
