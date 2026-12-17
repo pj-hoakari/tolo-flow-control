@@ -48,7 +48,9 @@ def poisson_floor_rate(series: Series, k: float = 1.0) -> float | None:
     return rate - k * 100.0 * math.sqrt(12.0 / (mean * span)) / span
 
 
-def residual_floor_rate(series: Series, resolution_min: float | None = None) -> float | None:
+def residual_floor_rate(
+    series: Series, resolution_min: float | None = None, k: float = 1.0
+) -> float | None:
     rate = _slope(series)
     if rate is None or len(series) < 3:
         return rate
@@ -62,7 +64,7 @@ def residual_floor_rate(series: Series, resolution_min: float | None = None) -> 
     se = math.sqrt(residual / (len(xs) - 2) / sxx)
     if resolution_min is not None:
         se *= math.sqrt(len(xs) * resolution_min / (_span_min(series) + resolution_min))
-    return rate - se / y_mean * 100.0
+    return rate - k * se / y_mean * 100.0
 
 
 def _base() -> None:
@@ -187,7 +189,74 @@ def _confirm_residual() -> None:
     triggers._slope_percent_per_min = confirmed_residual_rate
 
 
+def held_rate(series: Series, hold_min: float) -> float | None:
+    # 新しい設定値の案: 急増が hold_min 分続いたときだけ超過とみなす。
+    # 窓の終わりを直近 hold_min 分の観測時刻ずつずらし、急増の値の最小を返す
+    rate = _slope(series)
+    if rate is None:
+        return None
+    last = series[-1][0]
+    rates = [rate]
+    for end, _ in series[:-1]:
+        if end < last - timedelta(minutes=hold_min):
+            continue
+        earlier = tuple(p for p in series if p[0] <= end)
+        if len(earlier) < 2 or statistics.mean(v for _, v in earlier) <= triggers.EPSILON_FLOW:
+            return None
+        before = _slope(earlier)
+        if before is None:
+            return None
+        rates.append(before)
+    return min(rates)
+
+
+def _surge_hold(hold_min: float) -> Callable[[], None]:
+    def install() -> None:
+        triggers._slope_percent_per_min = lambda series: held_rate(series, hold_min)
+
+    return install
+
+
+def _theta(theta: float) -> Callable[[], None]:
+    # 既存の θ を上げた場合と同じ判定になるよう、急増の値を 5/θ 倍する
+    def install() -> None:
+        triggers._slope_percent_per_min = lambda series: (
+            None if (rate := _slope(series)) is None else rate * 5.0 / theta
+        )
+
+    return install
+
+
+def _residual_k(k: float) -> Callable[[], None]:
+    def install() -> None:
+        triggers._slope_percent_per_min = lambda series: residual_floor_rate(series, 1.0, k)
+
+    return install
+
+
+def _flow_floor(floor: float) -> Callable[[], None]:
+    # 新しい設定値の案: 窓の平均流量が floor 人/分に満たない辺は急増を判定しない。
+    # 絶対量の下限なので、利得に対する不変性（ADR-0168）とは両立しない
+    def install() -> None:
+        triggers._slope_percent_per_min = lambda series: (
+            None if statistics.mean(v for _, v in series) < floor else _slope(series)
+        )
+
+    return install
+
+
 VARIANTS: dict[str, Callable[[], None]] = {
+    "flow-floor-2": _flow_floor(2.0),
+    "flow-floor-3": _flow_floor(3.0),
+    "surge-hold-1": _surge_hold(1.0),
+    "surge-hold-2": _surge_hold(2.0),
+    "surge-hold-3": _surge_hold(3.0),
+    "surge-hold-4": _surge_hold(4.0),
+    "theta-6": _theta(6.0),
+    "theta-7": _theta(7.0),
+    "residual-floor-resolution-1.25se": _residual_k(1.25),
+    "residual-floor-resolution-1.5se": _residual_k(1.5),
+    "residual-floor-resolution-2se": _residual_k(2.0),
     "surge-confirm-r+residual-floor-resolution": _confirm_residual,
     "surge-confirm-r": _surge_confirm,
     "base": _base,
