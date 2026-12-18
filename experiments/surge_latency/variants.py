@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import itertools
 import math
 import statistics
 from collections.abc import Callable
@@ -245,7 +246,71 @@ def _flow_floor(floor: float) -> Callable[[], None]:
     return install
 
 
+def relative_noise(series: Series) -> float | None:
+    # 1 点ごとの揺れの大きさを平均で割る。隣り合う点の差の MAD から推定するので、
+    # 傾きに引きずられない。流量と停滞を同じ倍率で変えても値は変わらない
+    values = [v for _, v in series]
+    mean = statistics.mean(values)
+    if mean <= triggers.EPSILON_FLOW or len(values) < 4:
+        return None
+    diffs = [b - a for a, b in itertools.pairwise(values)]
+    center = statistics.median(diffs)
+    mad = statistics.median(abs(d - center) for d in diffs)
+    return 1.4826 * mad / math.sqrt(2.0) / mean
+
+
+def _noise_gate(limit: float) -> Callable[[], None]:
+    # 新しい設定値の案: 揺れの大きさが limit を超える窓では急増を判定しない
+    def install() -> None:
+        def gated(series: Series) -> float | None:
+            noise = relative_noise(series)
+            return None if noise is None or noise > limit else _slope(series)
+
+        triggers._slope_percent_per_min = gated
+
+    return install
+
+
+_SHARE: dict[int, float] = {}
+
+
+def _share_gate(floor: float) -> Callable[[], None]:
+    # 新しい設定値の案: 会場で平均流量が最も多い辺に対する比が floor に満たない辺は
+    # 急増を判定しない。全辺に共通の倍率では比が変わらない
+    def install() -> None:
+        assess = handler.assess_elements
+
+        def assess_with_share(*args, **kwargs):
+            states = assess(*args, **kwargs)
+            means = {
+                edge: statistics.mean(v for _, v in state.line)
+                for edge, state in states.items()
+                if state.line
+            }
+            top = max(means.values(), default=0.0)
+            _SHARE.clear()
+            for edge, state in states.items():
+                if edge in means and top > 0.0:
+                    _SHARE[id(state.line)] = means[edge] / top
+            return states
+
+        handler.assess_elements = assess_with_share
+        triggers._slope_percent_per_min = lambda series: (
+            None if _SHARE.get(id(series), 1.0) < floor else _slope(series)
+        )
+
+    return install
+
+
 VARIANTS: dict[str, Callable[[], None]] = {
+    "noise-gate-0.6": _noise_gate(0.6),
+    "noise-gate-0.7": _noise_gate(0.7),
+    "noise-gate-0.8": _noise_gate(0.8),
+    "noise-gate-0.9": _noise_gate(0.9),
+    "noise-gate-1.0": _noise_gate(1.0),
+    "share-gate-0.25": _share_gate(0.25),
+    "share-gate-0.35": _share_gate(0.35),
+    "share-gate-0.5": _share_gate(0.5),
     "flow-floor-2": _flow_floor(2.0),
     "flow-floor-3": _flow_floor(3.0),
     "surge-hold-1": _surge_hold(1.0),
