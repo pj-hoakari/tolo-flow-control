@@ -2,11 +2,13 @@ from __future__ import annotations
 
 import itertools
 import math
+import random
 import statistics
 from collections.abc import Callable
 from dataclasses import replace
 from datetime import timedelta
 
+from devtools.timeline import runner
 from devtools.timeline.observation import default_flow_config
 from flow_control.detection import triggers
 from flow_control.domain.element_state import BaselineSource, Series
@@ -302,6 +304,39 @@ def _share_gate(floor: float) -> Callable[[], None]:
     return install
 
 
+def _gained_count(count: int, gain: float, rng: random.Random) -> int:
+    # 観測点のゲイン: 1 人を gain 回数える。1 未満なら取りこぼし（二項）、
+    # 1 を超えれば一部を二重に数える。期待値は count × gain
+    whole = int(gain)
+    extra = gain - whole
+    return whole * count + sum(rng.random() < extra for _ in range(count))
+
+
+def _with_gain(gain: float, inner: Callable[[], None]) -> Callable[[], None]:
+    # 検証用: すべての観測点のライン通過とエリア内検知人数に同じゲインを掛ける。
+    # 同じ観測点の 2 つの量はゲインがほぼ等しい（要件 v0 §2.3.2）ので同じ値にする
+    def install() -> None:
+        inner()
+        measure = runner._measure
+
+        def measure_with_gain(spec, *args, **kwargs):
+            m = measure(spec, *args, **kwargs)
+            rng = random.Random(f"{spec.seed}|gain|{m.point_id}|{m.end_us}")
+            return replace(
+                m,
+                count_in=_gained_count(m.count_in, gain, rng),
+                count_out=_gained_count(m.count_out, gain, rng),
+                detected=m.detected * gain,
+            )
+
+        runner._measure = measure_with_gain
+
+    return install
+
+
+GAINS = (0.5, 0.6, 0.8, 1.0, 1.25, 1.5, 2.0)
+
+
 VARIANTS: dict[str, Callable[[], None]] = {
     "noise-gate-0.6": _noise_gate(0.6),
     "noise-gate-0.7": _noise_gate(0.7),
@@ -334,3 +369,10 @@ VARIANTS: dict[str, Callable[[], None]] = {
     "residual-floor": _residual_floor,
     "residual-floor-resolution": _residual_floor_resolution,
 }
+VARIANTS.update(
+    {
+        f"{name}@g{gain}": _with_gain(gain, VARIANTS[name])
+        for name in ("base", "flow-floor-3")
+        for gain in GAINS
+    }
+)
