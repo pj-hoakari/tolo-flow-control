@@ -60,6 +60,9 @@ def _recording_detect(graph, observations, element_states, previous_state, serve
         zero = line is not None and statistics.mean(v for _, v in line) <= triggers.EPSILON_FLOW
         surge = None if line is None or zero else triggers._slope_percent_per_min(line)
         basis = state.stagnation_basis()
+        if basis is not None and basis.baseline <= 0.0:
+            # 基準停滞量 0 は判定不能（ADR-0168）
+            basis = None
         stag = None
         if basis is not None:
             carried = triggers._unexpired_watch(
@@ -76,7 +79,6 @@ def _recording_detect(graph, observations, element_states, previous_state, serve
                 ),
                 config.high_stagnation_duration_min,
                 server_time,
-                config.epsilon_0,
             )
         _rows.append(
             Row(

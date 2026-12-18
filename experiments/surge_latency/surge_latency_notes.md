@@ -177,6 +177,83 @@ P2 を満たすには誤った発火を 0 にする必要がある。
 このため、急増の定式は変えず、下限を入れるかどうかと、入れるならどの形と強さにするかをユーザーの判断に残す。
 判断の材料は上の表である。たとえば `poisson-floor` を入れると、`e_j1_j2` の誤った発火の回は 7/20 から 3/20 になり、立ち止まりのある場面の最初の発火は約 1 分遅れ、3 倍の段差の見逃しは 7/20 から 11/20 に増える。
 
+## 観測分解能だけ前の窓で確かめる（2026-12-17）
+
+develop 786972b（ADR-0168 の修正を含む）で timeline の 74 件・588 回を回し直した。
+C1 3/3、C2 13/15、C3 15/15、C4 74/74、C5 4/4 で、2026-12-16 の記録（c2b48bd）と誤発火、遅れ、見逃し、再発火の間隔、判定の理由の割合がすべて一致した。
+C2 の違反は同じ 2 件で、`venue-standing-j1j2-steady-low-p10` の seed 2（36.0 分）と、その `-k4-aligned` の seed 2（36.0 分と 96.0 分）である。
+
+`venue-standing-j1j2-steady-low-p10` の seed 2 では、立ち止まりが 31 分に始まり、停滞警戒は 36.0 分に成立した。
+`e_j1_j2` の急増の値は 35.0 分に 3.79%/分、35.5 分に 5.94%/分、36.0 分に 5.28%/分で、閾値 5%/分を 2 サイクルだけ超えた瞬間に停滞警戒の成立と重なった。
+揺れだけで急増が成り立つ区間は 1〜5 サイクルの短いものが多い（seed 0〜4 で長さ 1 が 3 回、2 が 4 回、3〜5 が各 1 回、14 が 1 回）。
+
+そこで、急増の値を観測分解能 r だけ前の窓でも確かめる案（`surge-confirm-r`）を試した。
+
+$$
+r_e = \min\bigl(s(\text{直近 } 30 + r \text{ 分}),\ s(t_\text{now} - r \text{ までの点})\bigr)
+$$
+
+- $s$ は現行の傾き ÷ 平均（数理 v0 §9.1）である。今の窓は $30 + r$ 分なので、$r$ 分前までの点はちょうど 30 分の窓になる。
+- $r$ は辺の観測分解能（`time_resolution_s`、venue では 1 分）で、新しい設定値はない。前のサイクルの値を持ち越さないので、状態（`ArcWatchState`）も変わらない。
+- 実験では $r$ を 1 分に固定した。
+
+あわせて、この案と `residual-floor-resolution` を重ねた案（`surge-confirm-r+residual-floor-resolution`）も試した。
+
+各 20 回（端末 4 台は各 10 回。`results/confirm.md`、`results/confirm-combo.md`、`results/confirm-k4.md`）。遅れは発火した回の中央値（分）。
+
+| 場面 | `base` | `surge-confirm-r` | `residual-floor-resolution` | 両方を重ねた案 |
+| --- | --- | --- | --- | --- |
+| 誤った発火：`e_j1_j2` に立ち止まり、端末 1 台 | 7/20（8 回） | 4/20（5 回） | 2/20（2 回） | 1/20（1 回） |
+| 同、4 台がそろって報告（10 回） | 2/10（3 回） | 1/10（1 回） | - | - |
+| 同、4 台がずらして報告（10 回） | 0/10 | 0/10 | - | - |
+| 立ち止まりあり、履歴 4 時間：遅れ | 12.2 | 13.0 | 15.0 | 16.0（見逃し 1） |
+| 立ち止まりあり、履歴 0 分：遅れ | 11.8 | 12.2 | 14.5（見逃し 3） | 15.2（見逃し 4） |
+| 立ち止まりあり、4 台がずらして報告：遅れ | 12.4 | 13.1 | - | - |
+| 流量だけ 4 倍：遅れ | 13.8 | 14.0 | 15.2 | 15.5 |
+| 流量だけ 3 倍の段差：見逃し | 7/20 | 7/20 | 17/20 | 17/20 |
+
+- `surge-confirm-r` は見逃しを増やさず、立ち止まりのある場面の遅れを中央値で 0.4〜0.8 分増やした。同じ seed どうしで比べると中央値 0.5 分、最大 1.5 分遅い。
+- `surge-confirm-r` でも C2 の対象の seed 0〜4 では `-k4-aligned` の seed 2 が 36.5 分に誤って発火するので、C2 は 14/15 にとどまる。
+- 変化のないほかの場面（`venue-standing-steady-low-p10`、`venue-steady-*`、`venue-standing-steady-flow`）では、どの案でも誤った発火はなかった。
+
+### 決められないこと（続き）
+
+設定値を足さない形は、これで 3 つ（標準誤差 1 つ分の下限、r 分前の窓での確認、その両方）を試した。
+どれも人の少ない流れでの誤った発火を減らしたが 0 にはせず、減らすほど急増の成立が遅れた。
+0 にするには、急増を判定する流量の下限か、下限の係数のような新しい設定値が要ると考えられる（P7）。
+`surge-confirm-r` を入れるかどうかと、P7 を緩めて新しい設定値を足すかどうかは、ユーザーの判断に残す。
+入れるなら要件 v0 §4.1 (b).1 と数理 v0 §9.1 の急増の定義が変わるので、新しい ADR を起こす。
+
+## 流量の下限と観測点のゲイン（2026-12-18）
+
+新しい設定値の候補を `venue-standing-j1j2-steady-low-p10` の 20 回（`base` で誤った発火 8 回）で比べた（`results/new-param-*.md`）。
+誤った発火を 0 にし、遅れと見逃しを増やさなかったのは、窓の平均流量が $F$ 人/分に満たない辺で急増を判定しない案（`flow-floor-3`、$F = 3$）だけだった。
+急増が続く時間、閾値 θ の引き上げは 0 にならず、残差の標準誤差の倍率は 0 にしたが立ち止まりの場面の見逃しを増やした。
+ゲインによらない形として、揺れの大きさ（`noise-gate-*`）と、会場で最も流量の多い辺に対する比（`share-gate-*`）も試した（`results/gain-free-gates*.md`）。
+揺れの大きさは 0.6 まで強めても 2 回残り、比 0.35 は 74 件をすべて通したが `school-simultaneous-spread` の遅れの中央値を 13.0 分から 43.8 分にした。
+
+$F$ は人/分の絶対値なので、観測点のゲインが分からないという前提（ADR-0131、要件 v0 §2.3.2）と合うかを確かめた。
+揺れの相対誤差は真の流量で決まる（`experiments/burst_noise`、$c / \sqrt{\text{人/分}}$）。
+一方、下限は観測値（真の値 × ゲイン $g$）と比べるので、真の流量で見た下限は $F / g$ になる。
+
+`variants.py` の `<案>@g<ゲイン>` は、すべての観測点の通過を 1 人あたり $g$ 回数え（1 未満は二項分布で取りこぼし、1 を超える分は二重に数える）、エリア内検知人数を $g$ 倍する。
+同じ観測点の 2 つの量はゲインがほぼ等しいとみなす（要件 v0 §2.3.2）。
+`narrow_surge.py` は、`e_j1_j2` の流量が 15 分で 4 倍になり、同じ辺で人が立ち止まる場面を、検証のためだけに作る（カタログには入れない）。
+各 10 回（`results/gain-venue.md`、`results/gain-school.md`、`results/gain-narrow-surge.md`）。
+
+| 場面 | `base` | $F=3$, $g=0.6$ | $g=0.8$ | $g=1$ | $g=1.5$ | $g=2$ |
+| --- | --- | --- | --- | --- | --- | --- |
+| 誤った発火：`e_j1_j2` に立ち止まり、人の少ない流れ（周期 10 秒） | 2〜3 回（どの $g$ でも） | 0 | 0 | 0 | 1 | 2 |
+| 細い通路の急増（毎分約 1.7 人 → 6.7 人、周期 10 秒）：遅れ・見逃し | 9.8〜11.8 分・0/10 | 25.2 分・4/10 | 19.0 分・3/10 | 16.0 分・1/10 | 10.0 分・0/10 | - |
+| 同、周期 5 秒 | 10.0〜11.8 分・0/10 | 25.2 分・4/10 | 20.0 分・1/10 | 16.0 分・0/10 | 11.0 分・0/10 | - |
+| 細い通路の急増（毎分 4 人 → 16 人） | 10.8〜12.2 分・0/10 | 11.0 分・0/10（`base` は 10.8 分） | `base` と同じ | 同じ | 同じ | - |
+| `venue-persist-plateau`、`venue-surge-ramp4`、school の 4 場面 | - | `base` と同じ | 同じ | 同じ | 同じ | 同じ（venue のみ） |
+
+- $F = 3$ の効き目はゲインで両向きに変わる。ゲインが大きい観測点（$g \geq 1.5$）では揺れによる誤った発火が戻り、小さい観測点（$g \leq 0.8$）では細い通路の本物の急増を 1〜4 割見逃し、発火しても 8〜14 分遅れる。
+- $g = 1$ でも、細い通路の本物の急増を 4 分ほど遅らせ、周期 10 秒では 10 回中 1 回見逃した。74 件のカタログには、人の少ない辺で本当に急増する場面がないので、これまでの結果に出なかった。
+- ゲインを 0.6〜1.5 倍の範囲（ADR-0131 の検証の範囲）で動かすと、1 つの $F$ で誤った発火を 0 にしつつ見逃しを増やさない値はない。$g = 1.5$ で止めるには $F$ を上げる必要があり、そうすると $g = 0.6$ で止まる真の流量はさらに上がる。
+- 急増の閾値 5%/分は、毎分 5、18、90 人の流れで確かめた値である（ADR-0133）。誤った発火が出る `e_j1_j2`（毎分約 1.7 人）は、その範囲より少ない。
+
 ## 前提と限界
 
 - 停滞プロキシは帯の中の歩行者（30 秒の通過数 × 5 m ÷ 1.2 m/s）と、シナリオで与えた立ち止まりの和である。ランナーには容量がなく、混雑から立ち止まりが生まれる因果はない。流量だけの場面では停滞警戒が流量の検出をもう 1 つ重ねただけになるので、立ち止まりのある場面と分けて読む。
@@ -194,7 +271,12 @@ uv run python experiments/surge_latency/selfcheck.py
 uv run python experiments/surge_latency/study.py --out experiments/surge_latency/results/study
 uv run python experiments/surge_latency/study.py --clean --out experiments/surge_latency/results/clean
 uv run python experiments/surge_latency/study.py --variants base,poisson-floor,poisson-floor-2se,residual-floor --out experiments/surge_latency/results/noise-floor
+uv run python experiments/surge_latency/study.py --variants base,surge-confirm-r --out experiments/surge_latency/results/confirm
+uv run python experiments/surge_latency/study.py --variants base,residual-floor-resolution,surge-confirm-r,surge-confirm-r+residual-floor-resolution --scenarios venue-standing-j1j2-steady-low-p10,venue-persist-plateau,venue-persist-plateau-hist0,venue-surge-ramp4,venue-surge-step3,venue-steady-low-p10,venue-standing-steady-low-p10 --out experiments/surge_latency/results/confirm-combo
+uv run python experiments/surge_latency/study.py --variants base,surge-confirm-r --scenarios venue-standing-j1j2-steady-low-p10-k4,venue-standing-j1j2-steady-low-p10-k4-aligned,venue-persist-plateau-k4,venue-persist-plateau-k4-aligned --seeds 10 --out experiments/surge_latency/results/confirm-k4
 uv run python experiments/surge_latency/study.py --variants base,poisson-floor,residual-floor-resolution --scenarios venue-standing-j1j2-steady-low-p10,venue-standing-j1j2-steady-low-p10-k4,venue-standing-j1j2-steady-low-p10-k4-aligned,venue-persist-plateau,venue-persist-plateau-k4,venue-persist-plateau-k4-aligned,venue-surge-step3,venue-surge-ramp4,venue-persist-plateau-hist0,venue-standing-steady-low-p10 --out experiments/surge_latency/results/noise-floor-k4
+uv run python experiments/surge_latency/study.py --variants base,flow-floor-3,base@g0.6,flow-floor-3@g0.6,base@g0.8,flow-floor-3@g0.8,base@g1.25,flow-floor-3@g1.25,base@g1.5,flow-floor-3@g1.5,base@g2.0,flow-floor-3@g2.0 --scenarios venue-standing-j1j2-steady-low-p10,venue-persist-plateau,venue-surge-ramp4 --seeds 10 --out experiments/surge_latency/results/gain-venue
+uv run python experiments/surge_latency/narrow_surge.py
 ```
 
 | ファイル | 内容 |
@@ -202,6 +284,7 @@ uv run python experiments/surge_latency/study.py --variants base,poisson-floor,r
 | `_probe.py` | Detection の呼び出しを包み、サイクルと辺ごとに急増の値、(a).1、(a).2、計時の始まり、成立、発火を記録する |
 | `variants.py` | 定式と下限の案。`flow_control` の関数を差し替える |
 | `study.py` | 定式 × 場面 × seed を並列に回し、`results/study.md`（揺れあり、20 回）と `results/clean.md`（揺れなし、1 回）を書く。1 回ごとの結果を `_devout/surge_latency/` に置き、あれば読み直す |
+| `narrow_surge.py` | 細い通路で本当に急増する検証用の場面を足し、`base` と `flow-floor-3` をゲインごとに回して `results/gain-narrow-surge.md` を書く |
 | `selfcheck.py` | `surge-recent` の式が指数的な増加で増加率を返すこと、段差と流量 0 と点の足りない窓の扱いを確かめる |
 
 10 コアの機械で、ほかの処理と並行して 30 分ほどかかった。
