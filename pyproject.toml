@@ -16,6 +16,7 @@ dependencies = [
 [dependency-groups]
 dev = [
     "basedpyright>=1.39.7",
+    "hypothesis>=6.173.3",
     "pytest>=8.0",
     # 配分 LP の構築で pandas を使うため型スタブを入れる（型検査のみで利用）
     "pandas-stubs>=2.0",

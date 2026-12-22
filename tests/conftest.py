@@ -19,6 +19,7 @@ Detection は「組合せ発火（AND）」モデルである。あるアーク�
 from datetime import UTC, datetime, timedelta
 
 import pytest
+from hypothesis import HealthCheck, settings
 
 from flow_control.detection.config import ResolvedConfig
 from flow_control.detection.state import ArcWatchState, DetectionState
@@ -37,6 +38,15 @@ from flow_control.domain import (
 )
 from flow_control.domain.history import ArcHistoryStat, ArcWindowSeries, HistoryDigest
 from flow_control.domain.observations import ArcScalarFlow, ArcStagnation, Observations
+
+settings.register_profile(
+    "deterministic",
+    derandomize=True,
+    database=None,
+    deadline=None,
+    suppress_health_check=[HealthCheck.too_slow],
+)
+settings.load_profile("deterministic")
 
 # 停滞量移動平均の平均は時刻に依存しないため固定タイムスタンプで表現する
 _STAGNATION_SAMPLE_TS = datetime(2026, 1, 1, tzinfo=UTC)
