@@ -30,7 +30,7 @@ DangerFlagToggledByOperator／ScheduleEventRegistered／CongestionManuallyReport
 
 RouteDirectionSetByOperator（スタッフが採ったルートの向き）は観測の ManualInterventionService.SetRouteDirection が受け付けて保存し、`events` ではなく、`OptimizeRequest.graph` のエッジの現在の向き（`current_direction`）として渡す（ADR-0170）
 
-容量ヒント（`Edge.capacity_hint`）は、方向変更可のルートにだけ観測が入れる。値はグラフで入れた値、危険フラグを立てた時点の流量の最小、イベントで最初に得た流量の自己 P90 の 2 倍の順に観測が決める（ADR-0172）
+容量ヒント（`Edge.capacity_hint`）は、方向変更可かどうかによらず観測が入れる。値はグラフで入れた値、危険フラグを立てた時点の流量の最小の順に観測が決め、どちらもないときは、方向変更可のルートではイベントで最初に得た流量の自己 P90 の 2 倍、方向変更可でないルートでは停滞警戒の条件が成り立っていたサイクルの通過量から求めた値とする。方向変更可（`Edge.direction_changeable`）はグラフのルートの方向変更可を写し、一方通行化と解除の候補を決める（ADR-0172、ADR-0178）
 
 通行制限の提案（機能2）は、観測設定値で有効にしたイベントでだけ使う。観測は `config.restriction_proposal_enabled` を true、`config.tau_danger_threshold` を 1.5 とし、`history_digest.window_series` に `directional_flow_samples` を入れる（ADR-0173）
 
