@@ -224,6 +224,7 @@ R1: 混んだルートの重要度を下げ、代わりのルートへ流れを�
 | `school-north-stair-peak` | 6 階へ集まる流れで混んだ北階段（3〜4 階）から、ほかの縦の経路へ移す | 判定 TRIGGERED、重要度 e_south_stairs_f3_4 > e_north_stairs_f3_4 | 最も重要度が高いのは観測点のないエレベーター（1.0）。school の容量のヒントはエレベーターが 36、階段が 22 |
 | `school-south-stair-peak` | 北階段が下り専用の時間帯に、混んだ南階段（2〜3 階）から移す | 判定 TRIGGERED、重要度 e_north_stairs_f2_3 > e_south_stairs_f2_3 | 最も重要度が高いのは観測点のないエレベーター（1.0）。school の容量のヒントはエレベーターが 36、階段が 22 |
 | `school-north-stair-maintenance` | 保守で容量の下がった北階段（4〜5 階）を避ける | 判定 TRIGGERED、重要度 e_south_stairs_f4_5 > e_north_stairs_f4_5 | 最も重要度が高いのは観測点のないエレベーター（1.0）。school の容量のヒントはエレベーターが 36、階段が 22 |
+| `school-elevator-queue` | 6 階へ向かう人で 1 階のエレベーターの乗り口に列が伸びると、階段で 6 階まで上る流れを配分する | 判定 TRIGGERED、根拠に HighStagnationEvidence、SurgeEvidence、起点に e_vertical_elevator_f1_2、流れを配分 e_north_stairs_f5_6、e_south_stairs_f5_6 | エレベーターの容量のヒントを仮に 12 に下げた school。36 のままでは配分が階段へ動かない |
 | `grid-gate-entry-surge` | 四隅に入退出点を持つ中規模の会場で、入口の先のルートが混むと並行するルートへ流れを移す | 判定 TRIGGERED、起点に e0、モード OPEN、重要度 e1 > e0 |  |
 | `venue-egress-hall-surge` | 退場がホールの出口側のルートに集中すると、反対側へ回るルートに流れを配分する | 判定 TRIGGERED、起点に e_hallA_j2、モード OPEN、流れを配分 e_j1_hallA、e_j1_j2 |  |
 
@@ -350,7 +351,7 @@ timeline（計測のみ、14 件）: `venue-worsen-k1-per-report`、`venue-worse
 
 | 出力 | 値 | 合否の基準で検査するシナリオ | シナリオのない理由 |
 | --- | --- | --- | --- |
-| 判定 | TRIGGERED | `single-route-surge`、`multi-route-surge`、`surge-fourfold-ramp-at-threshold-5`、`puncture-scalar-corridor`、`danger-flag-edge`、`danger-flag-node`、`expo-danger-hall`、`queue-burst-fire`、`open-mode`、`closed-mode`、`expo-single-hall-surge`、`expo-multi-hall-surge`、`expo-oneway-unobserved`、`station-transfer-peak`、`crossing-detour`、`crossing-oneway`、`expo-approach-capacity`、`station-platform-closure`、`festival-gate-split`、`school-north-stair-peak`、`school-south-stair-peak`、`school-north-stair-maintenance`、`grid-gate-entry-surge`、`venue-egress-hall-surge`、`venue-hall-counterflow-convert`、`venue-hall-oneway-release`、`expo-gate-overcrowded`、`expo-incident-resume`、`restriction-undrainable`、`museum-special-exhibit-limit`、`infeasible-fallback`、`stress-design-limit`、`observation-with-history` |  |
+| 判定 | TRIGGERED | `single-route-surge`、`multi-route-surge`、`surge-fourfold-ramp-at-threshold-5`、`puncture-scalar-corridor`、`danger-flag-edge`、`danger-flag-node`、`expo-danger-hall`、`queue-burst-fire`、`open-mode`、`closed-mode`、`expo-single-hall-surge`、`expo-multi-hall-surge`、`expo-oneway-unobserved`、`station-transfer-peak`、`crossing-detour`、`crossing-oneway`、`expo-approach-capacity`、`station-platform-closure`、`festival-gate-split`、`school-north-stair-peak`、`school-south-stair-peak`、`school-north-stair-maintenance`、`school-elevator-queue`、`grid-gate-entry-surge`、`venue-egress-hall-surge`、`venue-hall-counterflow-convert`、`venue-hall-oneway-release`、`expo-gate-overcrowded`、`expo-incident-resume`、`restriction-undrainable`、`museum-special-exhibit-limit`、`infeasible-fallback`、`stress-design-limit`、`observation-with-history` |  |
 | 判定 | NO_TRIGGER | `normal-no-trigger`、`high-stagnation`、`surge-fourfold-ramp-at-threshold-10`、`venue-hall-oneway-keep`、`observation-as-sent` |  |
 | 判定 | QUEUED | `cooldown-queued` |  |
 | 判定 | SKIPPED_COOLDOWN | `cooldown-skip` |  |
@@ -378,7 +379,7 @@ timeline（計測のみ、14 件）: `venue-worsen-k1-per-report`、`venue-worse
 | 水準 | 合否の基準で検査する単発シナリオ | timeline（計測のみ） | 単発シナリオのない理由 |
 | --- | --- | --- | --- |
 | 平常 | `normal-no-trigger`、`cooldown-skip` | 15 |  |
-| 入場の集中 | `single-route-surge`、`surge-fourfold-ramp-at-threshold-5`、`surge-fourfold-ramp-at-threshold-10`、`cooldown-queued`、`open-mode`、`expo-oneway-unobserved`、`festival-gate-split`、`grid-gate-entry-surge`、`venue-hall-counterflow-convert`、`stress-design-limit`、`observation-as-sent`、`observation-with-history` |  |  |
+| 入場の集中 | `single-route-surge`、`surge-fourfold-ramp-at-threshold-5`、`surge-fourfold-ramp-at-threshold-10`、`cooldown-queued`、`open-mode`、`expo-oneway-unobserved`、`festival-gate-split`、`school-elevator-queue`、`grid-gate-entry-surge`、`venue-hall-counterflow-convert`、`stress-design-limit`、`observation-as-sent`、`observation-with-history` |  |  |
 | 退場の集中 | `venue-egress-hall-surge` |  |  |
 | 場内の移動の集中（人気の展示、乗換） | `multi-route-surge`、`puncture-scalar-corridor`、`queue-burst-fire`、`closed-mode`、`expo-single-hall-surge`、`expo-multi-hall-surge`、`station-transfer-peak`、`crossing-detour`、`crossing-oneway`、`school-north-stair-peak`、`school-south-stair-peak` | 59 |  |
 | 待ち列と滞留 | `high-stagnation`、`restriction-undrainable`、`museum-special-exhibit-limit` | 58 |  |
@@ -395,7 +396,7 @@ timeline（計測のみ、14 件）: `venue-worsen-k1-per-report`、`venue-worse
 | --- | --- | --- | --- |
 | 小（ノード 7 以下） | `single-route-surge`、`multi-route-surge`、`surge-fourfold-ramp-at-threshold-5`、`puncture-scalar-corridor`、`danger-flag-edge`、`danger-flag-node`、`expo-danger-hall`、`queue-burst-fire`、`open-mode`、`closed-mode`、`expo-single-hall-surge`、`expo-multi-hall-surge`、`expo-oneway-unobserved`、`station-transfer-peak`、`crossing-detour`、`crossing-oneway`、`expo-approach-capacity`、`station-platform-closure`、`festival-gate-split`、`venue-egress-hall-surge`、`venue-hall-counterflow-convert`、`venue-hall-oneway-release`、`expo-gate-overcrowded`、`expo-incident-resume`、`restriction-undrainable`、`museum-special-exhibit-limit`、`infeasible-fallback`、`observation-with-history` | 67 |  |
 | 中（ノード 8〜14） | `grid-gate-entry-surge` |  |  |
-| 大（ノード 15〜20、エッジ 100 以下） | `school-north-stair-peak`、`school-south-stair-peak`、`school-north-stair-maintenance`、`stress-design-limit` | 7 |  |
+| 大（ノード 15〜20、エッジ 100 以下） | `school-north-stair-peak`、`school-south-stair-peak`、`school-north-stair-maintenance`、`school-elevator-queue`、`stress-design-limit` | 7 |  |
 | 上限超過（ノード 21 以上かエッジ 101 以上） |  |  | 単体テスト tests/service/test_handler.py（error_size_exceeded） |
 
 #### 会場の構造
@@ -404,11 +405,11 @@ timeline（計測のみ、14 件）: `venue-worsen-k1-per-report`、`venue-worse
 | --- | --- | --- | --- |
 | 一本道 | `open-mode`、`infeasible-fallback` |  |  |
 | 分岐 | `single-route-surge`、`multi-route-surge`、`surge-fourfold-ramp-at-threshold-5`、`puncture-scalar-corridor`、`danger-flag-edge`、`danger-flag-node`、`expo-danger-hall`、`queue-burst-fire`、`expo-single-hall-surge`、`expo-multi-hall-surge`、`expo-oneway-unobserved`、`expo-approach-capacity`、`festival-gate-split`、`venue-egress-hall-surge`、`venue-hall-counterflow-convert`、`expo-gate-overcrowded`、`expo-incident-resume`、`restriction-undrainable`、`museum-special-exhibit-limit`、`observation-with-history` | 65 |  |
-| 並行する経路 | `single-route-surge`、`multi-route-surge`、`surge-fourfold-ramp-at-threshold-5`、`puncture-scalar-corridor`、`danger-flag-edge`、`danger-flag-node`、`queue-burst-fire`、`station-transfer-peak`、`crossing-detour`、`crossing-oneway`、`station-platform-closure`、`school-north-stair-peak`、`school-south-stair-peak`、`school-north-stair-maintenance`、`grid-gate-entry-surge`、`venue-egress-hall-surge`、`venue-hall-counterflow-convert`、`venue-hall-oneway-release`、`observation-with-history` | 72 |  |
+| 並行する経路 | `single-route-surge`、`multi-route-surge`、`surge-fourfold-ramp-at-threshold-5`、`puncture-scalar-corridor`、`danger-flag-edge`、`danger-flag-node`、`queue-burst-fire`、`station-transfer-peak`、`crossing-detour`、`crossing-oneway`、`station-platform-closure`、`school-north-stair-peak`、`school-south-stair-peak`、`school-north-stair-maintenance`、`school-elevator-queue`、`grid-gate-entry-surge`、`venue-egress-hall-surge`、`venue-hall-counterflow-convert`、`venue-hall-oneway-release`、`observation-with-history` | 72 |  |
 | 入退出点のない環状（Closed） | `closed-mode` | 2 |  |
 | 一方通行 | `expo-danger-hall`、`expo-single-hall-surge`、`expo-multi-hall-surge`、`expo-oneway-unobserved`、`crossing-oneway`、`expo-approach-capacity`、`venue-hall-oneway-release`、`expo-gate-overcrowded`、`expo-incident-resume`、`infeasible-fallback` |  |  |
 | 袋小路 | `restriction-undrainable`、`museum-special-exhibit-limit` |  |  |
-| 多層（階段とエレベーター） | `station-platform-closure`、`school-north-stair-peak`、`school-south-stair-peak`、`school-north-stair-maintenance` | 7 |  |
+| 多層（階段とエレベーター） | `station-platform-closure`、`school-north-stair-peak`、`school-south-stair-peak`、`school-north-stair-maintenance`、`school-elevator-queue` | 7 |  |
 | 可変通路 |  |  | 対象外。方向の変更は両通行のルートの一方通行化と解除だけで、向きを反転する可変通路は扱わない（ADR-0170） |
 | 複数の入退出点 | `station-transfer-peak`、`grid-gate-entry-surge`、`stress-design-limit` |  |  |
 | 密なグラフ | `stress-design-limit` |  |  |
@@ -417,7 +418,7 @@ timeline（計測のみ、14 件）: `venue-worsen-k1-per-report`、`venue-worse
 
 | 水準 | 合否の基準で検査する単発シナリオ | timeline（計測のみ） | 単発シナリオのない理由 |
 | --- | --- | --- | --- |
-| 方向別の流量を測るルート | `single-route-surge`、`multi-route-surge`、`surge-fourfold-ramp-at-threshold-5`、`danger-flag-edge`、`open-mode`、`closed-mode`、`expo-single-hall-surge`、`expo-multi-hall-surge`、`expo-oneway-unobserved`、`station-transfer-peak`、`crossing-detour`、`crossing-oneway`、`expo-approach-capacity`、`station-platform-closure`、`festival-gate-split`、`school-north-stair-peak`、`school-south-stair-peak`、`school-north-stair-maintenance`、`grid-gate-entry-surge`、`venue-egress-hall-surge`、`venue-hall-counterflow-convert`、`restriction-undrainable`、`museum-special-exhibit-limit`、`observation-with-history` | 74 |  |
+| 方向別の流量を測るルート | `single-route-surge`、`multi-route-surge`、`surge-fourfold-ramp-at-threshold-5`、`danger-flag-edge`、`open-mode`、`closed-mode`、`expo-single-hall-surge`、`expo-multi-hall-surge`、`expo-oneway-unobserved`、`station-transfer-peak`、`crossing-detour`、`crossing-oneway`、`expo-approach-capacity`、`station-platform-closure`、`festival-gate-split`、`school-north-stair-peak`、`school-south-stair-peak`、`school-north-stair-maintenance`、`school-elevator-queue`、`grid-gate-entry-surge`、`venue-egress-hall-surge`、`venue-hall-counterflow-convert`、`restriction-undrainable`、`museum-special-exhibit-limit`、`observation-with-history` | 74 |  |
 | 方向を測らないルート（SCALAR） | `puncture-scalar-corridor`、`venue-egress-hall-surge` |  |  |
 | 停滞だけを測り、ライン通過を測らないルート | `high-stagnation` |  |  |
 | 観測点のないルート | `expo-single-hall-surge`、`station-transfer-peak`、`expo-approach-capacity` |  |  |
@@ -431,7 +432,7 @@ timeline（計測のみ、14 件）: `venue-worsen-k1-per-report`、`venue-worse
 
 | 水準 | 合否の基準で検査する単発シナリオ | timeline（計測のみ） | 単発シナリオのない理由 |
 | --- | --- | --- | --- |
-| 1 サイクル（単発） | `single-route-surge`、`multi-route-surge`、`normal-no-trigger`、`high-stagnation`、`surge-fourfold-ramp-at-threshold-5`、`surge-fourfold-ramp-at-threshold-10`、`puncture-scalar-corridor`、`danger-flag-edge`、`danger-flag-node`、`expo-danger-hall`、`cooldown-skip`、`cooldown-queued`、`queue-burst-fire`、`warmup-skip`、`open-mode`、`closed-mode`、`expo-single-hall-surge`、`expo-multi-hall-surge`、`expo-oneway-unobserved`、`station-transfer-peak`、`crossing-detour`、`crossing-oneway`、`expo-approach-capacity`、`station-platform-closure`、`festival-gate-split`、`school-north-stair-peak`、`school-south-stair-peak`、`school-north-stair-maintenance`、`grid-gate-entry-surge`、`venue-egress-hall-surge`、`venue-hall-counterflow-convert`、`venue-hall-oneway-release`、`venue-hall-oneway-keep`、`expo-gate-overcrowded`、`expo-incident-resume`、`restriction-undrainable`、`museum-special-exhibit-limit`、`infeasible-fallback`、`stress-design-limit`、`observation-as-sent`、`observation-with-history` |  |  |
+| 1 サイクル（単発） | `single-route-surge`、`multi-route-surge`、`normal-no-trigger`、`high-stagnation`、`surge-fourfold-ramp-at-threshold-5`、`surge-fourfold-ramp-at-threshold-10`、`puncture-scalar-corridor`、`danger-flag-edge`、`danger-flag-node`、`expo-danger-hall`、`cooldown-skip`、`cooldown-queued`、`queue-burst-fire`、`warmup-skip`、`open-mode`、`closed-mode`、`expo-single-hall-surge`、`expo-multi-hall-surge`、`expo-oneway-unobserved`、`station-transfer-peak`、`crossing-detour`、`crossing-oneway`、`expo-approach-capacity`、`station-platform-closure`、`festival-gate-split`、`school-north-stair-peak`、`school-south-stair-peak`、`school-north-stair-maintenance`、`school-elevator-queue`、`grid-gate-entry-surge`、`venue-egress-hall-surge`、`venue-hall-counterflow-convert`、`venue-hall-oneway-release`、`venue-hall-oneway-keep`、`expo-gate-overcrowded`、`expo-incident-resume`、`restriction-undrainable`、`museum-special-exhibit-limit`、`infeasible-fallback`、`stress-design-limit`、`observation-as-sent`、`observation-with-history` |  |  |
 | 段差 |  | 3 | timeline で計測だけしている（水準ごとの合否の基準はない） |
 | 一定の速さで増える |  | 25 | timeline で計測だけしている（水準ごとの合否の基準はない） |
 | ゆっくり増える（45 分で 4 倍） |  | 1 | timeline で計測だけしている（水準ごとの合否の基準はない） |

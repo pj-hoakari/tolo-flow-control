@@ -539,6 +539,19 @@ ENTRIES: dict[str, Entry] = {
         _e(verdict="TRIGGERED", prefers=(("e_south_stairs_f4_5", "e_north_stairs_f4_5"),)),
         note=SCHOOL_NOTE,
     ),
+    "school-elevator-queue": Entry(
+        "R1",
+        "6 階へ向かう人で 1 階のエレベーターの乗り口に列が伸びると、階段で 6 階まで上る流れを配分する",
+        "entry_peak",
+        ("multilevel", "parallel"),
+        _e(
+            verdict="TRIGGERED",
+            evidence=SURGE_AND_STAGNATION,
+            triggered={"e_vertical_elevator_f1_2"},
+            uses={"e_north_stairs_f5_6", "e_south_stairs_f5_6"},
+        ),
+        note="エレベーターの容量のヒントを仮に 12 に下げた school。36 のままでは配分が階段へ動かない",
+    ),
     "grid-gate-entry-surge": Entry(
         "R1",
         "四隅に入退出点を持つ中規模の会場で、入口の先のルートが混むと並行するルートへ流れを移す",
