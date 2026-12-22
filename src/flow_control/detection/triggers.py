@@ -549,6 +549,7 @@ def one_way_review_edges(
         for edge in graph.enabled_edges()
         if edge.direction_constraint is DirectionConstraint.BIDIRECTIONAL_PRIOR
         and edge.current_direction is not CurrentDirection.BIDIRECTIONAL
+        and edge.may_change_direction()
         and edge.capacity_hint is not None
         and edge.edge_id not in watched_edges
         and not state.is_in_warmup(f"edge:{edge.edge_id.value}", server_time)

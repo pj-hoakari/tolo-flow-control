@@ -65,6 +65,12 @@ def _timestamp(value: datetime) -> Timestamp:
     return stamp
 
 
+def _with_direction_changeable(edge: pb.Edge, changeable: bool | None) -> pb.Edge:
+    if changeable is not None:
+        edge.direction_changeable = changeable
+    return edge
+
+
 def _graph(graph: Graph) -> pb.Graph:
     resolution = int(WINDOW.total_seconds())
     return pb.Graph(
@@ -80,17 +86,20 @@ def _graph(graph: Graph) -> pb.Graph:
             for node in graph.nodes
         ],
         edges=[
-            pb.Edge(
-                edge_id=edge.edge_id.value,
-                endpoint_a=edge.endpoint_a.value,
-                endpoint_b=edge.endpoint_b.value,
-                direction_constraint=pb.DIRECTION_CONSTRAINT_BIDIRECTIONAL_PRIOR,
-                current_direction=pb.CURRENT_DIRECTION_BIDIRECTIONAL,
-                enabled=True,
-                observation_type=pb.OBSERVATION_TYPE_VECTOR,
-                time_resolution_s=resolution,
-                danger_flag=False,
-                capacity_hint=edge.capacity_hint,
+            _with_direction_changeable(
+                pb.Edge(
+                    edge_id=edge.edge_id.value,
+                    endpoint_a=edge.endpoint_a.value,
+                    endpoint_b=edge.endpoint_b.value,
+                    direction_constraint=pb.DIRECTION_CONSTRAINT_BIDIRECTIONAL_PRIOR,
+                    current_direction=pb.CURRENT_DIRECTION_BIDIRECTIONAL,
+                    enabled=True,
+                    observation_type=pb.OBSERVATION_TYPE_VECTOR,
+                    time_resolution_s=resolution,
+                    danger_flag=False,
+                    capacity_hint=edge.capacity_hint,
+                ),
+                edge.direction_changeable,
             )
             for edge in graph.edges
         ],

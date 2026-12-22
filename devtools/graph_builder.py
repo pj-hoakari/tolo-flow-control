@@ -107,6 +107,7 @@ class GraphBuilder:
         danger_flag: bool = False,
         danger_flow_capacity: float | None = None,
         capacity_hint: float | None = None,
+        direction_changeable: bool | None = None,
     ) -> GraphBuilder:
         self._edges.append(
             Edge(
@@ -122,6 +123,7 @@ class GraphBuilder:
                 danger_flag=danger_flag,
                 danger_flow_capacity=danger_flow_capacity,
                 capacity_hint=capacity_hint,
+                direction_changeable=direction_changeable,
             )
         )
         return self
@@ -187,6 +189,7 @@ def to_dict(built: BuiltGraph) -> dict[str, Any]:
                 "danger_flag": e.danger_flag,
                 "danger_flow_capacity": e.danger_flow_capacity,
                 "capacity_hint": e.capacity_hint,
+                "direction_changeable": e.direction_changeable,
             }
             for e in built.graph.edges
         ],
@@ -228,6 +231,7 @@ def from_dict(data: dict[str, Any]) -> BuiltGraph:
             danger_flag=bool(e.get("danger_flag", False)),
             danger_flow_capacity=e.get("danger_flow_capacity"),
             capacity_hint=e.get("capacity_hint"),
+            direction_changeable=e.get("direction_changeable"),
         )
     return builder.build()
 

@@ -85,6 +85,8 @@ message Edge {
   optional bool danger_flag = 10;
   optional double capacity_hint = 12;
   optional double danger_flow_capacity = 13;
+  // 方向変更可。一方通行化と解除の候補の条件（ADR-0178）。未設定は方向変更可として扱う
+  optional bool direction_changeable = 14;
 }
 
 message Observations {

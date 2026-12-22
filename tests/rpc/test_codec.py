@@ -103,6 +103,28 @@ def test_graph_round_trip_preserves_optional_values() -> None:
     assert codec._decode_graph(encoded) == graph
 
 
+@pytest.mark.parametrize("changeable", [True, False, None])
+def test_edge_round_trip_keeps_direction_changeable_apart_from_unset(
+    changeable: bool | None,
+) -> None:
+    edge = Edge(
+        edge_id=EdgeID("e1"),
+        endpoint_a=NodeID("n1"),
+        endpoint_b=NodeID("n2"),
+        direction_constraint=DirectionConstraint.BIDIRECTIONAL_PRIOR,
+        current_direction=CurrentDirection.BIDIRECTIONAL,
+        enabled=True,
+        observation_type=ObservationType.VECTOR,
+        capacity_hint=12.0,
+        direction_changeable=changeable,
+    )
+
+    encoded = codec._encode_edge(edge)
+
+    assert encoded.HasField("direction_changeable") is (changeable is not None)
+    assert codec._decode_edge(encoded) == edge
+
+
 def test_event_round_trip_preserves_scalar_kinds() -> None:
     event = Event(
         kind=EventKind.SCHEDULED_INFLOW,

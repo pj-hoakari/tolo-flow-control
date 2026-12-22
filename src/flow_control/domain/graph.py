@@ -73,6 +73,12 @@ class Edge:
     danger_flag: bool = False
     danger_flow_capacity: float | None = None
     capacity_hint: float | None = None
+    # 方向変更可。None は未設定（観測が欄を送らない）で、方向変更可として扱う（ADR-0178）
+    direction_changeable: bool | None = None
+
+    def may_change_direction(self) -> bool:
+        """一方通行化と解除の候補になりうるか（方向変更可で容量ヒントを持つ。ADR-0170、ADR-0178）。"""
+        return self.direction_changeable is not False and self.capacity_hint is not None
 
 
 @dataclass(frozen=True)

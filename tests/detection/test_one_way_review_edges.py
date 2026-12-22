@@ -71,6 +71,25 @@ def test_route_without_capacity_hint_is_not_reviewed(scenario) -> None:
     assert _review(scenario, graph=_with_capacity(scenario, None)) == ()
 
 
+def _with_direction_changeable(scenario, changeable):
+    edges = tuple(
+        replace(edge, direction_changeable=changeable) if edge.edge_id == HALL else edge
+        for edge in scenario.graph.edges
+    )
+    return replace(scenario.graph, edges=edges)
+
+
+def test_route_that_is_not_direction_changeable_is_not_reviewed(scenario) -> None:
+    # 容量ヒントがあっても、方向変更可でないルートは解除の候補にしない（ADR-0178）
+    assert _review(scenario, graph=_with_direction_changeable(scenario, False)) == ()
+
+
+@pytest.mark.parametrize("changeable", [True, None], ids=["changeable", "unset"])
+def test_direction_changeable_or_unset_route_is_reviewed(scenario, changeable) -> None:
+    # 未設定は、欄を送らない観測との互換のため方向変更可として扱う
+    assert _review(scenario, graph=_with_direction_changeable(scenario, changeable)) == (HALL,)
+
+
 def test_review_compares_twice_the_window_mean_flow_with_capacity(scenario) -> None:
     line = _states(scenario)[HALL].surge_line()
     assert line is not None
