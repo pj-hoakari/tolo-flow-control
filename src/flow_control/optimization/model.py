@@ -45,9 +45,6 @@ _COST_SEGMENTS = 3
 
 _TIE_BREAK_STEP = 1e-6
 
-# 既定値用の空集合（パラメータ既定式での関数呼び出しを避ける）
-_NO_EDGES: frozenset[EdgeID] = frozenset()
-
 
 @dataclass(frozen=True)
 class Commodity:
@@ -62,12 +59,13 @@ class MilpInputs:
     s_obs: dict[EdgeID, float]  # 停滞観測（INVALID 除外済み）
     v_obs: dict[EdgeID, float]
     s_bar: dict[EdgeID, float]  # 基準停滞量（履歴 → 窓の平均 → 観測停滞量の順で補完済み）
+    free_flow_dwell: dict[EdgeID, float]
     eta: dict[EdgeID, float]  # フロー感度
     c_e: dict[EdgeID, float]  # 信頼度重み（下限クリップ済み）
     capacity_hint: dict[EdgeID, float]  # 容量ヒント（設定済みのみ）
     sigma: dict[EdgeID, float]  # スカラー観測人数
     scalar_edges: frozenset[EdgeID]
-    edge_danger_flow_capacity: dict[EdgeID, float]  # 危険フラグ由来のアーク容量上限
+    edge_danger_flow_capacity: dict[EdgeID, float]  # 危険フラグ由来のエッジ総フロー上限
     node_danger_capacity: dict[NodeID, float]  # 危険フラグ由来のノード通過量上限
     big_m: float
     epsilon: float
@@ -237,15 +235,14 @@ def build_model(
                 continue
             model.add_constraints(lhs == rhs)
 
-    # 容量上限（危険フラグ由来のアーク容量）
+    # 容量上限（危険フラグ由来のエッジ総フロー上限）
     for edge in arc_model.active_edges:
         cap = inputs.edge_danger_flow_capacity.get(edge.edge_id)
         if cap is None:
             continue
-        for arc in arc_model.arcs_of_edge.get(edge.edge_id, ()):
-            expr = _vsum(_arc_flow_terms(built, arc))
-            if expr is not None:
-                model.add_constraints(expr <= cap)
+        expr = _vsum(_edge_flow_terms(built, edge.edge_id))
+        if expr is not None:
+            model.add_constraints(expr <= cap)
 
     # 容量ヒント上限・スカラー型パンク制約（エッジ総フロー）
     for edge in arc_model.active_edges:
@@ -319,8 +316,6 @@ def build_assignment_lp(
     allow_capacity_slack: bool = False,
     relax_capacity_hint: bool = False,
     congestion_increment: float = 0.0,
-    tau_cap: float | None = None,
-    drainable: frozenset[EdgeID] = _NO_EDGES,
 ) -> _BuiltAssignment:
     """基本モードの配分 LP（バイナリゼロ・方向 fixed_x 固定）を構築する
 
@@ -336,8 +331,7 @@ def build_assignment_lp(
 
     ``congestion_increment>0`` では輸送コストをアーク総フローの区分線形凸関数に
     する（混雑逓増）。等コストの並列ルートへ配分を分散させるための機構で、
-    詳細は目的関数の構築箇所を参照。``tau_cap`` を与えると近似残留 τ を
-    その値以下に保つ制約を張る（分散が停滞抑制を悪化させないための上限）。
+    詳細は目的関数の構築箇所を参照。
 
     変数・制約は linopy の配列 API で一括生成する（スカラー逐次追加は xarray の
     オーバーヘッドが支配的で構築が律速になるため）。並びはアーク定義順・
@@ -395,27 +389,6 @@ def build_assignment_lp(
     # エッジ・ノード系制約はアーク総フロー（コモディティ合算）に対して張る
     edge_flow = f.sum("k")
 
-    # 容量上限（危険フラグ由来のアーク容量）
-    danger_keys: list[str] = []
-    danger_caps: list[float] = []
-    for edge in arc_model.active_edges:
-        cap = inputs.edge_danger_flow_capacity.get(edge.edge_id)
-        if cap is None:
-            continue
-        for arc in arc_model.arcs_of_edge.get(edge.edge_id, ()):
-            if arc.key in arc_pos:
-                danger_keys.append(arc.key)
-                danger_caps.append(cap)
-    if danger_keys:
-        danger_idx = pd.Index(danger_keys, name="arc")
-        cap_da = xr.DataArray(np.asarray(danger_caps), coords=[danger_idx])
-        lhs = edge_flow.sel(arc=danger_keys)
-        if allow_capacity_slack:
-            sl = model.add_variables(lower=0.0, coords=[danger_idx], name="sl_danger")
-            slacks.append(sl)
-            lhs = lhs - sl
-        model.add_constraints(lhs <= cap_da)
-
     def edge_total(edge_ids: list[EdgeID]):
         # エッジ集合ごとの総フロー Σ_a f_a
         eidx = pd.Index([e.value for e in edge_ids], name="edge")
@@ -426,6 +399,26 @@ def build_assignment_lp(
                 if j is not None:
                     mem[i, j] = 1.0
         return (xr.DataArray(mem, coords=[eidx, arc_idx]) * edge_flow).sum("arc")
+
+    # 容量上限（危険フラグ由来のエッジ総フロー上限）
+    danger_edges = [
+        edge.edge_id
+        for edge in arc_model.active_edges
+        if edge.edge_id in inputs.edge_danger_flow_capacity
+        and any(a.key in arc_pos for a in arc_model.arcs_of_edge.get(edge.edge_id, ()))
+    ]
+    if danger_edges:
+        danger_idx = pd.Index([e.value for e in danger_edges], name="edge")
+        cap_da = xr.DataArray(
+            np.asarray([inputs.edge_danger_flow_capacity[e] for e in danger_edges]),
+            coords=[danger_idx],
+        )
+        lhs = edge_total(danger_edges)
+        if allow_capacity_slack:
+            sl = model.add_variables(lower=0.0, coords=[danger_idx], name="sl_danger")
+            slacks.append(sl)
+            lhs = lhs - sl
+        model.add_constraints(lhs <= cap_da)
 
     # 容量ヒント上限・スカラー型パンク制約（エッジ総フロー）
     hint_edges = [
@@ -485,41 +478,6 @@ def build_assignment_lp(
             slacks.append(sl)
             lhs = lhs - sl
         model.add_constraints(lhs <= cap_da)
-
-    # τ 維持制約: c_e(s_obs_e − η_e f_e)/(s̄_e + ε0) <= tau_cap の線形同値変形。
-    # 分散段でフローを散らしても停滞抑制が悪化しないための上限として使う
-    if tau_cap is not None:
-        bound_edges: list[EdgeID] = []
-        bounds: list[float] = []
-        for edge in arc_model.active_edges:
-            eid = edge.edge_id
-            eta_e = inputs.eta.get(eid, 0.0)
-            c_e = inputs.c_e.get(eid, 1.0)
-            if eid not in drainable or eid not in inputs.s_obs:
-                continue
-            if eta_e <= 0.0 or c_e <= 0.0:
-                continue
-            if not any(a.key in arc_pos for a in arc_model.arcs_of_edge.get(eid, ())):
-                continue
-            rhs = (
-                inputs.s_obs[eid] - tau_cap * (inputs.s_bar.get(eid, 0.0) + inputs.epsilon_0) / c_e
-            )
-            if rhs <= 0.0:
-                continue  # 制約が自明に成立
-            bound_edges.append(eid)
-            bounds.append(rhs)
-        if bound_edges:
-            bidx = pd.Index([e.value for e in bound_edges], name="edge")
-            mem = np.zeros((len(bound_edges), len(enabled)))
-            for i, eid in enumerate(bound_edges):
-                for arc in arc_model.arcs_of_edge.get(eid, ()):
-                    j = arc_pos.get(arc.key)
-                    if j is not None:
-                        mem[i, j] = inputs.eta.get(eid, 0.0)
-            model.add_constraints(
-                (xr.DataArray(mem, coords=[bidx, arc_idx]) * edge_flow).sum("arc")
-                >= xr.DataArray(np.asarray(bounds), coords=[bidx])
-            )
 
     # 最短路シードの透過配分: ホップ数重みの総フロー最小化。
     # 混雑逓増が有効なら、アーク総フローを等幅セグメントへ分割し後段ほど単価を
@@ -618,20 +576,6 @@ def build_zone_lp(
 
     zone_edge_list = sorted(zone_edges, key=lambda e: e.value)
 
-    danger_keys: list[str] = []
-    danger_caps: list[float] = []
-    for eid in zone_edge_list:
-        cap = inputs.edge_danger_flow_capacity.get(eid)
-        if cap is None:
-            continue
-        for arc in arc_model.arcs_of_edge.get(eid, ()):
-            if arc.key in arc_pos:
-                danger_keys.append(arc.key)
-                danger_caps.append(cap)
-    if danger_keys:
-        cap_da = xr.DataArray(np.asarray(danger_caps), coords=[pd.Index(danger_keys, name="arc")])
-        model.add_constraints(f.sel(arc=danger_keys) <= cap_da)
-
     def edge_total(edge_ids: list[EdgeID]):
         eidx = pd.Index([e.value for e in edge_ids], name="edge")
         mem = np.zeros((len(edge_ids), len(enabled)))
@@ -641,6 +585,19 @@ def build_zone_lp(
                 if j is not None:
                     mem[i, j] = 1.0
         return (xr.DataArray(mem, coords=[eidx, arc_idx]) * f).sum("arc")
+
+    danger_edges = [
+        eid
+        for eid in zone_edge_list
+        if eid in inputs.edge_danger_flow_capacity
+        and any(a.key in arc_pos for a in arc_model.arcs_of_edge.get(eid, ()))
+    ]
+    if danger_edges:
+        cap_da = xr.DataArray(
+            np.asarray([inputs.edge_danger_flow_capacity[e] for e in danger_edges]),
+            coords=[pd.Index([e.value for e in danger_edges], name="edge")],
+        )
+        model.add_constraints(edge_total(danger_edges) <= cap_da)
 
     hint_edges = [
         eid

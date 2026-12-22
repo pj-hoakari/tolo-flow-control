@@ -81,7 +81,7 @@ enum Verdict {
 | `history_digest` | 同一イベントの過去の観測値から事前に計算した統計と時系列 | 観測 |
 | `detection_state` | 前回の応答の `updated_detection_state` | 観測（構造は Flow が所有） |
 | `references` | 他テナント由来の参照値（コールドスタート用） | 観測（生成は参照値集約） |
-| `previous_result` | 前回の最適化結果 | 観測 |
+| `previous_result` | 直前の `OPTIMIZED` の判定の最適化結果。観測が渡さない条件は `design/flow_control/flow_control_external_integration_v0.md` §3.2.8 | 観測 |
 | `events` | 手動介入と予定（危険フラグの上げ下げ、予定された流入など） | 観測 |
 | `config` | 判定と最適化の設定値。外部でマージした最終値を受け取り、Flow はマージしない。求解モード（軽量／厳密）もここで指定する | 観測 |
 
@@ -114,10 +114,11 @@ enum Verdict {
 - 設定値（`config`）の取得元は未確定であり実装フェーズで確定する。それまで観測は既定値を渡す
 - 悉皆でないスコア（共有カーネルの `exhaustive = false`）は、観測が本サービスへ渡さない（Observation）。本サービスの入力は悉皆計測のスコアに限り、型は悉皆性の欄を持たない
   悉皆でないスコアは容量ヒントとの比較とポイント間の大小比較に使えず、許されるのは履歴パーセンタイルによる高停滞判定だけである。この用途で本サービスが使う必要が生じたときに、悉皆性の欄を足す
+- エッジの容量ヒント（`Edge.capacity_hint`）は配分の上限で、方向変更可（`Edge.direction_changeable`）とは独立に入る。一方通行化と解除の提案の対象は、方向変更可で容量ヒントを持つエッジに限る（ADR-0170、ADR-0178）。`direction_changeable` の欄の番号は原本の proto で定める
 - 応答の `feedback_values` は、判定が `optimized` のときだけ設定する。ほかの判定では設定しない（ADR-0156）
 - 目的の優先順（1. 最大停滞量の近似最小化、2. 優劣つかない範囲でのスループット最大化）と安全要件の非緩和は実装制約である。応答の `optimization_result.objective_values` は両目的の値を返す
 - 改善データは同一テナント内または匿名化済み参照値のみ（`references` にテナント識別子は含まれない）
-- 提案の宛先はスタッフのみ（Operation の配送で開＝Realtime／閉＝Notification）。ゲストへ直接配信されない
+- 提案の宛先はスタッフのみ（Operation の配送で開＝Realtime／閉＝Notification。観測の `GetEventOverview` でも参照できる）。ゲストへ直接配信されない
 - 本サービスの型は観測の外へ出ない。提案とフィードバック値は観測が Operation の型へ、参照値は観測が Reference Aggregation の型から本サービスの型へ変換する（Observation）
 - 危険度（Risk Level）は内部概念のため応答に含めない
 - 入出力の型は原本の proto が定め、本仕様は最上位の構造と判定の意味を定める。数理定式化は実装フェーズで確定する

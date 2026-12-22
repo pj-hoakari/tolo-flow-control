@@ -225,7 +225,8 @@ def _stagnation_basis(
     history_baseline = None if stat is None else stat.baseline_stagnation
     if history_baseline is not None:
         baseline, source = history_baseline, BaselineSource.HISTORY
-    elif window_mean is not None:
+    elif window_mean is not None and len(stagnation_window) >= MIN_SERIES_POINTS:
+        # 窓の平均を基準にするのは 2 点以上のときだけ（履歴の軸の境目にそろえる。ADR-0168）
         baseline, source = window_mean, BaselineSource.WINDOW
     else:
         return None

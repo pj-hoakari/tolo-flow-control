@@ -74,7 +74,7 @@ protoの採用版を固定し、更新時は機械的な互換性と、追加フ
 | Tenant Management | `tolo.tenant.v1.TenantService` | StartTenantRegistration | 公開（管理 UI。未認証） |
 | 〃 | 〃 | ClaimTenantOwnership | 公開（管理 UI。registration） |
 | 〃 | 〃 | ResolveTenantSubdomain | 公開（管理 UI・ゲスト。未認証） |
-| 〃 | 〃 | ChangeTenantContract、ArchiveTenant、CreateEvent、TransitionEventStatus、UpdateEvent、ListEvents | 公開（管理 UI、ListEvents はスタッフアプリも） |
+| 〃 | 〃 | GetTenant、ChangeTenantContract、ArchiveTenant、CreateEvent、TransitionEventStatus、UpdateEvent、ListEvents | 公開（管理 UI、GetTenant と ListEvents はスタッフアプリも） |
 | 〃 | 〃 | GetEvent | 内部オンリー（Graph Authoring の参照整合） |
 | 〃 | `tolo.relation.v1.RelationAdminService` | CreateTenantInvitation、ListTenantInvitations、RevokeTenantInvitation、ChangeTenantRole、GrantEventRole、RevokeRole、ListMemberships | 公開（管理 UI、ListMemberships はスタッフアプリも。関係参照は Tenant Management が実装） |
 | 〃 | 〃 | AcceptTenantInvitation | 公開（管理 UI。registration） |
@@ -86,8 +86,8 @@ protoの採用版を固定し、更新時は機械的な互換性と、追加フ
 | 〃 | `tolo.observation.v1.EdgeDeviceService` | RegisterEdgeDevice、UnregisterEdgeDevice、ReportCameraTransport、ListEdgeDevices | 公開（管理 UI、ListEdgeDevices はスタッフアプリも） |
 | 〃 | 〃 | Heartbeat、ListEdgeDeviceObservationPoints、AddObservationPoint | 公開（観測ページ端末） |
 | 〃 | 〃 | UpdateObservationPointConfig | 公開（スタッフアプリ） |
-| 〃 | `tolo.observation.v1.ManualInterventionService` | 全 RPC（OperateGate、ToggleDangerFlag、RegisterScheduleEvent、ReportCongestion、CorrectQueue、SetRouteDirection） | 公開（スタッフアプリ） |
-| 〃 | `tolo.observation.v1.StatusQueryService` | GetEventOverview | 公開（スタッフアプリ） |
+| 〃 | `tolo.observation.v1.ManualInterventionService` | 全 RPC（OperateGate、ToggleDangerFlag、RegisterScheduleEvent、ReportCongestion、CorrectQueue、SetRouteDirection、SetRouteRestriction） | 公開（スタッフアプリ、ToggleDangerFlag、SetRouteDirection、SetRouteRestriction は管理 UI も） |
+| 〃 | `tolo.observation.v1.StatusQueryService` | GetEventOverview | 公開（スタッフアプリ、管理 UI） |
 | 〃 | 〃 | GetGuestSnapshot | 内部オンリー（Guest Service の復旧 pull） |
 | 〃 | `tolo.observation.v1.ObservationSettingsService` | 全 RPC（GetObservationSettings、UpdateObservationSettings） | 公開（管理 UI） |
 | Operation | `tolo.operation.v1.StaffCommunicationService` | SendStaffMessage、RevokeStaffMessage、ShareGuidanceInfo、SendStaffReport | 公開（スタッフアプリ） |
@@ -268,7 +268,7 @@ streamingの全件bufferingをせず、backpressureと切断を扱う。非冪�
 | Graph Authoring | SaveGraph、MapObservationPoint、AddQrLocation／UpdateQrLocation／RemoveQrLocation、PublishRevision | events.manage |
 | Graph Authoring | GetGraph、GetPublishedGraph | events.read |
 | Observation | RegisterEdgeDevice、UnregisterEdgeDevice、ReportCameraTransport、UpdateObservationSettings | events.manage |
-| Observation | OperateGate、UpdateObservationPointConfig、ToggleDangerFlag、RegisterScheduleEvent、ReportCongestion、CorrectQueue、SetRouteDirection | events.operate |
+| Observation | OperateGate、UpdateObservationPointConfig、ToggleDangerFlag、RegisterScheduleEvent、ReportCongestion、CorrectQueue、SetRouteDirection、SetRouteRestriction | events.operate |
 | Observation | ReportMeasurements、Heartbeat、ListEdgeDeviceObservationPoints、AddObservationPoint | events.report |
 | Observation | ListEdgeDevices、GetEventOverview、GetObservationSettings | events.read |
 | Operation | SendStaffMessage、RevokeStaffMessage、ShareGuidanceInfo、SendStaffReport、DirectReassignment、AcknowledgeReassignment、ArriveReassignment | events.operate |
@@ -281,6 +281,7 @@ streamingの全件bufferingをせず、backpressureと切断を扱う。非冪�
 
 | サービス | RPC | scope |
 |---|---|---|
+| Tenant Management | GetTenant | tenant.read |
 | Tenant Management | ChangeTenantContract、ArchiveTenant | tenant.write |
 | Tenant Management | CreateEvent、TransitionEventStatus、UpdateEvent | events.manage |
 | Tenant Management | ListEvents | events.read |

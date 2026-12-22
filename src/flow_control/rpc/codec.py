@@ -433,6 +433,15 @@ def _optional_float(message: Message, field: str) -> float | None:
     return _finite(float(value), field)
 
 
+def _optional_bool(message: Message, field: str) -> bool | None:
+    if not message.HasField(field):
+        return None
+    value = cast(object, getattr(message, field))
+    if not isinstance(value, bool):
+        raise ValueError(f"invalid {field}")
+    return value
+
+
 def _required_int(message: Message, field: str) -> int:
     value = _required(message, field)
     if isinstance(value, bool) or not isinstance(value, int):
@@ -553,6 +562,8 @@ def _encode_edge(value: Edge) -> pb.Edge:
         )
     if value.capacity_hint is not None:
         result.capacity_hint = _finite(value.capacity_hint, "edge.capacity_hint")
+    if value.direction_changeable is not None:
+        result.direction_changeable = value.direction_changeable
     return result
 
 
@@ -576,6 +587,7 @@ def _decode_edge(value: pb.Edge) -> Edge:
         danger_flag=_required_bool(value, "danger_flag"),
         danger_flow_capacity=_optional_float(value, "danger_flow_capacity"),
         capacity_hint=_optional_float(value, "capacity_hint"),
+        direction_changeable=_optional_bool(value, "direction_changeable"),
     )
 
 

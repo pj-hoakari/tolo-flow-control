@@ -4,10 +4,11 @@
 
 停滞警戒 (a) は 2 条件からなり、M 分以上継続したとき established となる:
   (a).1 パーセンタイル:  ``s >= p90``（p90 が None なら省略＝縮退）
-  (a).2 相対増分:        ``(s - recent_ma) / (baseline + eps) >= beta``
+  (a).2 相対増分:        ``(s - recent_ma) / baseline >= beta``
         recent_ma は ``window_series.stagnation_samples`` の平均（なければ baseline）、
-        baseline は ``ArcHistoryStat.baseline_stagnation``（なければ窓の平均）。
-        どちらもなければ (a).2 は判定不能で、停滞警戒は成立しない
+        baseline は ``ArcHistoryStat.baseline_stagnation``（なければ 2 点以上の窓の平均）。
+        どちらもないときと baseline が 0 のときは (a).2 は判定不能で、停滞警戒は成立しない
+        （分母に epsilon_0 を足さない。hoakari-root ADR-0168）
 
 established は片方だけでは成立せず、両条件（p90 欠損時は (a).2 のみ）が M 分継続した
 ときに成立する。継続は先行 ``ArcWatchState.stagnation_watch_since`` で計時する。
@@ -696,6 +697,68 @@ def test_history_baseline_replaces_recent_average_when_window_is_empty(
     )
 
     assert result.warnings == (PartialCombinedTrigger(edge_id, Judgement.HIGH_STAGNATION),)
+
+
+@pytest.mark.parametrize("gain", [1e-4, 1.0, 1e4])
+def test_delta_is_judged_the_same_at_any_common_gain(
+    gain: float,
+    base_time: datetime,
+    basic_graph: Graph,
+    edge_id: EdgeID,
+    high_stagnation_config: ResolvedConfig,
+    make_stagnation_observation,
+    make_history,
+):
+    # (4 - 2) / 2 = 1.0 は beta=1.0 ちょうど。停滞の量を何倍にしても (a).2 は成立する
+    # 分母に epsilon_0 を足すと、小さい倍率で 1.0 を下回って判定が変わる（ADR-0168）
+    history = make_history((edge_id, None, 2.0 * gain, 2.0 * gain))
+    observations = make_stagnation_observation(
+        edge_id, observed_at=base_time, stagnation=4.0 * gain
+    )
+
+    result = _run(
+        graph=basic_graph,
+        history=history,
+        observations=observations,
+        previous_state=DetectionState(),
+        server_time=base_time,
+        config=high_stagnation_config,
+    )
+
+    watch = result.new_state.watch_state_of(edge_id)
+    assert watch is not None
+    assert watch.delta_breached is True
+
+
+def test_zero_baseline_makes_stagnation_undeterminable(
+    base_time: datetime,
+    basic_graph: Graph,
+    edge_id: EdgeID,
+    high_stagnation_config: ResolvedConfig,
+    make_stagnation_observation,
+    make_history,
+    make_established_watch,
+):
+    # 基準停滞量 0 のルートに 1 人現れても比は定まらない → (a).2 は判定不能（ADR-0168）
+    # 警戒の成立とも不成立ともせず、継続中の計時はそのまま持ち越す
+    history = make_history((edge_id, None, 0.0, 0.0))
+    observations = make_stagnation_observation(edge_id, observed_at=base_time, stagnation=1.0)
+    previous = DetectionState(arc_watch_states=(make_established_watch(edge_id, base_time),))
+
+    result = _run(
+        graph=basic_graph,
+        history=history,
+        observations=observations,
+        previous_state=previous,
+        server_time=base_time,
+        config=high_stagnation_config,
+    )
+
+    assert result.triggered_edges == ()
+    assert result.warnings == ()
+    assert result.new_state.arc_watch_states == previous.arc_watch_states
+    (skipped,) = result.skipped
+    assert Judgement.HIGH_STAGNATION in skipped.judgements
 
 
 # ---------------------------------------------------------------------------
