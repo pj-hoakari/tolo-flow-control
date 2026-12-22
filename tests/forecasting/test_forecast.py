@@ -1,14 +1,16 @@
 """``forecast`` の統合テスト（観測 → Step A 点需要分解 → Step B OD 推定）"""
 
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
 from flow_control.domain import (
     ArcFlow,
     ArcHistoryStat,
+    ArcStagnation,
     Boundary,
     BoundaryDirection,
+    ConfidenceFlag,
     CurrentDirection,
     DirectionConstraint,
     Edge,
@@ -24,7 +26,8 @@ from flow_control.domain import (
     ObservationType,
     Reference,
 )
-from flow_control.forecasting import ODResolutionMode, forecast
+from flow_control.domain.element_state import ElementStates, assess_elements
+from flow_control.forecasting import ForecastResult, ODResolutionMode, forecast
 from flow_control.forecasting.config import ResolvedConfig
 from flow_control.forecasting.demand import NodeDemand
 
@@ -52,6 +55,14 @@ def _vector_edge(edge_id: str, a: str, b: str) -> Edge:
 
 def _flow(edge_id: str, rate: float) -> ArcFlow:
     return ArcFlow(edge_id=EdgeID(edge_id), direction=FlowDirection.A_TO_B, flow_rate=rate)
+
+
+def _states(
+    graph: Graph, observations: Observations, server_time: datetime | None = None
+) -> ElementStates:
+    return assess_elements(
+        graph, observations, HistoryDigest(), server_time or observations.observed_at
+    )
 
 
 def _config() -> ResolvedConfig:
@@ -98,6 +109,7 @@ def test_forecast_open_mode_decomposes_then_builds_od() -> None:
         references=Reference(),
         triggered_edges=(),
         config=_config(),
+        element_states=_states(graph, observations),
     )
 
     entrance = _demand_of(result.node_demand, "entrance")
@@ -135,6 +147,7 @@ def test_forecast_closed_mode_decomposes_and_builds_od() -> None:
         references=Reference(),
         triggered_edges=(),
         config=_config(),
+        element_states=_states(graph, observations),
     )
 
     assert _demand_of(result.node_demand, "a").production == 5.0
@@ -177,6 +190,7 @@ def test_forecast_populates_full_schema() -> None:
         references=Reference(),
         triggered_edges=(EdgeID("e1"),),
         config=_config(),  # fallback_eta=1.0
+        element_states=assess_elements(graph, observations, history, observations.observed_at),
     )
 
     # Step A: 点需要（全有効ノード）
@@ -224,6 +238,7 @@ def test_forecast_mode_none_matches_graph_derivation() -> None:
         references=Reference(),
         triggered_edges=(),
         config=_config(),
+        element_states=_states(graph, observations),
     )
     explicit_open = forecast(
         graph=graph,
@@ -232,6 +247,7 @@ def test_forecast_mode_none_matches_graph_derivation() -> None:
         references=Reference(),
         triggered_edges=(),
         config=_config(),
+        element_states=_states(graph, observations),
         mode=Mode.OPEN,
     )
 
@@ -261,6 +277,7 @@ def test_forecast_mode_overrides_graph_derivation() -> None:
         references=Reference(),
         triggered_edges=(),
         config=_config(),
+        element_states=_states(graph, observations),
         mode=Mode.OPEN,
     )
     assert len(open_result.od_matrix) == 1
@@ -273,6 +290,79 @@ def test_forecast_mode_overrides_graph_derivation() -> None:
         references=Reference(),
         triggered_edges=(),
         config=_config(),
+        element_states=_states(graph, observations),
         mode=Mode.CLOSED,
     )
     assert closed.od_matrix == ()
+
+
+_OK, _HOLD, _INVALID = ConfidenceFlag.OK, ConfidenceFlag.HOLD, ConfidenceFlag.INVALID
+
+
+def _forecast_corridor(
+    *,
+    forward: ConfidenceFlag = _OK,
+    backward: ConfidenceFlag = _OK,
+    stagnation: ConfidenceFlag = _OK,
+    lag_minutes: float = 0.0,
+) -> ForecastResult:
+    graph = Graph(
+        nodes=(
+            _node("entrance", NodeKind.TRANSIT_ONLY, boundary=True),
+            _node("hall", NodeKind.GOAL),
+        ),
+        edges=(_vector_edge("e", "entrance", "hall"),),
+    )
+    e, observed_at = EdgeID("e"), datetime(2026, 6, 1, tzinfo=UTC)
+    observations = Observations(
+        observed_at=observed_at,
+        arc_flows=(
+            ArcFlow(e, FlowDirection.A_TO_B, 10.0, forward),
+            ArcFlow(e, FlowDirection.B_TO_A, 0.0, backward),
+        ),
+        arc_stagnations=(ArcStagnation(e, 3.0, confidence_flag=stagnation),),
+    )
+    return forecast(
+        graph=graph,
+        observations=observations,
+        history_digest=HistoryDigest(),
+        references=Reference(),
+        triggered_edges=(),
+        config=_config(),
+        element_states=_states(graph, observations, observed_at + timedelta(minutes=lag_minutes)),
+    )
+
+
+@pytest.mark.parametrize(
+    ("forward", "backward", "stagnation"),
+    [
+        (_INVALID, _INVALID, _INVALID),
+        (_OK, _INVALID, _OK),
+        (_OK, _OK, _INVALID),
+        (_HOLD, _HOLD, _INVALID),
+    ],
+)
+def test_any_invalid_record_withdraws_the_whole_edge_from_demand(
+    forward: ConfidenceFlag, backward: ConfidenceFlag, stagnation: ConfidenceFlag
+) -> None:
+    result = _forecast_corridor(forward=forward, backward=backward, stagnation=stagnation)
+
+    assert result.od_matrix == ()
+    assert all(d.gross_out == d.gross_in == 0.0 for d in result.node_demand)
+    assert [c.confidence for c in result.node_confidence] == [0.0, 0.0]
+
+
+@pytest.mark.parametrize(
+    ("result", "confidence"),
+    [
+        pytest.param(_forecast_corridor(), 1.0, id="ok"),
+        pytest.param(_forecast_corridor(forward=_HOLD), 0.7, id="flow-held"),
+        pytest.param(_forecast_corridor(stagnation=_HOLD), 0.7, id="stagnation-held"),
+        pytest.param(_forecast_corridor(lag_minutes=5.0), 0.7, id="stale"),
+    ],
+)
+def test_held_and_stale_edges_keep_demand_with_low_confidence(
+    result: ForecastResult, confidence: float
+) -> None:
+    assert [od.demand for od in result.od_matrix] == [pytest.approx(10.0)]
+    assert [c.confidence for c in result.node_confidence] == [pytest.approx(confidence)] * 2

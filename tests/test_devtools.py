@@ -271,6 +271,7 @@ def test_consistent_observations_yield_low_reproduction_error() -> None:
         triggered_edges=(),
         config=default_configs().forecasting,
         mode=Mode.OPEN,
+        element_states=assess_elements(graph, obs, hist, obs.observed_at),
     )
     # 従来生成器では 0.36〜1.05 だった再現誤差が 1 桁以上下がる
     assert fc.reproduction_error < 0.05

@@ -64,7 +64,7 @@ def compute_node_demand_result(
     滞在 stay_v・通過 trans_v・真の生成 prod_v・吸収 absorb_vを算出する
 
     - 集計対象は有効ノードのベクトル型（VECTOR）アークのみ
-    - confidence_flag == INVALID の観測・無効エッジ・グラフ非存在エッジは除外
+    - 無効エッジ・グラフ非存在エッジは除外。対象外の要素の観測は呼び出し側で除いておく
       （HOLD は全量寄与・低信頼）
     - 戻り値は enabled_nodes() の順序（決定的）
     """
@@ -76,8 +76,6 @@ def compute_node_demand_result(
     # ── 10.1.1 粗流出・粗流入（相殺しない） ──
     observed_edges: set[str] = set()
     for arc_flow in observations.arc_flows:
-        if arc_flow.confidence_flag == ConfidenceFlag.INVALID:
-            continue
         edge = graph.edge_of(arc_flow.edge_id)
         if edge is None or not edge.enabled:
             continue

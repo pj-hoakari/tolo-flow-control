@@ -1,13 +1,21 @@
 """統合・ゴールデンテスト（手計算例の再現含む）"""
 
 import time
+from dataclasses import replace
 from datetime import UTC
 
 import pytest
 
 import flow_control.optimization.optimizer as optimizer_module
 from flow_control.detour_routing import DetourPath, DetourResult, DetourSet
-from flow_control.domain import Mode
+from flow_control.domain import (
+    ArcFlow,
+    ConfidenceFlag,
+    FlowDirection,
+    Mode,
+    Observations,
+)
+from flow_control.domain.element_state import assess_elements
 from flow_control.optimization import (
     ImportanceDirection,
     OptimizationMode,
@@ -15,9 +23,23 @@ from flow_control.optimization import (
     ProposedDirection,
     ResolvedConfig,
     SolverStatus,
-    optimize,
 )
+from flow_control.optimization import optimize as optimize_with_states
 from flow_control.optimization.model import ArcSolution, PhaseResult
+
+
+def optimize(graph, observations, forecast_result, detour_result, history_digest, **kwargs):
+    return optimize_with_states(
+        graph,
+        observations,
+        forecast_result,
+        detour_result,
+        history_digest,
+        element_states=assess_elements(
+            graph, observations, history_digest, observations.observed_at
+        ),
+        **kwargs,
+    )
 
 
 def _importance_of(opt_result, edge_value):
@@ -907,6 +929,47 @@ def test_restriction_judges_the_observed_stagnation_not_the_flow_routed_through_
     assert [(p.edge_id, p.reason) for p in result.optimization_result.restriction_proposal] == [
         (e1, RestrictionReason.RESIDUAL_TAU)
     ]
+
+
+def test_any_invalid_record_withdraws_the_whole_edge_from_optimization(
+    worked_example_graph,
+    worked_example_observations,
+    worked_example_forecast,
+    worked_example_detour,
+    worked_example_history,
+    config,
+):
+    hot, *others = worked_example_observations.arc_stagnations
+
+    def solve(observations: Observations):
+        result = optimize(
+            worked_example_graph,
+            observations,
+            worked_example_forecast,
+            worked_example_detour,
+            worked_example_history,
+            previous_result=None,
+            config=config,
+            seed=1,
+            time_limit=30.0,
+            mode=Mode.OPEN,
+        )
+        return result.solver_stats.tau_star, result.optimization_result.route_importance
+
+    observed = solve(worked_example_observations)
+    unobserved = solve(replace(worked_example_observations, arc_stagnations=tuple(others)))
+    mixed = solve(
+        replace(
+            worked_example_observations,
+            arc_flows=(
+                ArcFlow(hot.edge_id, FlowDirection.A_TO_B, 9.0),
+                ArcFlow(hot.edge_id, FlowDirection.B_TO_A, 0.0, ConfidenceFlag.INVALID),
+            ),
+        )
+    )
+
+    assert mixed == unobserved
+    assert mixed != observed
 
 
 def test_restriction_leaves_out_people_the_observed_flow_explains(observed_at):

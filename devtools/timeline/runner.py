@@ -12,6 +12,7 @@ from typing import Any
 from google.protobuf.timestamp_pb2 import Timestamp
 
 from flow_control.domain import Graph
+from flow_control.domain.element_state import assess_elements
 from flow_control.domain.enums import CurrentDirection, FlowDirection, Mode
 from flow_control.forecasting import forecast
 from flow_control.rpc.codec import decode_request, encode_response
@@ -209,6 +210,14 @@ def _probe(request: pb.OptimizeRequest) -> dict[str, float]:
         (),
         _forecast_config(decoded.config),
         mode,
+        element_states=assess_elements(
+            decoded.graph,
+            decoded.observations,
+            decoded.history_digest,
+            decoded.server_time,
+            stale_after_resolutions=decoded.config.stale_observation_resolutions,
+            stale_floor_s=decoded.config.stale_observation_floor_s,
+        ),
     )
     return {f"{od.origin.value}>{od.destination.value}": od.demand for od in result.od_matrix}
 

@@ -272,8 +272,6 @@ def _directed_flows(graph: Graph, observations: Observations) -> _DirectedFlows:
     """有効ベクトルアークの観測流量を有向（source→destination）で取り出す"""
     flows: _DirectedFlows = {}
     for arc_flow in observations.arc_flows:
-        if arc_flow.confidence_flag == ConfidenceFlag.INVALID:
-            continue
         edge = graph.edge_of(arc_flow.edge_id)
         if edge is None or not edge.enabled:
             continue

@@ -24,6 +24,7 @@ from flow_control.domain import (
     ObservationType,
     Reference,
 )
+from flow_control.domain.element_state import ElementStates, assess_elements
 from flow_control.forecasting import forecast
 from flow_control.forecasting.config import ResolvedConfig
 from flow_control.forecasting.demand import compute_node_demand
@@ -63,6 +64,10 @@ def _flow(edge_id: str, rate: float, *, flag: ConfidenceFlag = ConfidenceFlag.OK
     )
 
 
+def _states(graph: Graph, observations: Observations) -> ElementStates:
+    return assess_elements(graph, observations, HistoryDigest(), observations.observed_at)
+
+
 def _od(origin: str, dest: str, demand: float) -> ODDemand:
     return ODDemand(origin=NodeID(origin), destination=NodeID(dest), demand=demand)
 
@@ -97,7 +102,13 @@ def test_perfect_reproduction_gives_zero_error_and_full_confidence() -> None:
     )
 
     result = validate_od(
-        graph, observations, (_od("s", "t", 10.0),), (), _config(), is_open_mode=False
+        graph,
+        observations,
+        (_od("s", "t", 10.0),),
+        (),
+        _config(),
+        element_states=_states(graph, observations),
+        is_open_mode=False,
     )
 
     assert result.reproduction_error == pytest.approx(0.0)
@@ -121,7 +132,13 @@ def test_reproduction_mismatch_lowers_confidence() -> None:
     )
 
     result = validate_od(
-        graph, observations, (_od("s", "t", 4.0),), (), _config(), is_open_mode=False
+        graph,
+        observations,
+        (_od("s", "t", 4.0),),
+        (),
+        _config(),
+        element_states=_states(graph, observations),
+        is_open_mode=False,
     )
 
     assert result.reproduction_error == pytest.approx(0.6, abs=1e-3)
@@ -140,7 +157,13 @@ def test_hold_flag_attenuates_confidence() -> None:
     )
 
     result = validate_od(
-        graph, observations, (_od("s", "t", 10.0),), (), _config(), is_open_mode=False
+        graph,
+        observations,
+        (_od("s", "t", 10.0),),
+        (),
+        _config(),
+        element_states=_states(graph, observations),
+        is_open_mode=False,
     )
 
     # HOLD でも再現は一致（残差 0, base=1.0）→ 0.7 倍が効く
@@ -160,7 +183,15 @@ def test_invalid_flag_zeroes_confidence() -> None:
         arc_flows=(_flow("e1", 10.0, flag=ConfidenceFlag.INVALID),),
     )
 
-    result = validate_od(graph, observations, (), (), _config(), is_open_mode=False)
+    result = validate_od(
+        graph,
+        observations,
+        (),
+        (),
+        _config(),
+        element_states=_states(graph, observations),
+        is_open_mode=False,
+    )
 
     assert _confidence_of(result, "s") == pytest.approx(0.0)
     assert _confidence_of(result, "t") == pytest.approx(0.0)
@@ -177,7 +208,15 @@ def test_missing_observation_halves_confidence() -> None:
     )
     observations = Observations(observed_at=_OBSERVED_AT)
 
-    result = validate_od(graph, observations, (), (), _config(), is_open_mode=False)
+    result = validate_od(
+        graph,
+        observations,
+        (),
+        (),
+        _config(),
+        element_states=_states(graph, observations),
+        is_open_mode=False,
+    )
 
     assert _confidence_of(result, "s") == pytest.approx(0.5)
     assert _confidence_of(result, "t") == pytest.approx(0.5)
@@ -202,7 +241,13 @@ def test_partial_coverage_grades_confidence() -> None:
     )
 
     result = validate_od(
-        graph, observations, (_od("s", "m", 10.0),), (), _config(), is_open_mode=False
+        graph,
+        observations,
+        (_od("s", "m", 10.0),),
+        (),
+        _config(),
+        element_states=_states(graph, observations),
+        is_open_mode=False,
     )
 
     assert _confidence_of(result, "s") == pytest.approx(1.0)
@@ -233,6 +278,7 @@ def test_unreachable_od_row_shows_up_as_residual() -> None:
         (_od("s", "t", 10.0), _od("s", "u", 5.0)),
         (),
         _config(),
+        element_states=_states(graph, observations),
         is_open_mode=False,
     )
 
@@ -268,6 +314,7 @@ def test_reproduction_absorbs_external_exit_before_relaying() -> None:
         (_od("H", "x", 6.0), _od("H", "k", 4.0)),
         node_demands,
         _config(),
+        element_states=_states(graph, observations),
         is_open_mode=True,
     )
 
@@ -300,6 +347,7 @@ def test_forecast_populates_validation_outputs() -> None:
         references=Reference(),
         triggered_edges=(),
         config=_config(),
+        element_states=_states(graph, observations),
     )
 
     assert result.reproduction_error == pytest.approx(0.0)

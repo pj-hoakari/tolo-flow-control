@@ -36,6 +36,7 @@ from devtools.scenarios._school import school_gathering_od_specs  # noqa: E402
 from devtools.timeline import catalog, runner  # noqa: E402
 from devtools.timeline.spec import CyclePolicy, RunSpec, split_devices  # noqa: E402
 from flow_control.detour_routing import route_detour  # noqa: E402
+from flow_control.domain.element_state import assess_elements  # noqa: E402
 from flow_control.domain.enums import FlowDirection, Mode, NodeKind  # noqa: E402
 from flow_control.domain.graph import EdgeID, Graph, NodeID  # noqa: E402
 from flow_control.domain.observations import ArcFlow, ConfidenceFlag, Observations  # noqa: E402
@@ -351,6 +352,14 @@ def simulate(scenario: str, seed: int, arm: str, *, proposals: bool) -> Run:
         def probe(request):
             decoded = decode_request(request)
             mode = Mode.OPEN if decoded.graph.boundary_nodes() else Mode.CLOSED
+            element_states = assess_elements(
+                decoded.graph,
+                decoded.observations,
+                decoded.history_digest,
+                decoded.server_time,
+                stale_after_resolutions=decoded.config.stale_observation_resolutions,
+                stale_floor_s=decoded.config.stale_observation_floor_s,
+            )
             fr = handler.forecast(
                 decoded.graph,
                 decoded.observations,
@@ -359,6 +368,7 @@ def simulate(scenario: str, seed: int, arm: str, *, proposals: bool) -> Run:
                 (),
                 handler._forecast_config(decoded.config),
                 mode,
+                element_states=element_states,
             )
             od = {f"{x.origin.value}>{x.destination.value}": x.demand for x in fr.od_matrix}
             minute = minute_of(decoded.observations)
@@ -390,6 +400,7 @@ def simulate(scenario: str, seed: int, arm: str, *, proposals: bool) -> Run:
                             decoded.config.solver_seed,
                             OPT_BUDGET_S,
                             mode,
+                            element_states=element_states,
                             triggered_edges=trigger,
                         )
                     )

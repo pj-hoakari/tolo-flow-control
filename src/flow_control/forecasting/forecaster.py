@@ -1,6 +1,6 @@
-from collections.abc import Collection
 from dataclasses import dataclass, field
 
+from ..domain.element_state import ElementStates, HistoryTier, usable_observations
 from ..domain.enums import Mode
 from ..domain.graph import EdgeID, Graph
 from ..domain.history import HistoryDigest
@@ -36,11 +36,13 @@ def forecast(
     triggered_edges: tuple[EdgeID, ...],
     config: ResolvedConfig,
     mode: Mode | None = None,
-    short_history_edges: Collection[EdgeID] = (),
+    *,
+    element_states: ElementStates,
 ) -> ForecastResult:
     # triggered_edges は DetourRouting / Optimization 向けの引き回し
     # Forecasting では未使用
     del triggered_edges
+    observations = usable_observations(observations, element_states)
 
     # mode は RequestHandler から伝播する Open/Closed
     # None の場合はグラフから導出（decide_mode と等価: 有効境界 1 つ以上で OPEN）
@@ -71,12 +73,17 @@ def forecast(
         node_demand,
         config,
         demand_result.imputed_flows,
+        element_states=element_states,
         is_open_mode=is_open_mode,
     )
 
     # フロー感度 η_e（エッジ単位）
     sensitivity = resolve_arc_flow_sensitivity(
-        graph, history_digest, references, config, short_history_edges
+        graph,
+        history_digest,
+        references,
+        config,
+        frozenset(e for e, state in element_states.items() if state.history is HistoryTier.SHORT),
     )
 
     return ForecastResult(
