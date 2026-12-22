@@ -742,20 +742,19 @@ def apply_warmup_events(
     # ENABLE/ADD_* を受けた対象に server_time + warmup_duration を設定
     # DISABLE を受けた対象は warmup エントリを削除
     warmup_until = server_time + timedelta(minutes=config.warmup_duration_min)
-    warmup_map = {w.target_key: w.until for w in previous_state.warmup_states}
+    warmup_map = {w.target_key: w for w in previous_state.warmup_states}
     for event in events:
         if event.kind in _WARMUP_EVENT_KINDS:
-            warmup_map[event.target_id] = warmup_until
+            warmup_map[event.target_id] = WarmupState(
+                event.target_id, warmup_until, config.warmup_shortened
+            )
         elif event.kind == EventKind.DISABLE:
             _ = warmup_map.pop(event.target_id, None)
 
-    if warmup_map == {w.target_key: w.until for w in previous_state.warmup_states}:
+    if warmup_map == {w.target_key: w for w in previous_state.warmup_states}:
         return previous_state
 
-    warmup_states = tuple(
-        WarmupState(target_key=key, until=until) for key, until in warmup_map.items()
-    )
-    return replace(previous_state, warmup_states=warmup_states)
+    return replace(previous_state, warmup_states=tuple(warmup_map.values()))
 
 
 # 状態変化としてクールタイムをリセットするスケジュールイベント種別

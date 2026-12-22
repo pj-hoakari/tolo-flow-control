@@ -15,6 +15,7 @@ class ResolvedConfig:
     queue_freshness_min: float | None = None
 
     warmup_duration_min: float = 60.0
+    warmup_shortened: bool = False
 
     retrigger_reset_quiet_cycles: int = 3
     max_consecutive_skips: int = 3

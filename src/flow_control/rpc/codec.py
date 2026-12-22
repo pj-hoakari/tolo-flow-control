@@ -372,6 +372,7 @@ _FALLBACK_KIND_TO_WIRE = {
     FallbackKind.GREEDY_NO_IMPROVEMENT: pb.FALLBACK_KIND_GREEDY_NO_IMPROVEMENT,
     FallbackKind.LOCALIZATION_CAPPED: pb.FALLBACK_KIND_LOCALIZATION_CAPPED,
     FallbackKind.RESTRICTION_PROPOSED: pb.FALLBACK_KIND_RESTRICTION_PROPOSED,
+    FallbackKind.WARMUP_SHORTENED: pb.FALLBACK_KIND_WARMUP_SHORTENED,
 }
 _FALLBACK_KIND_FROM_WIRE = {v: k for k, v in _FALLBACK_KIND_TO_WIRE.items()}
 _STEP_KIND_TO_WIRE = {
@@ -905,6 +906,7 @@ def _encode_detection_state(value: DetectionState) -> pb.DetectionState:
         pb.WarmupState(
             target_key=item.target_key,
             until=_datetime(item.until, "warmup.until"),
+            shortened=item.shortened,
         )
         for item in value.warmup_states
     )
@@ -927,6 +929,7 @@ def _decode_detection_state(value: pb.DetectionState) -> DetectionState:
             WarmupState(
                 target_key=item.target_key,
                 until=_decode_required_datetime(item, "until"),
+                shortened=item.shortened,
             )
             for item in value.warmup_states
         ),

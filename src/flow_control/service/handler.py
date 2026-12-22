@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 import time
 from dataclasses import dataclass, replace
+from datetime import datetime
 
 from ..detection import DetectionResult, VerdictHint, detect
 from ..detection.config import ResolvedConfig as DetectionConfig
@@ -326,6 +327,8 @@ def _response(
             diagnostics,
             warnings=diagnostics.warnings
             + _retrigger_warnings(state, req.config.retrigger_warning_threshold),
+            fallbacks_applied=diagnostics.fallbacks_applied
+            + _warmup_fallback_records(state, req.server_time),
         )
     return Response(
         request_id=req.request_id,
@@ -478,6 +481,21 @@ def _eta_fallback_records(usage: FallbackReport) -> tuple[FallbackRecord, ...]:
     )
 
 
+def _warmup_fallback_records(
+    state: DetectionState, server_time: datetime
+) -> tuple[FallbackRecord, ...]:
+    targets = tuple(
+        w.target_key for w in state.warmup_states if w.shortened and server_time < w.until
+    )
+    if not targets:
+        return ()
+    reason = (
+        f"warmup shortened to {SHORT_HISTORY_WARMUP_MIN:g} minutes; "
+        f"started with less than {SHORT_HISTORY_HOURS:g} hours of event history"
+    )
+    return (FallbackRecord(FallbackKind.WARMUP_SHORTENED, reason, targets),)
+
+
 def _localization_fallback_records(
     result: OptimizeResult, cfg: ServiceConfig
 ) -> tuple[FallbackRecord, ...]:
@@ -580,9 +598,12 @@ def _without_sensor_set_changed_stats(req: Request) -> HistoryDigest:
 
 
 def _warmup_shortened(cfg: DetectionConfig, available_history_hours: float) -> DetectionConfig:
-    if available_history_hours >= SHORT_HISTORY_HOURS:
+    if (
+        available_history_hours >= SHORT_HISTORY_HOURS
+        or cfg.warmup_duration_min <= SHORT_HISTORY_WARMUP_MIN
+    ):
         return cfg
-    return replace(cfg, warmup_duration_min=min(cfg.warmup_duration_min, SHORT_HISTORY_WARMUP_MIN))
+    return replace(cfg, warmup_duration_min=SHORT_HISTORY_WARMUP_MIN, warmup_shortened=True)
 
 
 def _detection_config(cfg: ServiceConfig) -> DetectionConfig:

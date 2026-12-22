@@ -38,6 +38,7 @@ class ArcWatchState:
 class WarmupState:
     target_key: str  # "edge:<id>" / "node:<id>"
     until: datetime
+    shortened: bool = False
 
 
 @dataclass(frozen=True)

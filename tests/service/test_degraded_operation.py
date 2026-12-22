@@ -29,11 +29,13 @@ from flow_control.domain import (
     TagReference,
 )
 from flow_control.domain.element_state import HistoryTier, Judgement, ObservationState
+from flow_control.rpc.codec import decode_response, encode_response
 from flow_control.service import (
     EventContext,
     EventTerm,
     Request,
     ResolvedConfig,
+    Response,
     TenantContext,
     Verdict,
     handle_request,
@@ -276,16 +278,29 @@ SENSOR_SET_CHANGED = Event(EventKind.SENSOR_SET_CHANGED, "edge:e", NOW)
 DANGER = Event(EventKind.DANGER_FLAG_UP, "edge:e", NOW)
 
 
+def _shortened_warmup_targets(response: Response) -> tuple[tuple[str, ...], ...]:
+    return tuple(
+        item.affected_targets
+        for item in response.diagnostics.fallbacks_applied
+        if item.kind is FallbackKind.WARMUP_SHORTENED
+    )
+
+
+def _over_the_wire(response: Response) -> Response:
+    return decode_response(encode_response(response))
+
+
 @pytest.mark.parametrize(
-    ("history_hours", "warmup_min", "expected_min"),
+    ("history_hours", "warmup_min", "expected_min", "shortened"),
     [
-        pytest.param(2.0, 60.0, 15.0, id="short-history-shortens-the-default"),
-        pytest.param(2.0, 10.0, 10.0, id="shorter-setting-is-kept"),
-        pytest.param(4.0, 60.0, 60.0, id="four-hours-is-not-short"),
+        pytest.param(2.0, 60.0, 15.0, True, id="short-history-shortens-the-default"),
+        pytest.param(2.0, 15.0, 15.0, False, id="setting-equal-to-the-cap-is-kept"),
+        pytest.param(2.0, 10.0, 10.0, False, id="shorter-setting-is-kept"),
+        pytest.param(4.0, 60.0, 60.0, False, id="four-hours-is-not-short"),
     ],
 )
 def test_warmup_after_a_sensor_set_change_follows_the_available_history(
-    history_hours, warmup_min, expected_min
+    history_hours, warmup_min, expected_min, shortened
 ):
     request = replace(
         _request(),
@@ -297,8 +312,47 @@ def test_warmup_after_a_sensor_set_change_follows_the_available_history(
     response = handle_request(request)
 
     assert response.updated_detection_state.warmup_states == (
-        WarmupState("edge:e", NOW + timedelta(minutes=expected_min)),
+        WarmupState("edge:e", NOW + timedelta(minutes=expected_min), shortened),
     )
+    assert _shortened_warmup_targets(response) == ((("edge:e",),) if shortened else ())
+
+
+def test_shortened_warmup_is_explained_in_every_cycle_until_it_ends():
+    first = replace(
+        _request(),
+        event_context=EventContext(EventTerm.LONG, available_history_hours=3.9),
+        events=(SENSOR_SET_CHANGED,),
+    )
+    state = _over_the_wire(handle_request(first)).updated_detection_state
+
+    explained = {}
+    for minutes in (14, 15):
+        response = handle_request(
+            replace(
+                _request(),
+                event_context=EventContext(EventTerm.LONG, available_history_hours=4.1),
+                detection_state=state,
+                server_time=NOW + timedelta(minutes=minutes),
+            )
+        )
+        explained[minutes] = _shortened_warmup_targets(_over_the_wire(response))
+
+    assert explained == {14: (("edge:e",),), 15: ()}
+
+
+def test_restarted_warmup_with_enough_history_is_no_longer_explained_as_shortened():
+    request = replace(
+        _request(),
+        event_context=EventContext(EventTerm.LONG, available_history_hours=4.0),
+        detection_state=DetectionState(
+            warmup_states=(WarmupState("edge:e", NOW + timedelta(minutes=5), shortened=True),)
+        ),
+        events=(SENSOR_SET_CHANGED,),
+    )
+
+    response = handle_request(request)
+
+    assert _shortened_warmup_targets(response) == ()
 
 
 def test_sensor_set_change_drops_the_history_statistics_of_the_route():
