@@ -716,7 +716,11 @@ def _convert_candidates(
     capacity: float | None,
 ) -> tuple[dict[str, int], ...]:
     edge = next(e for e in arc_model.active_edges if e.edge_id == edge_id)
-    if capacity is None or edge.direction_constraint is not DirectionConstraint.BIDIRECTIONAL_PRIOR:
+    if (
+        capacity is None
+        or edge.direction_changeable is False
+        or edge.direction_constraint is not DirectionConstraint.BIDIRECTIONAL_PRIOR
+    ):
         return ()
     arcs = arc_model.arcs_of_edge[edge_id]
     if any(current[arc.key] == 0 for arc in arcs):
