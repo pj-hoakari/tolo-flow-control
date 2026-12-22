@@ -1,4 +1,4 @@
-# flow_control_service
+# tolo-flow-control
 
 人流グラフの観測値から迂回・方向制御を導くステートレスな最適化エンジン。
 `tolo.flow.v1.FlowControlService/Optimize` を gRPC（h2c）で公開する。
