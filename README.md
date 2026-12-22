@@ -1,4 +1,4 @@
-# flow_control_service
+# tolo-flow-control
 
 人流グラフの観測値から迂回・方向制御を導くステートレスな最適化エンジン。
 `tolo.flow.v1.FlowControlService/Optimize` を gRPC（h2c）で公開する。
@@ -67,20 +67,20 @@ TOLO_SMOKE_ADDRESS=127.0.0.1:8080 uv run pytest tests/rpc/test_container_smoke.p
 ## publish
 
 `task release VERSION=vX.Y.Z`（または `vX.Y.Z-suffix`）で GitHub Release を作ると publish される。
-version は既存のタグのどれよりも新しくなければならず、publish 時にも、タグが release の commit を指していることと最新の version であることを確かめる。
-実行イメージ `ghcr.io/pj-hoakari/tolo-flow-control` と proto の OCI アーティファクト `ghcr.io/pj-hoakari/tolo-flow-control-proto` を同一 version で公開する。
+バージョンは既存のタグのどれよりも新しくなければならず、publish 時にも、タグが release の commit を指していることと最新のバージョンであることを確かめる。
+実行イメージ `ghcr.io/pj-hoakari/tolo-flow-control` と proto の OCI アーティファクト `ghcr.io/pj-hoakari/tolo-flow-control-proto` を同じバージョンで公開する。
 
 タグは先頭 `v` を外した `<version>` と `sha-<短縮 commit SHA>` を付け、安定版にはさらに `latest` を付ける。
 pre-release には `latest` を付けない。
 
-以下は publish 後の利用例である。**まだ一度も publish していないため、これらの成果物は現時点では存在しない。** private package の場合は事前に `docker login` / `oras login` する。
+以下は公開した成果物の利用例である。private package の場合は事前に `docker login` / `oras login` する。
 
 ```sh
 # 実行イメージ。配備では digest を固定する。
 docker pull 'ghcr.io/pj-hoakari/tolo-flow-control:<version>'
 docker pull 'ghcr.io/pj-hoakari/tolo-flow-control@sha256:<image-digest>'
 
-# proto。取得先は旧版が混ざらない新規の空ディレクトリにする。
+# proto。古いバージョンが混ざらないよう、新規の空ディレクトリに取得する。
 oras pull 'ghcr.io/pj-hoakari/tolo-flow-control-proto:<version>' -o proto
 oras pull 'ghcr.io/pj-hoakari/tolo-flow-control-proto@sha256:<proto-digest>' -o proto
 
