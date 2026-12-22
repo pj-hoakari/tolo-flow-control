@@ -365,7 +365,7 @@ def _stale_detection_state(now: datetime) -> DetectionState:
             ArcWatchState(edge_id=EdgeID("e1")),
         ),
         warmup_states=(
-            WarmupState(target_key="edge:gone", until=now + timedelta(minutes=4)),
+            WarmupState(target_key="edge:gone", until=now + timedelta(minutes=4), shortened=True),
             WarmupState(target_key="node:vanished", until=now + timedelta(minutes=4)),
         ),
         arc_retrigger_counts=(

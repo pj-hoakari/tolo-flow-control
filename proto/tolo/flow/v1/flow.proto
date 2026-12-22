@@ -209,6 +209,7 @@ message ArcWatchState {
 message WarmupState {
   string target_key = 1;
   google.protobuf.Timestamp until = 2;
+  bool shortened = 3;
 }
 
 message RetriggerEntry {
@@ -787,6 +788,7 @@ enum FallbackKind {
   FALLBACK_KIND_GREEDY_NO_IMPROVEMENT = 12;
   FALLBACK_KIND_LOCALIZATION_CAPPED = 13;
   FALLBACK_KIND_RESTRICTION_PROPOSED = 14;
+  FALLBACK_KIND_WARMUP_SHORTENED = 15;
 }
 
 enum ObservationState {

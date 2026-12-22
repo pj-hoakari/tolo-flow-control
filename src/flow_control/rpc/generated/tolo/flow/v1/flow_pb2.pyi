@@ -217,6 +217,7 @@ class FallbackKind(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     FALLBACK_KIND_GREEDY_NO_IMPROVEMENT: _ClassVar[FallbackKind]
     FALLBACK_KIND_LOCALIZATION_CAPPED: _ClassVar[FallbackKind]
     FALLBACK_KIND_RESTRICTION_PROPOSED: _ClassVar[FallbackKind]
+    FALLBACK_KIND_WARMUP_SHORTENED: _ClassVar[FallbackKind]
 
 class ObservationState(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
@@ -411,6 +412,7 @@ FALLBACK_KIND_LP_INFEASIBLE_HELD: FallbackKind
 FALLBACK_KIND_GREEDY_NO_IMPROVEMENT: FallbackKind
 FALLBACK_KIND_LOCALIZATION_CAPPED: FallbackKind
 FALLBACK_KIND_RESTRICTION_PROPOSED: FallbackKind
+FALLBACK_KIND_WARMUP_SHORTENED: FallbackKind
 OBSERVATION_STATE_UNSPECIFIED: ObservationState
 OBSERVATION_STATE_UNOBSERVED: ObservationState
 OBSERVATION_STATE_INVALID: ObservationState
@@ -773,12 +775,14 @@ class ArcWatchState(_message.Message):
     def __init__(self, edge_id: _Optional[str] = ..., percentile_breached: bool = ..., delta_breached: bool = ..., stagnation_watch_since: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., surge_breached: bool = ..., stagnation_last_held_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
 
 class WarmupState(_message.Message):
-    __slots__ = ("target_key", "until")
+    __slots__ = ("target_key", "until", "shortened")
     TARGET_KEY_FIELD_NUMBER: _ClassVar[int]
     UNTIL_FIELD_NUMBER: _ClassVar[int]
+    SHORTENED_FIELD_NUMBER: _ClassVar[int]
     target_key: str
     until: _timestamp_pb2.Timestamp
-    def __init__(self, target_key: _Optional[str] = ..., until: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+    shortened: bool
+    def __init__(self, target_key: _Optional[str] = ..., until: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., shortened: bool = ...) -> None: ...
 
 class RetriggerEntry(_message.Message):
     __slots__ = ("edge_id", "count", "quiet_cycles", "last_fired_at")
