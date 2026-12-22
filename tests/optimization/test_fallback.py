@@ -25,6 +25,7 @@ from flow_control.domain import (
     Observations,
     ObservationType,
 )
+from flow_control.domain.element_state import assess_elements
 from flow_control.forecasting import ForecastResult, ODDemand
 from flow_control.forecasting.sensitivity import ArcFlowSensitivity
 from flow_control.forecasting.validation import NodeConfidence
@@ -38,12 +39,26 @@ from flow_control.optimization import (
     ResolvedConfig,
     RouteImportance,
     SolverStatus,
-    optimize,
 )
+from flow_control.optimization import optimize as optimize_with_states
 
 _OBS_AT = datetime(2026, 6, 18, tzinfo=UTC)
 _N1, _N2 = NodeID("n1"), NodeID("n2")
 _E1 = EdgeID("e1")
+
+
+def optimize(graph, observations, forecast_result, detour_result, history_digest, **kwargs):
+    return optimize_with_states(
+        graph,
+        observations,
+        forecast_result,
+        detour_result,
+        history_digest,
+        element_states=assess_elements(
+            graph, observations, history_digest, observations.observed_at
+        ),
+        **kwargs,
+    )
 
 
 def _graph_oneway() -> Graph:

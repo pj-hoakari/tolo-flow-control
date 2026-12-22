@@ -37,6 +37,7 @@ from flow_control.domain import (
     Reference,
 )
 from flow_control.domain.element_state import (
+    ElementStates,
     HistoryTier,
     Judgement,
     ObservationState,
@@ -276,18 +277,22 @@ def scenarios(
 requests = (scenarios() | scenarios(NOMINAL)).map(lambda scenario: scenario[0])
 
 
+def _states(request: Request) -> ElementStates:
+    return assess_elements(
+        request.graph,
+        request.observations,
+        request.history_digest,
+        request.server_time,
+        stale_after_resolutions=request.config.stale_observation_resolutions,
+        stale_floor_s=request.config.stale_observation_floor_s,
+    )
+
+
 def _detect(request: Request) -> DetectionResult:
     return detect(
         request.graph,
         request.observations,
-        assess_elements(
-            request.graph,
-            request.observations,
-            request.history_digest,
-            request.server_time,
-            stale_after_resolutions=request.config.stale_observation_resolutions,
-            stale_floor_s=request.config.stale_observation_floor_s,
-        ),
+        _states(request),
         request.detection_state,
         request.events,
         _detection_config(request.config),
@@ -394,6 +399,7 @@ def _demand(request: Request, detection: DetectionResult) -> Demand:
         detection.triggered_edges,
         _forecast_config(request.config),
         Mode.OPEN,
+        element_states=_states(request),
     )
     return Demand(
         od={(d.origin, d.destination): d.demand for d in result.od_matrix},

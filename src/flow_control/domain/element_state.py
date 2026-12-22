@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import statistics
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timedelta
 from enum import Enum
 
@@ -101,6 +101,10 @@ class ElementState:
     def out_of_scope(self) -> bool:
         return self.observation in (ObservationState.UNOBSERVED, ObservationState.INVALID)
 
+    @property
+    def low_confidence(self) -> bool:
+        return self.observation in (ObservationState.HOLD, ObservationState.STALE)
+
     def surge_line(self) -> Series | None:
         if not self.judgeable or self.line_points < MIN_SERIES_POINTS:
             return None
@@ -162,6 +166,16 @@ def assess_elements(
             stale_after=stale_after,
         )
     return states
+
+
+def usable_observations(observations: Observations, states: ElementStates) -> Observations:
+    usable = {edge_id for edge_id, state in states.items() if not state.out_of_scope}
+    return replace(
+        observations,
+        arc_flows=tuple(f for f in observations.arc_flows if f.edge_id in usable),
+        arc_stagnations=tuple(s for s in observations.arc_stagnations if s.edge_id in usable),
+        arc_scalar_flows=tuple(s for s in observations.arc_scalar_flows if s.edge_id in usable),
+    )
 
 
 def _observation_state(

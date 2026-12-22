@@ -169,22 +169,6 @@ def test_hold_included(observed_at: datetime) -> None:
     assert _demand_of(demands, "n3").gross_in == 7.0
 
 
-def test_invalid_contributes_nothing(observed_at: datetime) -> None:
-    """INVALID は需要寄与なし（単独アークは残差 0 で保存補完しても 0）"""
-    graph = Graph(
-        nodes=(_node("n1"), _node("n2")),
-        edges=(_edge("e1", "n1", "n2"),),
-    )
-    observations = Observations(
-        observed_at=observed_at,
-        arc_flows=(_flow("e1", FlowDirection.A_TO_B, 5.0, flag=ConfidenceFlag.INVALID),),
-    )
-
-    demands = compute_node_demand(graph, observations, _config())
-
-    assert all(d.gross_out == 0.0 and d.gross_in == 0.0 for d in demands)
-
-
 def test_disabled_edge_excluded(observed_at: datetime) -> None:
     """無効エッジの観測は無視（保存補完の隣接にも含めない）"""
     graph = Graph(

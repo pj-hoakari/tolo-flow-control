@@ -26,7 +26,6 @@ from ..detour_routing.config import ResolvedConfig as DetourConfig
 from ..domain.element_state import (
     SHORT_HISTORY_HOURS,
     ElementStates,
-    HistoryTier,
     Judgement,
     assess_elements,
 )
@@ -179,7 +178,7 @@ def handle_request(
         detection.triggered_edges,
         _forecast_config(req.config),
         mode,
-        frozenset(e for e, state in element_states.items() if state.history is HistoryTier.SHORT),
+        element_states=element_states,
     )
     steps.append(_step(StepKind.FORECASTING, forecast_started))
     diagnostics = replace(
@@ -222,6 +221,7 @@ def handle_request(
         req.config.solver_seed,
         opt_budget,
         mode,
+        element_states=element_states,
         triggered_edges=detection.triggered_edges,
         triggered_nodes=detection.triggered_nodes,
         review_edges=detection.review_edges,

@@ -65,12 +65,13 @@ def run_pipeline(
 
     # --- Detection ---
     t0 = time.perf_counter()
+    element_states = assess_elements(
+        graph, scenario.observations, scenario.history_digest, scenario.server_time
+    )
     detection = detect(
         graph=graph,
         observations=scenario.observations,
-        element_states=assess_elements(
-            graph, scenario.observations, scenario.history_digest, scenario.server_time
-        ),
+        element_states=element_states,
         previous_state=scenario.previous_state,
         events=scenario.events,
         config=cfg.detection,
@@ -113,6 +114,7 @@ def run_pipeline(
         triggered_edges=triggered_edges,
         config=cfg.forecasting,
         mode=mode,
+        element_states=element_states,
     )
     timings["forecasting"] = (time.perf_counter() - t0) * 1000.0
 
@@ -147,6 +149,7 @@ def run_pipeline(
         seed=cfg.optimization.solver_seed,
         time_limit=limit,
         mode=mode,
+        element_states=element_states,
         triggered_edges=triggered_edges,
         triggered_nodes=detection.triggered_nodes,
         review_edges=detection.review_edges,

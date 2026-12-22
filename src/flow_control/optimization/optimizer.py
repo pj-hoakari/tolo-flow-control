@@ -13,10 +13,11 @@ from datetime import datetime
 
 # DetourResult / ForecastResult は型注釈のみで取り込む
 from ..detour_routing import DetourResult
+from ..domain.element_state import ElementStates, usable_observations
 from ..domain.enums import DirectionConstraint, FlowDirection, Mode, ObservationType
 from ..domain.graph import EdgeID, Graph, NodeID
 from ..domain.history import HistoryDigest
-from ..domain.observations import ConfidenceFlag, Observations
+from ..domain.observations import Observations
 from ..forecasting import ForecastResult
 from .arcs import Arc, ArcModel, build_arc_model, fixed_directions
 from .boundary import compute_boundary_control
@@ -81,6 +82,7 @@ def optimize(
     time_limit: float,
     mode: Mode | None = None,
     *,
+    element_states: ElementStates,
     triggered_edges: tuple[EdgeID, ...] = (),
     triggered_nodes: tuple[NodeID, ...] = (),
     review_edges: tuple[EdgeID, ...] = (),
@@ -91,6 +93,7 @@ def optimize(
     active_node_set = set(arc_model.active_nodes)
     active_edge_ids = {e.edge_id for e in arc_model.active_edges}
     solved_at = observations.observed_at
+    observations = usable_observations(observations, element_states)
 
     commodities = _build_commodities(forecast_result, active_node_set, config.delta_min_fraction)
     inputs = _build_inputs(
@@ -740,7 +743,7 @@ def _observed_arc_flows(
 ) -> dict[tuple[EdgeID, FlowDirection], float]:
     flows: dict[tuple[EdgeID, FlowDirection], float] = {}
     for af in observations.arc_flows:
-        if af.confidence_flag == ConfidenceFlag.INVALID or af.edge_id not in active_edge_ids:
+        if af.edge_id not in active_edge_ids:
             continue
         key = (af.edge_id, af.direction)
         flows[key] = flows.get(key, 0.0) + af.flow_rate
@@ -943,17 +946,13 @@ def _observed_edge_flows(
 ) -> dict[EdgeID, float]:
     """迂回候補加重の再誘導対象量に使う、エッジ別の観測フロー合算を求める
 
-    ライン観測は非 INVALID の方向合算、スカラー観測は observed_count を用いる
+    ライン観測は方向合算、スカラー観測は observed_count を用いる
     """
     flows: dict[EdgeID, float] = {}
     for af in observations.arc_flows:
-        if af.confidence_flag == ConfidenceFlag.INVALID:
-            continue
         if af.edge_id in active_edge_ids:
             flows[af.edge_id] = flows.get(af.edge_id, 0.0) + af.flow_rate
     for sf in observations.arc_scalar_flows:
-        if sf.confidence_flag == ConfidenceFlag.INVALID:
-            continue
         if sf.edge_id in active_edge_ids:
             flows[sf.edge_id] = max(flows.get(sf.edge_id, 0.0), sf.observed_count)
     return flows
@@ -972,22 +971,16 @@ def _build_inputs(
 
     s_obs: dict[EdgeID, float] = {}
     for st in observations.arc_stagnations:
-        if st.confidence_flag == ConfidenceFlag.INVALID:
-            continue
         if st.edge_id in active_edge_ids:
             s_obs[st.edge_id] = st.stagnation
 
     v_obs: dict[EdgeID, float] = {}
     for af in observations.arc_flows:
-        if af.confidence_flag == ConfidenceFlag.INVALID:
-            continue
         if af.edge_id in active_edge_ids:
             v_obs[af.edge_id] = v_obs.get(af.edge_id, 0.0) + af.flow_rate
 
     sigma: dict[EdgeID, float] = {}
     for sf in observations.arc_scalar_flows:
-        if sf.confidence_flag == ConfidenceFlag.INVALID:
-            continue
         if sf.edge_id in active_edge_ids:
             sigma[sf.edge_id] = sf.observed_count
 
